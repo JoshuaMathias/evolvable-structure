@@ -580,8 +580,8 @@ def test_each_place_is_shown_before_any_average_and_one_that_goes_the_other_way_
         assert "by place" not in said or place != "downtown"
         note(bread, "Ask ten customers", asked, "--where", place)
     said = bread("select", "--promote", "find-buyers")[1]
-    assert "  downtown: ask-ten-customers leads (ask-ten-customers 4000, tuesday-market 3000)" in said and "  airport: tuesday-market leads" in said
-    assert "downtown goes the other way: ask-ten-customers leads there, although tuesday-market is ahead over all" in said and said.index("goes the other way") < said.index("on average")
+    assert "  downtown: ask-ten-customers has the better average, over few results (ask-ten-customers 4000, tuesday-market 3000)" in said and "  airport: tuesday-market has the better average, over few results" in said
+    assert "downtown goes the other way: ask-ten-customers has the better average there, although tuesday-market has it over all" in said and said.index("goes the other way") < said.index("on average")
 
 
 def test_a_line_crossed_at_one_place_asks_whether_it_rules_the_way_out_everywhere(bread):
@@ -593,7 +593,7 @@ def test_a_line_crossed_at_one_place_asks_whether_it_rules_the_way_out_everywher
     assert "This happened at mall, and tuesday-market is ruled out everywhere for now. Is that right?" in said and "--only-there" in said
     assert "  airport: only ask-ten-customers is left (4000); tuesday-market (6000) is ruled out\n" in said
     said = note(bread, "Tuesday market", "5000", "--where", "mall", "--crossed", "a cook quit", "--only-there")   # said again: it replaces the note
-    assert "ruled out only there" in said and "airport: tuesday-market leads" in said and "tuesday-market (5500) is ruled out there" in said and "(2 results: 4000, 4000)" in said
+    assert "ruled out only there" in said and "airport: tuesday-market has the better average, over few results" in said and "tuesday-market (5500) is ruled out there" in said and "(2 results: 4000, 4000)" in said
     said = bread("select", "--promote", "find-buyers")[1]
     assert "can't be the one way for every place" in said and "proposed: tuesday-market" not in said and said.count("a cook quit (20") == 1
     assert bread("attest", "find-buyers", "Tuesday market", "--result", "5", "--crossed", "x", "--only-there")[0] == 2

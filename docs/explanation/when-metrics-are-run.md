@@ -136,7 +136,8 @@ each case is next, and stops at the first failure so that it is fixed. The same 
   case two or three times seldom is. A metric that needs more says so.
 - **What a new version keeps.** Every result stays in the case's history, so a change never sends the work back to the start. After a
   substantial change the cases that passed only once are run once more, last, when nothing is failing. A case that has passed twice since it
-  last failed is not run again for later versions: a recorded result keeps its pass. When a change bears on such a case, name it (`--only A,B`).
+  last failed is not paid for again for later versions: a recorded result keeps its pass, says how many it kept, and passes its tier by them. It doesn't say which way is better: a pass that
+  is kept is never tried again and a failure is, so the kept ones only ever help. To compare, run it whole with `--fresh`. A way that costs nothing to run is always run whole for a recorded result. When a change bears on such a case, name it (`--only A,B`).
   Another implementation has a history of its own. A version counts as changed only
   when code the implementation measures changed, by the staleness rule below, so an unrelated commit rechecks nothing. An implementation that
   drives code in another repository names it (`[harness.also_runs]` in `esoi.toml`: `"component/implementation" = ["../app/src"]`), or a change there is not seen.

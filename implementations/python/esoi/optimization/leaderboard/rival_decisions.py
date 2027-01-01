@@ -23,7 +23,7 @@ from esoi.optimization.leaderboard.arm_kinds import is_ablation
 from esoi.optimization.leaderboard.case_identity import cases_key, comparable_with, largest_run, scorers_differ, unverified
 from esoi.optimization.leaderboard.held_out_parts import case_numbers, case_runs, part_of, part_row, whole_row
 from esoi.optimization.leaderboard.ranking import estimate, pass_rate, rank, uses_balanced
-from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial
+from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial, keeps_earlier_passes
 from esoi.optimization.leaderboard.rival_pairing import history_of, looks_between, rival_pairs
 from esoi.optimization.leaderboard.switching_policy import ALPHA, Policy
 from esoi.terminal_text import amount
@@ -32,9 +32,14 @@ from esoi.terminal_text import amount
 NOT_ENOUGH = "but not by enough to expect the same on other cases"      # said of every lead that no test shows: what is open is whether these cases are like the ones to come, also where the same case gives the same result each time
 
 
+def fresh_too(row: Row) -> str:
+    """What the command needs as well where passes of earlier versions stand in a result: without it they would be kept again."""
+    return ' --fresh --force "repeat-settled-cases: to compare it"' if keeps_earlier_passes(row) else ""
+
+
 def untold(row: Row) -> str:
     """What is missing where a result can't be judged because a time or a cost it counts isn't known, with the command that measures it. Blank for any other."""
-    return f"of {row['impl']}, {row['not_known']}. Next: `esoi run {row['component']} --impl {row['impl']} --record`" if row.get("not_known") else ""
+    return f"of {row['impl']}, {row['not_known']}. Next: `esoi run {row['component']} --impl {row['impl']} --record{fresh_too(row)}`" if row.get("not_known") else ""
 
 
 def best_guess(rows: Rows, eval_dir: Optional[Path] = None) -> Tuple[Optional[str], str]:

@@ -9,7 +9,7 @@ from typing import Dict, Optional
 from esoi.structure.intent_registry.interface import digest, for_component
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.leaderboard.noted_by_hand import is_noted
-from esoi.optimization.leaderboard.results_log import is_partial, per_case_rows
+from esoi.optimization.leaderboard.results_log import is_partial, keeps_earlier_passes, per_case_rows
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import applied_way, builds_on, what_it_read
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_changed import code_changed_reason
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import external_code_paths, parse_code_shas
@@ -107,9 +107,9 @@ def worked_out_reason(config: Config, component: str, row: Dict[str, str], stric
 
 
 def not_known(config: Config, component: str, row: Dict[str, str]) -> str:
-    """Why the score of a result can't be used although it is there (``stage_standings.scored_by_case``)."""
+    """Why the score of a result can't be used although it is there (``stage_standings.scored_by_case``). One that keeps passes of earlier versions still holds: its tier is passed by them."""
     from esoi.optimization.leaderboard.stage_standings import scored_by_case
-    return scored_by_case(config, component, row).get("not_known", "")
+    return "" if keeps_earlier_passes(row) else scored_by_case(config, component, row).get("not_known", "")
 
 
 def circumstances_stale(config: Config, component: str, row: Dict[str, str]) -> str:

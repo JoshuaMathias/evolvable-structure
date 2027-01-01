@@ -175,7 +175,8 @@ def test_what_happened_on_a_day_nobody_knows_is_put_to_no_result(shop):
     assert "on a day that nobody can name" in said and not FIGURE.search(said) and "crossed a line" not in said
 
 
-@pytest.mark.parametrize("hall,slope,said", [((900, 880, 860, 840), (890, 870, 850, 830), True), ((900, 880, 860, 840), (830, 850, 870, 890), False)])
+@pytest.mark.parametrize("hall,slope,said", [((900, 880, 860, 840), (890, 870, 850, 830), True), ((900, 880, 860, 840), (830, 850, 870, 890), False),
+                                             ((900, 850, 890, 845), (890, 870, 840, 880), False)])      # the last of these only vary
 def test_it_is_said_when_every_way_got_better_with_time(shop, hall, slope, said):
     for day, pair in enumerate(zip(hall, slope), 1):
         for way, seconds in zip((MARKET, ASKING), pair):

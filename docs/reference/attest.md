@@ -19,7 +19,7 @@ esoi attest <solution> <alternative> --result 8/10 --reason "sunny day, two regu
 | `--nothing-crossed` | nothing happened that must not (`--crossed "no"` is refused) |
 | `--instead` | replaces the way's last note, or that of `--on` |
 | `--each-separate` | `26/30` are thirty separate answers, such as votes; without it, `26/30` is one try |
-| `--where "northern territory"` | the condition it was tried under, such as a place or a week |
+| `--where "northern territory"` | the condition it was tried under, such as a place or a week. Results under one name are taken as alike, so name what makes them alike: `"60 m from the door, no helpers"`, and not `"long"` |
 | `--only-there` | with `--crossed` and `--where`: the way is ruled out at that place, and not everywhere |
 | `--lower-is-better`, `--higher-is-better` | which way is better; said once is enough for the metric |
 | `--metric ID` | which of the solution's metrics it is a result of (default: the deciding one) |

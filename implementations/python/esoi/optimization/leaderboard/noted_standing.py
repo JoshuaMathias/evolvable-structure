@@ -138,15 +138,17 @@ def named(condition: str) -> str:
 
 
 def grows_better(held: Dict[str, List[Try]], direction: str) -> bool:
-    """Whether the later half of the tries is better than the earlier one for every alternative, each with at least four on different days: practice, or a season that helps them all."""
-    def halves(found: List[Try]) -> bool:
+    """Whether the later half of the tries is better than the earlier one for every alternative, each with at least four on different days, and by more than chance would rarely give: practice, or a season
+    that helps them all."""
+    def halves(found: List[Try]) -> Optional[Tuple[Values, Values]]:
         dated = sorted((t for t in found if t.date), key=lambda t: t.date)
         half = len(dated) // 2
         if len(dated) < 4 or len(dated) < len(found) or dated[half - 1].date == dated[-half].date:
-            return False
-        early, late = (average([v for t in part for v in t.values]) for part in (dated[:half], dated[-half:]))
-        return late < early if direction == "lower" else late > early
-    return bool(held) and all(halves(found) for found in held.values())
+            return None
+        early, late = ([v for t in part for v in t.values] for part in (dated[:half], dated[-half:]))
+        return (early, late) if (average(late) < average(early) if direction == "lower" else average(late) > average(early)) else None
+    parts = [halves(found) for found in held.values()]
+    return bool(parts) and None not in parts and chance_within(parts) / 2 < SURE      # half: only getting better counts here, and every one did
 
 
 LOOKED_OFTEN = "Whoever looks after each new result and stops at a good moment is misled more often than that."
@@ -344,11 +346,12 @@ class Standing:
             elif math.isclose(means[ranked[0]], means[ranked[1]], abs_tol=1e-12):
                 lines.append(f"  {place}: level ({', '.join(f'{i} {shown[i]}' for i in ranked)}){ruled}")
             else:
-                lines.append(f"  {place}: {ranked[0]} leads ({', '.join(f'{i} {shown[i]}' for i in ranked)}){ruled}")
+                few = min(len(tried[i]) for i in ranked[:2]) < LEAST_TRIES
+                lines.append(f"  {place}: {ranked[0]} {'has the better average, over few results' if few else 'leads'} ({', '.join(f'{i} {shown[i]}' for i in ranked)}){ruled}")
                 if ahead and ranked[0] != ahead:
                     turned.setdefault(ranked[0], []).append((place, min(len(tried[i]) for i in ranked[:2])))
         more = [f"  and {len(lines) - PLACES} more"] if len(lines) > PLACES else []
-        told_of = [f"  {' and '.join(p for p, _ in found)} {'goes' if len(found) == 1 else 'go'} the other way: {impl} leads there, although {ahead} is ahead over all."
+        told_of = [f"  {' and '.join(p for p, _ in found)} {'goes' if len(found) == 1 else 'go'} the other way: {impl} has the better average there, although {ahead} has it over all."
                    + (" With so few results that may be chance." if min(n for _, n in found) < LEAST_TRIES else "") + " A place can keep its own way: give it a solution of its own." for impl, found in turned.items()]
         return [f"by place, “{self.words or 'how it went'}”:"] + lines[:PLACES] + more + told_of
 

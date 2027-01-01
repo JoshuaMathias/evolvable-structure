@@ -15,7 +15,7 @@ from esoi.optimization.when_metrics_are_run.interface import BudgetExceeded, run
 
 def new_reused() -> Dict[str, Any]:
     """An empty tally of the spend carried over from reused rows."""
-    return dict(calls=0, tokens_in=0, tokens_out=0, cost=0.0, seconds=0.0, cases=0, rescored=0)
+    return dict(calls=0, tokens_in=0, tokens_out=0, cost=0.0, seconds=0.0, cases=0, kept=0, rescored=0)
 
 
 def take_reused(row: Dict[str, Any], reused: Dict[str, Any]) -> float:
@@ -113,6 +113,7 @@ def run_cases(cases: Iterable[Dict[str, Any]], tools: Tools, say: Callable[[str]
             row = dict(reuse[str(case["id"])])
             spent = take_reused(row, reused)
             reused["cases"] += 1
+            reused["kept"] += bool(row.pop("kept", False))
             rows.append(row)
             log.case(row, spent, reused=True)
             row["cost_usd"] = round(spent, 12)

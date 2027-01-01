@@ -272,6 +272,8 @@ def scored_by_case(config, component: str, row: Row) -> Row:
         return row
     if tried_again(run):
         return {**row, "not_known": "cases that had failed were tried again until they passed, and an earlier version counted that. The first answers count"}
+    if results_log.keeps_earlier_passes(run):
+        return {**row, "not_known": "some of its passes are from earlier versions, which is enough for the tier and not for a comparison"}
     if row.get("score_basis") == balance.TOTAL_ONLY:
         return {**row, "not_known": f"the score isn't known: [balance.{component}] counts what each case cost and took, and only the total was kept"}
     if row.get("score_basis") or table is None or not str(row.get("balanced") or "").strip() or str(row.get("details") or "").startswith("DISQUALIFIED"):

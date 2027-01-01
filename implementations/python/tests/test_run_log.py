@@ -4,11 +4,11 @@ import importlib
 
 import pytest
 
-from esoi.optimization.leaderboard import cascade_stages, stage_standings
+from esoi.optimization.leaderboard import cascade_stages, results_log, rival_decisions, stage_standings
 from esoi.optimization.when_metrics_are_run import run_log
 from esoi.optimization.leaderboard import case_identity
 from esoi.optimization.measurement_harness import component_folder, record_result
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import code_provenance
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import code_provenance, stale_reasons
 from esoi.optimization.when_metrics_are_run import paid_gating
 from esoi.optimization.measurement_harness import run_component
 from esoi.optimization.measurement_harness import run_errors
@@ -138,6 +138,52 @@ def test_a_later_stage_reuses_cases_run_for_the_same_code_and_reruns_them_after_
     assert not any("reused" in line for line in lines)
     version[0] = "def5678-dirty"
     assert run_log.reusable(cfg.root / cfg.runs_log, "rl_reuse", "live", case_identity.cases_digest("rl_reuse", cfg.evaluation), "def5678-dirty", lambda version: True, {}) == {}
+
+
+def confirmed_twice_then_broken(tmp_path, monkeypatch, name, build):
+    """A way whose three cases passed on two versions, each recorded; on the third version C2 fails."""
+    cfg, score = make(tmp_path, name)
+    (tmp_path / "evaluation" / "components" / name / "impls" / "live.py").write_text(build)
+    version = ["abc1234"]
+    for module in (code_provenance, record_result):
+        monkeypatch.setattr(module, "current_sha", lambda config, *rest: version[0])
+    monkeypatch.setenv("ESOI_TEST_B", "1")
+    for sha in ("abc1234", "def5678"):
+        version[0] = sha
+        assert run(cfg, score, name, "--record")[0]["passed"] == 3
+    version[0] = "fed9876"
+    monkeypatch.setenv("ESOI_TEST_B", "0")
+    return cfg, score
+
+
+def test_a_free_way_is_run_again_for_a_recorded_result_also_where_its_cases_were_confirmed(tmp_path, monkeypatch):
+    cfg, score = confirmed_twice_then_broken(tmp_path, monkeypatch, "rl_free_kept", BUILD.replace("meter.record()", "pass"))
+    third, _, _ = run(cfg, score, "rl_free_kept", "--record", "--keep-going", "every one")
+    assert third["passed"] == 2 and results_log.KEPT not in third.get("details", "")
+
+
+def test_confirmed_passes_that_are_not_paid_for_again_count_for_the_tier_and_not_for_a_comparison(tmp_path, monkeypatch):
+    cfg, score = confirmed_twice_then_broken(tmp_path, monkeypatch, "rl_paid_kept", BUILD)
+    third, _, _ = run(cfg, score, "rl_paid_kept", "--record")
+    assert third["passed"] == 3 and f"{results_log.KEPT} 3 cases, not run on this one" in third["details"] and "already run for this" not in third["details"]
+    row = stage_standings.counted_results(cfg)["rl_paid_kept"]["live"][-1]
+    assert "enough for the tier and not for a comparison" in row["not_known"] and stale_reasons.not_known(cfg, "rl_paid_kept", row) == ""
+    assert "--record --fresh --force" in rival_decisions.untold(row)
+    whole, _, _ = run(cfg, score, "rl_paid_kept", "--record", "--keep-going", "all", "--fresh", "--force", "repeat-settled-cases: to compare it")
+    assert whole["passed"] == 2 and not stage_standings.counted_results(cfg)["rl_paid_kept"]["live"][-1].get("not_known")
+
+
+def test_a_recorded_result_says_which_cases_raised_an_error_before_they_answered(tmp_path, monkeypatch):
+    cfg, score = make(tmp_path, "rl_errors")
+    (tmp_path / "evaluation" / "components" / "rl_errors" / "impls" / "live.py").write_text(
+        'import os\n\n\ndef build(meter):\n    def run(kind, args):\n        if args["n"] == 2 and os.environ["ESOI_TEST_B"] == "0":\n            raise TimeoutError("busy")\n'
+        '        return {"n": args["n"]}\n    return run\n')
+    monkeypatch.setattr(code_provenance, "current_sha", lambda config, *rest: "abc1234")
+    monkeypatch.setenv("ESOI_TEST_B", "0")
+    run(cfg, score, "rl_errors")
+    monkeypatch.setenv("ESOI_TEST_B", "1")
+    done, _, lines = run(cfg, score, "rl_errors", "--record")
+    assert done["passed"] == 3 and "1 case raised an error on this version before answering (C2)" in done["details"] and any("does this way often fail?" in line for line in lines)
 
 
 def stage_notes(text, ideas=False):

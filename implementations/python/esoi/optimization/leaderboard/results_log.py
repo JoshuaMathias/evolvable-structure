@@ -31,6 +31,14 @@ def is_stopped(row: Row) -> bool:
     return bool((row.get(STOPPED) or "").strip())
 
 
+KEPT = "kept from earlier versions the pass of"   # what a run notes of cases that passed twice and weren't paid for again (``run_component.run_notes``)
+
+
+def keeps_earlier_passes(row: Row) -> bool:
+    """Whether a result counts passes that only earlier versions gave. It passes its tier by them; but a failure would have been tried again and a pass never is, so it says nothing of which way is better."""
+    return KEPT in (row.get("details") or "")
+
+
 def is_partial(row: Row) -> bool:
     """A row that scored named cases (``only:``) or one circumstance's cases (``slice:``): never the default verdict's evidence."""
     return bool(slice_id(row)) or (row.get("sample") or "").strip().startswith("only:")

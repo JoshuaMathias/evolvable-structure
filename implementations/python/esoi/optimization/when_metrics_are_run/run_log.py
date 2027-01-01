@@ -152,6 +152,12 @@ def case_history(entries: List[Entry], component: str, impl: str, cases_sha: str
 OTHER_INPUTS = "#other-inputs"   # the end of a version whose case read something that changed since, or that can change without a sign: no version of today equals it
 
 
+def errors_before(path: Path, component: str, impl: str, cases_sha: str, is_current: Callable[[str], bool], digests: Dict[str, str]) -> List[str]:
+    """The cases that stopped on an error on a version that ``is_current``, in any run that is kept."""
+    entries = read(path)
+    return [cid for cid, outcomes in case_history(entries, component, impl, cases_sha, digests).items() if any(is_current(o.version) and raised(stored_row(entries[o.at - 1])) for o in outcomes)]
+
+
 FRESH = "fresh"   # how the ``status`` of a run's ``start`` begins when ``--fresh`` asked for it
 
 

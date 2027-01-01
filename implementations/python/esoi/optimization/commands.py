@@ -266,7 +266,7 @@ attest | | Say what a program can't: with --result, how one try of an alternativ
     --happened | default= metavar=WHAT | With --result: something happened while this way was used, and you don't put it down to the way; it is shown beside the result and strikes nothing out. Repeating a note with it in place of --crossed takes the crossing back, which only whoever raised it can do (--by), or all the owners together (--agreed-by)
     --agreed-by | default= metavar=NAMES | With --happened, --only-there or --undo: the other owners who agree to take back a crossed line that someone else raised, as NAME,NAME
     --each-separate | action=store_true | With --result 26/30: these are 30 separate answers, such as votes (without it, 26/30 is one try)
-    --where | default= metavar=CONDITION | With --result: under which condition it was tried, such as "northern territory" or "winter"; like is compared with like
+    --where | default= metavar=CONDITION | With --result: under which condition it was tried, such as "northern territory" or "winter"; results under one name are taken as alike
     --lower-is-better | group=direction action=store_true | With --result: a smaller number is better (said once is enough for the metric)
     --higher-is-better | group=direction action=store_true | With --result: a bigger number is better (said once is enough for the metric)
     --metric | default= metavar=METRIC_ID | With --result: which of the solution's metrics this is a result of (default: the deciding one)

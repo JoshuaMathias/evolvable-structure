@@ -203,8 +203,10 @@ def run_notes(meter: CallMeter, reused: Dict[str, Any], parts: list, builds: lis
         notes.append(f"replayed {amount(meter.calls_replayed, 'model call')} from the cassette (replayed cost: {meter.replayed_tokens_in} in / "
                      f"{meter.replayed_tokens_out} out tokens, ${figure(meter.replayed_cost_usd)}, {figure(meter.replayed_seconds)}s; "
                      "not part of this row's spend)")
-    if reused["cases"]:
-        notes.append(f"reused {amount(reused['cases'], 'case')} already run for this implementation version")
+    if here := reused["cases"] - reused["kept"]:
+        notes.append(f"reused {amount(here, 'case')} already run for this implementation version")
+    if reused["kept"]:
+        notes.append(f"{results_log.KEPT} {amount(reused['kept'], 'case')}, not run on this one")
     if reused["rescored"]:
         notes.append(f"scored {amount(reused['rescored'], 'kept answer')} again after the scorer changed, without running the implementation")
     notes.extend(foundation_parts.note_for(p, next(f.share for f in builds if f.name == p.name)) for p in parts)
@@ -325,11 +327,19 @@ def passed_later(choice: Choice, rows: List[Dict[str, Any]]) -> str:
     return f"Counted as failed, although a later try on this version passed: {tier_plan.named(later)}. Only the first answer of each case counts, or a way that varies would look better than it is" if later else ""
 
 
+def answered_after_errors(config: Config, choice: Choice, component: str, impl: str, cases_sha: str, rows: List[Dict[str, Any]]) -> List[str]:
+    """The note on cases that raised an error on this version before they answered: an outage, or a way that is tried until it answers. Nobody but a person can tell which."""
+    digests = {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases}
+    answered = {str(r["id"]) for r in rows if not run_log.raised(r)}
+    found = [cid for cid in run_log.errors_before(config.root / config.runs_log, component, impl, cases_sha, choice.version.is_current, digests) if cid in answered]
+    return [f"{amount(len(found), 'case')} raised an error on this version before answering ({tier_plan.named(found)}): was it an outage, or does this way often fail"] if found else []
+
+
 def nothing_new(run: Run, summary: Dict[str, Any], reused: Dict[str, Any]) -> str:
     """What to say in place of recording a result that is there already: every case has its answer on this version, and the newest result holds them. Blank otherwise."""
     config, component = run.config, run.component
     row = results_log.latest_results(config.results_path, whole=not run.sample.startswith("only:")).get(component, {}).get(run.impl)
-    if run.builds or reused["cases"] < len(run.cases) or row is None or (row.get("sample") or "").strip() != run.sample or stale_reason(config, component, row, False):
+    if run.builds or reused["kept"] or reused["cases"] < len(run.cases) or row is None or (row.get("sample") or "").strip() != run.sample or stale_reason(config, component, row, False):
         return ""
     if any(abs(float(row.get(key) or 0) - float(summary.get(key) or 0)) > 1e-6 for key in ("cases", "passed", "balanced")) or bool(row.get("balanced")) != ("balanced" in summary):
         return ""
@@ -411,7 +421,9 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
         return summary, rows
     if args.record and not args.fresh and (said := passed_later(choice, rows)):
         say(said)
-    finish_run(run, summary, rows, notes + run_notes(meter, reused, parts, builds), stopped)
+    for said in (failed := answered_after_errors(config, choice, component, impl, cases_sha, rows) if args.record else []):
+        say(f"Note: {said}?")
+    finish_run(run, summary, rows, notes + failed + run_notes(meter, reused, parts, builds), stopped)
     if args.record:
         record_run(run, summary, rows, parts)
         if not summary.get("stopped"):
@@ -434,7 +446,7 @@ def scored_before(target: Target, args: argparse.Namespace, choice: Choice, scor
 
 def rows_to_reuse(config: Config, component: str, impl: str, cases_sha: str, args: argparse.Namespace, choice: Choice, score: Any) -> Dict[str, Dict[str, Any]]:
     """The rows this version already has for the cases, so they are not run again: none for ``--fresh``, for named cases (asked for by name to be
-    run), in the plain command (it takes only cases that are due) or for a scorer that reads stored results (``NO_REUSE``). A case confirmed on earlier versions keeps its pass. A recorded
+    run), in the plain command (it takes only cases that are due) or for a scorer that reads stored results (``NO_REUSE``). Where a run costs something, a case confirmed on earlier versions keeps its pass (``kept``); where it is free, it is run. A recorded
     run takes the first answer of each case, passed or failed. In any other a case that still needs a pass is run again: what made it fail may have been mended where no version shows it."""
     survey = args.keep_going is not None and choice.spends
     if args.fresh or choice.queued or getattr(score, "NO_REUSE", False) or (args.only and "*" not in args.only and not survey):
@@ -443,8 +455,8 @@ def rows_to_reuse(config: Config, component: str, impl: str, cases_sha: str, arg
     digests = {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases}
     found = run_log.reusable(config.root / config.runs_log, component, impl, cases_sha, version.current.split(";")[0].split("#")[0], version.is_current, digests,
                              lambda kept: choice.inputs.still_holds(kept) and choice.scorers.same(kept), args.record)
-    if confirmed := [cid for cid in choice.plan.confirmed() if cid not in found]:      # not run again: the latest pass stands
-        found.update({cid: row for cid, row in run_log.reusable(config.root / config.runs_log, component, impl, cases_sha, version.current.split(";")[0].split("#")[0], lambda v: True,
+    if confirmed := [cid for cid in choice.plan.confirmed() if choice.spends and cid not in found]:      # not paid for again: the latest pass stands
+        found.update({cid: {**row, "kept": True} for cid, row in run_log.reusable(config.root / config.runs_log, component, impl, cases_sha, version.current.split(";")[0].split("#")[0], lambda v: True,
                                                                 {cid: digests[cid] for cid in confirmed}, choice.scorers.same).items() if row["ok"]})
     settled = set(found if args.record else choice.plan.settled())
     timed = balance.rounding_matters(config.balance.get(component))      # an earlier esoi wrote a short time down as 0.0
