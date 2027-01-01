@@ -92,7 +92,7 @@ def after_run(config, component: str) -> List[str]:
     from esoi.structure.intent_registry import registry as registry_module
     from esoi.structure.intent_registry.registry import harness_arms
     from esoi.structure.intent_registry.tables import ids
-    registry, history = registry_module.load(config), results_log.all_results(config.results_path).get(component, {})
+    registry, history = registry_module.load(config), stage_standings.counted_history(config, component, results_log.all_results(config.results_path).get(component, {}), stale_reason)
     lines: List[str] = []
     for metric in registry.metrics:
         stages, errors = cascade_stages.load_stages(config, metric)

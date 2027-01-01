@@ -23,7 +23,7 @@ from esoi.optimization.leaderboard.arm_kinds import is_ablation
 from esoi.optimization.leaderboard.case_identity import cases_key, comparable_with, largest_run, scorers_differ, unverified
 from esoi.optimization.leaderboard.held_out_parts import case_numbers, case_runs, part_of, part_row, whole_row
 from esoi.optimization.leaderboard.ranking import estimate, pass_rate, rank, uses_balanced
-from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial, keeps_earlier_passes
+from esoi.optimization.leaderboard.results_log import OUTDATED, Row, Rows, counting, is_partial, keeps_earlier_passes
 from esoi.optimization.leaderboard.rival_pairing import history_of, looks_between, rival_pairs
 from esoi.optimization.leaderboard.switching_policy import ALPHA, Policy
 from esoi.terminal_text import amount
@@ -229,7 +229,7 @@ def decisions(rows: Rows, selected: str, eval_dir: Optional[Path] = None, histor
             decision = untested_decision(own, rival, selected, policy) if test is None else tested_decision(own, rival, selected, policy, test)
             decision.p_incumbent = None if test is None else test.p
             decision = both_parts(replace(decision, chosen_on=part[1]), selected)
-        decision.choosing = [r for row in history_of(rows, history).get(decision.rival, []) if not is_partial(row) and not row.get("not_known")
+        decision.choosing = [r for row in counting([r for r in history_of(rows, history).get(decision.rival, []) if not is_partial(r)]) if not row.get("not_known")
                              and (r := part_row(per_case, row, policy.holdout, False) if policy.holdout else row) is not None]
         out.append(decision if policy.unread else gates_first(decision, selected))
     return out
@@ -270,11 +270,11 @@ def both_parts(decision: Decision, selected: str) -> Decision:
 
 def replacing(found: List[Decision]) -> List[Decision]:
     """The rivals that are to replace the selected arm, best first: on the cases that choose, where a part is held out. The first of them did at least as well as each other one it was compared with on
-    the way, on the most cases the two share (``side_by_side``): both can be ahead of the selected arm on a few cases, and far apart on all."""
+    the way, on the most cases the two share (``side_by_side``): both can be ahead of the selected arm on a few cases, and far apart on all. One with a result that counts today comes before any without."""
     ahead = {d.rival: d for d in found if d.outcome == "rival" and d.switch}
     order = [ahead[row["impl"]] for row in rank({name: (d.chosen_on or (d.own, d.other))[1] for name, d in ahead.items()})]
-    best = functools.reduce(lambda first, other: other if side_by_side(first, other) > 0 else first, order) if order else None
-    return sorted(order, key=lambda d: d is not best)
+    best = functools.reduce(lambda first, other: other if side_by_side(first, other) > 0 else first, [d for d in order if not d.other.get(OUTDATED)] or order) if order else None
+    return sorted(order, key=lambda d: (d is not best, bool(d.other.get(OUTDATED))))
 
 
 def side_by_side(first: Decision, other: Decision) -> float:
@@ -288,7 +288,7 @@ def as_good(found: List[Decision], winner: str) -> List[str]:
     """The other rivals that are to replace the selected arm as much as ``winner``: exactly as good as it, compared with each other."""
     ahead = replacing(found)
     best = next((d for d in ahead if d.rival == winner), None)
-    return [d.rival for d in ahead if best is not None and d is not best and side_by_side(best, d) == 0]
+    return [d.rival for d in ahead if best is not None and d is not best and bool(d.other.get(OUTDATED)) == bool(best.other.get(OUTDATED)) and side_by_side(best, d) == 0]
 
 
 def gates_first(decision: Decision, selected: str) -> Decision:

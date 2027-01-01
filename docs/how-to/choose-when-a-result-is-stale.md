@@ -86,7 +86,10 @@ the globs of a metric whose command runs the component is not counted; every oth
 
 ## What a stale row does
 
-`esoi leaderboard` says it beside the verdict, for the selected implementation and for a rival the verdict rests on, and `--strict` fails on both.
+Where an implementation has a result that counts today, only such results are ranked, compared and chosen on. One of an earlier version on more cases is named under the ranking, with why it doesn't count.
+
+Where it has none, its old result is still shown, marked `[doesn't count today]`. `esoi leaderboard` says it beside the verdict, for the selected implementation and for a rival the verdict rests on, and
+`--strict` fails on both. A rival with a result that counts is chosen before one without, and `esoi select --promote` adopts nothing on a result that doesn't count.
 
 Otherwise nothing, until it is worth acting on. `esoi run --stale` reports it as measured code changed and re-runs what is free and over in seconds (a minute in all), a selected arm that was
 never measured, a selected arm whose declared expiration has passed, the selected arms a pending decision or release depends on

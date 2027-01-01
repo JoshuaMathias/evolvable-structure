@@ -4,7 +4,7 @@ from __future__ import annotations
 from fractions import Fraction
 from typing import Dict, List, Optional, Tuple
 
-from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial
+from esoi.optimization.leaderboard.results_log import OUTDATED, Row, Rows, counting, is_partial
 
 
 def pass_rate(row: Row) -> float:
@@ -39,12 +39,21 @@ def cost_known(row: Row) -> bool:
 
 
 def shown(history: Dict[str, List[Row]]) -> Rows:
-    """The result each implementation is shown and ordered by: of the newest cases it was run on, the newest run of the most of them. Named cases count only where there is nothing else."""
+    """The result each implementation is shown and ordered by: of the newest cases it was run on, the newest run of the most of them. Named cases count only where there is nothing else, and results
+    that don't count today only where none does (``results_log.counting``)."""
     out: Rows = {}
     for impl, rows in history.items():
-        whole = [r for r in rows if not is_partial(r)] or rows
+        whole = counting([r for r in rows if not is_partial(r)] or rows)
         out[impl] = max(enumerate(r for r in whole if r.get("cases_sha") == whole[-1].get("cases_sha")), key=lambda at: (int(float(at[1].get("cases") or 0)), at[0]))[1]
     return out
+
+
+def passed_over(history: Dict[str, List[Row]]) -> List[Row]:
+    """The results on more cases than the ones ``shown`` instead of them, because they don't count today: whoever remembers such a number is told why it isn't there."""
+    seen = shown(history)
+    unmarked = shown({impl: [{k: v for k, v in r.items() if k != OUTDATED} for r in rows] for impl, rows in history.items()})
+    more = {impl: row for impl, row in unmarked.items() if int(float(row.get("cases") or 0)) > int(float(seen[impl].get("cases") or 0))}
+    return [next(r for r in reversed(history[impl]) if {**r, OUTDATED: ""} == {**row, OUTDATED: ""}) for impl, row in sorted(more.items())]
 
 
 def rank(rows: Rows) -> List[Row]:

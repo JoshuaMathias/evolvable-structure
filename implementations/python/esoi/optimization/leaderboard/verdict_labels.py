@@ -9,11 +9,11 @@ from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry
 from esoi.optimization.leaderboard import declared_choice, gate_cases
 from esoi.optimization.leaderboard.arm_selection import selected_arm
-from esoi.optimization.leaderboard.results_log import Row, Rows, as_whole, latest_by_impl, per_case_rows, slice_results
+from esoi.optimization.leaderboard.results_log import Row, Rows, latest_by_impl, per_case_rows, slice_results
 from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.leaderboard.rival_decisions import NOT_ENOUGH, NO_VERDICT, best_guess, decisions, replacing
 from esoi.optimization.leaderboard.rival_pairing import rival_pairs
-from esoi.optimization.leaderboard.stage_standings import counted_results, scored_by_case
+from esoi.optimization.leaderboard.stage_standings import counted_results, slice_history
 from esoi.optimization.leaderboard.switching_policy import Policy, policy_for
 
 
@@ -21,11 +21,12 @@ def slice_verdicts(config: Config, component: str, incumbent: str) -> List[Tuple
     """``(circumstance id, verdict label, detail)`` of ``incumbent`` in each circumstance the component has slice rows for
     (``slice_results``). A slice verdict is a PROPOSAL read by a person: nothing is selected by it. Name the incumbent the
     marginal-value rule names (the no-add-on baseline arm, to which a tie goes), not the arm that is selected. An add-on must show
-    its marginal value, so a slice is judged with ``require_significance``, case by case like any other pair."""
+    its marginal value, so a slice is judged with ``require_significance``, case by case like any other pair, on the same runs as the whole set (``slice_history``)."""
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
     out = []
     per_case = per_case_rows(config)
-    for cid, group in sorted(slice_results(config.results_path).get(component, {}).items()):
-        history = {impl: [as_whole(scored_by_case(config, component, r)) for r in found] for impl, found in group.items()}
+    for cid in sorted(slice_results(config.results_path).get(component, {})):
+        history = with_scorers(config, {component: slice_history(config, component, cid, stale_reason)})[component]
         out.append((cid, *verdict({impl: found[-1] for impl, found in history.items()}, incumbent, config.evaluation, history,
                                   [r for r in per_case if cid in tables.ids(r.get("circumstances", ""))], Policy(require_significance=True))))
     return out

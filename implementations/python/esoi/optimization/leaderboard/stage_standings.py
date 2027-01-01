@@ -84,13 +84,14 @@ def standings(stages: List[Stage], history: Dict[str, List[Row]], today: Optiona
         if not rows or arm_kinds.is_ablation(rows[-1], eval_dir):
             continue
         standing = Standing(impl)
+        doubted = stale if len(results_log.counting(rows)) == len(rows) else (lambda row: row.get(results_log.OUTDATED) or stale(row))      # one that doesn't count today gives way to one that does
         for index, group in rows_per_stage(stages, rows).items():
-            if why := expiry(stages[index], group[-1], today, stale):
+            if why := expiry(stages[index], group[-1], today, doubted):
                 standing.expired[index] = (group[-1], why)
             else:
-                counting = [r for r in group if same_version(r, group[-1]) and not expiry(stages[index], r, today, stale)]
+                counting = [r for r in group if same_version(r, group[-1]) and not expiry(stages[index], r, today, doubted)]
                 standing.rows[index] = pooled_row(counting)
-                standing.others[index] = other_case_rows(stages[index], group, standing.rows[index], today, stale)
+                standing.others[index] = other_case_rows(stages[index], group, standing.rows[index], today, doubted)
         out[impl] = standing
     return out
 
@@ -164,7 +165,8 @@ TRIED_AGAIN = "failed and then passed on this version"      # what an earlier ve
 
 def tried_again(row: Row) -> bool:
     """Whether a result took passes from earlier runs and tried only the failures again. One that reused nothing was a whole run."""
-    return TRIED_AGAIN in (row.get("details") or "") and REUSED.search(row["details"]) is not None
+    details = results_log.of_run(row, "details")
+    return TRIED_AGAIN in details and REUSED.search(details) is not None
 
 
 REPLAYED = re.compile(r"\breplayed \d+ model call(?:s|\(s\))? from the cassette")
@@ -172,9 +174,9 @@ REPLAYED = re.compile(r"\breplayed \d+ model call(?:s|\(s\))? from the cassette"
 
 def is_replay(row: Row) -> bool:
     """Whether a recorded run measured nothing again: every case was reused from an earlier run, or every model call was answered from a recording."""
-    details = row.get("details") or ""
+    details = results_log.of_run(row, "details")
     reused = REUSED.search(details)
-    every_case = reused is not None and int(reused.group(1)) >= int(float(row.get("cases") or 0))
+    every_case = reused is not None and int(reused.group(1)) >= int(float(results_log.of_run(row, "cases") or 0))
     return every_case or (REPLAYED.search(details) is not None and not float(row.get("model_calls") or 0))
 
 
@@ -182,8 +184,9 @@ def without_replays(rows: List[Row]) -> List[Row]:
     """The runs that hold evidence of their own, oldest first: a replay (``is_replay``) of a result already among them is left out. A replay whose counts no
     other run has is kept once, since it is then the only record of the run it repeats."""
     kept: List[Row] = []
+    found = lambda row: (results_log.of_run(row, "passed"), results_log.of_run(row, "balanced"))      # noqa: E731
     for row in sorted(rows, key=is_replay):   # the runs that measured come first
-        if not (is_replay(row) and any((r.get("passed"), r.get("balanced")) == (row.get("passed"), row.get("balanced")) for r in kept)):
+        if not (is_replay(row) and any(found(r) == found(row) for r in kept)):
             kept.append(row)
     return [r for r in rows if any(r is k for k in kept)]
 
@@ -261,18 +264,15 @@ def made_of(table, row: Row, scores: List[float], costs: list, seconds: list) ->
 
 def scored_by_case(config, component: str, row: Row) -> Row:
     """A result with the score it has when each case is scored with its own cost and time. One that an earlier version scored on the averages is worked out again from what was kept of its cases, or has
-    ``not_known``: why it can't be, so that the two are never compared."""
+    ``not_known``: why it can't be, so that the two are never compared. What is worked out says so (``score_basis``), so it is worked out once however often it is asked."""
     from esoi.optimization.measurement_harness import balance
     table = config.balance.get(component)
     slice_of, whole = results_log.slice_id(row), results_log.as_whole(row)
-    run = row
-    if slice_of:      # what is noted of a run stands in the row of its whole
-        run = next((r for r in reversed(results_log.all_results(config.results_path).get(component, {}).get(row["impl"], [])) if all((r.get(k) or "") == (whole.get(k) or "") for k in ("date", "git_sha", "cases_sha", "sample"))), row)
     if row.get("not_known"):      # its line leaves a count blank (``results_log.blank_counts``)
         return row
-    if tried_again(run):
+    if tried_again(row):
         return {**row, "not_known": "cases that had failed were tried again until they passed, and an earlier version counted that. The first answers count"}
-    if results_log.keeps_earlier_passes(run):
+    if results_log.keeps_earlier_passes(row):
         return {**row, "not_known": "some of its passes are from earlier versions, which is enough for the tier and not for a comparison"}
     if row.get("score_basis") == balance.TOTAL_ONLY:
         return {**row, "not_known": f"the score isn't known: [balance.{component}] counts what each case cost and took, and only the total was kept"}
@@ -301,7 +301,7 @@ def scored_by_case(config, component: str, row: Row) -> Row:
         scores = {}
     if not scores:
         return {**row, "not_known": f"the score isn't known: an earlier version worked it out on the averages of the run, [balance.{component}] counts each case, and what is kept of its cases doesn't give that score"}
-    return {**row, "balanced": f"{math.fsum(scores.values()) / len(scores):.4f}", "case_scores": json.dumps(scores)}
+    return {**row, "balanced": f"{math.fsum(scores.values()) / len(scores):.4f}", "case_scores": json.dumps(scores), "score_basis": balance.BY_CASE}
 
 
 def keep_case_runs(config, component: str, standing: Dict[str, "Standing"], per_case: Optional[List[Row]] = None) -> None:
@@ -313,36 +313,59 @@ def keep_case_runs(config, component: str, standing: Dict[str, "Standing"], per_
 
 
 def counted_results(config, stale: Optional[Callable] = None) -> Dict[str, Dict[str, List[Row]]]:
-    """Every result as each command that decides or shows a decision reads it: the repeated runs of one version of the code as one result (``pooled_history``)."""
+    """Every result as each command that decides or shows a decision reads it: the repeated runs of one version of the code as one result, and each that doesn't count today marked (``pooled_history``)."""
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
     if not (results := results_log.all_results(config.results_path)):
         return {}
     with intents.one_state(config):
-        return {c: pooled_history(found, lambda row, c=c: (stale or stale_reason)(config, c, row, False), config) for c, found in results.items()}
+        return {c: counted_history(config, c, found, stale or stale_reason) for c, found in results.items()}
 
 
-def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str], config=None) -> Dict[str, List[Row]]:
+def counted_history(config, component: str, history: Dict[str, List[Row]], stale: Callable, cases: Optional[Callable[[str], FrozenSet[str]]] = None) -> Dict[str, List[Row]]:
+    """``pooled_history`` of one component by the one rule for what counts, ``stale`` (``stale_reasons.stale_reason``): runs are pooled unless a row is malformed or of other cases, and what doesn't count
+    for any reason, changed or uncommitted code among them, is marked."""
+    return pooled_history(history, lambda row: stale(config, component, row, False), config, lambda row: stale(config, component, row, True), cases)
+
+
+def slice_history(config, component: str, circumstance: str, stale: Callable) -> Dict[str, List[Row]]:
+    """The results of one circumstance's cases, each read as a whole run of them: the same runs, pooled and marked by the same rule, as for all the cases (``counted_history``)."""
+    log = once_per_snapshot(("per-case log", str(config.root / config.per_case)), lambda: results_log.per_case_rows(config))
+    found = results_log.slice_results(config.results_path).get(component, {}).get(circumstance, {})
+    rows = {impl: [results_log.as_whole(scored_by_case(config, component, r)) for r in rs] for impl, rs in found.items()}
+    cases: Dict[str, set] = {}
+    for r in log:
+        if r.get("component") == component and circumstance in ids(r.get("circumstances", "")):
+            cases.setdefault(r.get("impl", ""), set()).add(r["case_id"])
+    return counted_history(config, component, rows, stale, lambda impl: frozenset(cases.get(impl, ())))
+
+
+def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str], config=None, outdated: Optional[Callable[[Row], str]] = None,
+                   cases: Optional[Callable[[str], FrozenSet[str]]] = None) -> Dict[str, List[Row]]:
     """A results history (``{impl: rows, oldest first}``) with each arm's repeated runs on the same cases and sample read as one result: the
     rows that still count (``stale`` says why a row does not) and share a ``cases_key``, a commit and a scorer (``same_version``) become one ``pooled_row``
     placed where the newest of them stood; a row that no longer counts stays as it is, so an old run of other code never joins a pool.
-    Named cases and slices are not pooled. With ``config`` a pool also carries the outcomes of each case (``with_case_runs``), which the paired test reads."""
+    Named cases and slices are not pooled. With ``config`` a pool also carries the outcomes of each case (``with_case_runs``), which the paired test reads; ``cases`` says which ones of an implementation
+    where the rows are of a part. ``outdated`` says of a row why it doesn't count today, which is then noted on it (``results_log.OUTDATED``). Both questions are asked of the rows as they were recorded."""
     out: Dict[str, List[Row]] = {}
-    for impl, rows in history.items():
-        rows = rows if config is None else [scored_by_case(config, row.get("component", ""), row) for row in rows]
+    for impl, recorded in history.items():
+        rows = recorded if config is None else [scored_by_case(config, row.get("component", ""), row) for row in recorded]
+        part = None if cases is None else cases(impl)
         groups: Dict[tuple, List[int]] = {}
         for position, row in enumerate(rows):
             sha = (row.get("git_sha") or "").strip()
             if sha and not sha.endswith("-dirty") and not results_log.is_partial(row):
                 groups.setdefault((case_identity.cases_key(row), sha, row.get("code_shas") or "", row.get("scorer_fingerprint") or ""), []).append(position)
-        groups = {key: [i for i in members if not stale(rows[i])] for key, members in groups.items() if len(members) > 1}      # a single run needs no question
+        groups = {key: [i for i in members if not stale(recorded[i])] for key, members in groups.items() if len(members) > 1}      # a single run needs no question
         merged = {members[-1]: pooled_row([rows[i] for i in members]) for members in groups.values() if len(members) > 1}
         if config is not None:
-            merged = {i: with_case_runs(config, row.get("component", ""), row) for i, row in merged.items()}
+            merged = {i: with_case_runs(config, row.get("component", ""), row, part) for i, row in merged.items()}
             latest = {case_identity.cases_key(row): row for row in rows}
-            merged.update({i: with_case_runs(config, row.get("component", ""), merged.get(i, row), older=True) for i, row in enumerate(rows)
+            merged.update({i: with_case_runs(config, row.get("component", ""), merged.get(i, row), part, older=True) for i, row in enumerate(rows)
                            if not results_log.is_partial(row) and case_identity.scorers_differ(row, latest[case_identity.cases_key(row)])})
         dropped = {i for members in groups.values() if len(members) > 1 for i in members[:-1]}
-        out[impl] = [merged.get(i, row) for i, row in enumerate(rows) if i not in dropped]
+        kept = {i: merged.get(i, row) for i, row in enumerate(rows) if i not in dropped}
+        why = {} if outdated is None else {i: outdated(recorded[i]) for i, row in kept.items() if not results_log.is_partial(row)}
+        out[impl] = [{**row, results_log.OUTDATED: why[i]} if why.get(i) else row for i, row in kept.items()]
     return out
 
 
@@ -519,10 +542,8 @@ def decision_for(config, component: str, stages: List[Stage], history: Dict[str,
     names = sorted({n for s in stages for n in s.requirement.part_names})
     parts: Dict[str, Dict[str, Standing]] = {}
     if names:
-        found = results_log.slice_results(config.results_path).get(component, {})
         for name in names:
-            parts[name] = standings(stages, {impl: [results_log.as_whole(scored_by_case(config, component, r)) for r in rows] for impl, rows in found.get(name, {}).items()},
-                                    today, stale, config.evaluation)
+            parts[name] = standings(stages, slice_history(config, component, name, lambda config, component, row, strict: stale(row)), today, stale, config.evaluation)
             keep_case_runs(config, component, parts[name], evidence.of_part(name).per_case)
     from esoi.optimization.leaderboard import structure_tie
     decision = decide(stages, standing, config.evaluation, incumbent, parts, others, sufficient_index, baseline, evidence)

@@ -12,7 +12,7 @@ from esoi.optimization.leaderboard.ranking import result_words
 from esoi.optimization.leaderboard.results_log import Row
 from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.leaderboard.cascade_stages import Stage, expectation_notes, load_stages, unwatched
-from esoi.optimization.leaderboard.stage_standings import decision_for, next_stage
+from esoi.optimization.leaderboard.stage_standings import counted_results, decision_for, next_stage
 from esoi.structure.intent_registry.specs import is_archived
 
 
@@ -190,7 +190,7 @@ def run_cli(config, solution: str = "", strict: bool = False, say: Callable[[str
     if solution and solution not in (known := [r["solution_id"] for r in loaded.every_solution()]):
         say(failure(f"{solution!r} is not a solution here; the solutions are: {', '.join(known[:12]) or 'none yet'}"))
         return 2
-    history = with_scorers(config, results_log.all_results(config.results_path))
+    history = with_scorers(config, counted_results(config))
     graded = graded_evidence(config, today)
     run = CascadeRun(config, loaded, graded, history, today, say)
     from esoi.optimization.leaderboard import selection_line

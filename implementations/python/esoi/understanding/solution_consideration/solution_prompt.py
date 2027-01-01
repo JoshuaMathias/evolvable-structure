@@ -257,9 +257,10 @@ def results_section(network: Network, sid: str, selected: str) -> Section:
         if not arms:
             lines.append(f"{component}: no recorded result in {log}")
             continue
-        arms = stage_standings.pooled_history(arms, cascade_staleness(network, component), network.config if network.on_disk else None)
+        arms = counted(network, component)
         lines.append(f"{component} ({log}), one result per implementation, best first:")
         ranked = sorted(ranking.rank(ranking.shown(arms)), key=results_log.is_partial)
+        lines += [f"  Not ranked, {row['impl']}: {ranking.result_words(row)} on more cases doesn't count today ({clip(row[results_log.OUTDATED], 160)})" for row in ranking.passed_over(arms)]
         lines += ["  " + "Not ranked, named cases only: " * results_log.is_partial(row) + result_line(network, component, row, len(arms[row["impl"]]), selected) for row in ranked]
     if not lines:
         lines.append("No metric of this solution names a command that records results, so nothing is measured yet.")
@@ -309,7 +310,7 @@ def metric_cascade_lines(network: Network, sid: str, selected: str) -> List[str]
             lines.append("  No results yet at any stage")
             continue
         stale = cascade_staleness(network, component)
-        decision = decision_for(network.config, component, stages, network.history[component], stale, network.today, selected or "",
+        decision = decision_for(network.config, component, stages, counted(network, component), stale, network.today, selected or "",
                                 sufficient=switching_policy.sufficient_tier_for(network.config, sid))[1]
         if decision.winner:
             lines.append(f"  Chosen by the cascade: {decision.winner} at stage {stages[decision.stage].name}"
@@ -317,6 +318,13 @@ def metric_cascade_lines(network: Network, sid: str, selected: str) -> List[str]
                          + (f"; {decision.why}" if decision.why else ""))
         lines += [f"  Note: {clip(n, 240)}" for n in decision.notes]
     return lines
+
+
+def counted(network: Network, component: str) -> Dict[str, List[Dict[str, str]]]:
+    """The results of a component as the leaderboard counts them."""
+    from esoi.optimization.leaderboard import stage_standings
+    stale = cascade_staleness(network, component)
+    return stage_standings.pooled_history(network.history[component], stale, network.config if network.on_disk else None, stale)
 
 
 def cascade_staleness(network: Network, component: str) -> Callable[[Dict[str, str]], str]:

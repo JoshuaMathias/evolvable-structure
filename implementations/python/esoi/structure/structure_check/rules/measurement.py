@@ -207,7 +207,7 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
     from esoi.optimization.leaderboard.archived import component_baseline, without_archived
     baseline = component_baseline(config, comp)   # a baseline is a workaround kept to measure against, never a rival to adopt (S10, like S33)
     history = {impl: rs for impl, rs in without_archived(config, ctx.history.get(comp, {}), sel, comp).items() if impl not in baseline or impl == sel}
-    pooled = stage_standings.pooled_history(history, lambda row: stale_reason(config, comp, row, False), config)   # repeats of one arm are one result; S10 reads every row, so only a defective row or other cases keep one out
+    pooled = stage_standings.counted_history(config, comp, history, stale_reason)   # repeats of one arm are one result; where none of an arm's results counts today, S10 reads the old ones
     declared = declared_choice.declared_decision(config, ctx.registry, comp, pooled, sel, lambda row: stale_reason(config, comp, row, False))
     if declared is not None:   # the metric's stage declares what lead a challenger needs (lead=, tie-break=): that decision, not the plain comparison, says who is to replace the selected arm
         beaten = [declared.winner] if declared.winner != sel else []
@@ -352,12 +352,13 @@ def rival_advice(ctx: Context, sid: str, comp: str, sel: str) -> None:
     if not ctx.strict and not any(w["rule"] == "S20" and w["path"].startswith(f"{sid}:") for w in ctx.registry.waivers):
         return   # nothing would be said, and no waiver is there to be found in use
     results = ctx.results.get(comp, {})
-    for impl, rival_why in stale_rivals(ctx.config, comp, results, sel, stale_reason, ctx.history.get(comp)):
+    history = stage_standings.counted_history(ctx.config, comp, ctx.history.get(comp, {}), stale_reason)
+    for impl, rival_why in stale_rivals(ctx.config, comp, results, sel, stale_reason, history):
         waived = ctx.waived("S20", f"{sid}:{impl}")   # in use now, though only --strict reports the finding
         if ctx.strict and not waived:   # information: a changed file never fails the check or blocks a commit
             ctx.stale_info.append(f"S20 {sid}: the verdict compares {sel} with rival {impl}, but {rival_why}; "
                                 f"re-run `esoi run {comp} --impl {impl} --record` when a decision depends on the comparison")
-    for impl, rival_why in incomparable_rivals(results, sel, ctx.config.evaluation, ctx.history.get(comp)):
+    for impl, rival_why in incomparable_rivals(results, sel, ctx.config.evaluation, history):
         waived = ctx.waived("S20", f"{sid}:{impl}")
         if ctx.strict and not waived:
             ctx.stale_info.append(f"S20 {sid}: rival {impl} is not comparable with {sel} ({rival_why}); "
