@@ -5,6 +5,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 ## Unreleased
 
 - **Results noted by hand promise less.** One name for all places (`--where "last season"`) no longer takes back your answer that the conditions differed. "More results would settle it" now says when they would. A way that isn't clearly better has "the better average so far", and where all got better with time, that is said. What must not happen and did, on a day nobody knows, is kept with `--meaning "yes, and nobody can say when"`, and no result is blamed. Nothing to change. The paper page has [Decide without comparing](docs/how-to/apply-by-hand.md#decide-without-comparing).
+- **The seven lines on paper are shorter, and your notes from past days count.** The page for working by hand has [Try it on the days that are over](docs/how-to/apply-by-hand.md#try-it-on-the-days-that-are-over), asks for the plainest way beside the clever one, and checks a rule both ways: a good way should pass it, a wasteful one shouldn't. Nothing to change.
 
 ## 0.25.0 (2027-01-01)
 

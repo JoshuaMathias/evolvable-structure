@@ -111,7 +111,7 @@ def mismatches(seed, folder):
         differs("a tie", "are level" not in board or "proposed" in board + choice)
         return found
     winner = ident(first[0])
-    differs("who is ahead", f"{winner} is ahead" not in board)
+    differs("who is ahead", f"{winner} is ahead" not in board and f"{winner} has the better average so far" not in board)
     differs("how sure", sure != ("chance alone would rarely" in board))
     loses = not notes.lower and best < 0      # every way is below nothing: whether to do any of them comes first
     differs("every way loses", loses != ("every way loses" in board))

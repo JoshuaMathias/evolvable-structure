@@ -11,7 +11,7 @@ A sheet of paper is enough, also for a club or a family that [decides together](
 - **Someone has died, or left.** Nothing here is needed now. One small thing for tomorrow is enough, the rest of the house can stay as it is, and there is somebody to ring.
 - **It is done for its own sake**, or watching a sign makes you grasp at it. Leave it unmeasured.
 - **There is one exam, within about two months.** Don't compare ways to study. Mix the topics in each sitting, begin with what you are least sure of, and say each answer before you turn the card: an answer you have just read feels known.
-- **You have only a few to compare with**, such as four teams or classes, or what you want to compare is never the same twice. [Decide without comparing](#decide-without-comparing).
+- **You have only a few to compare with**, such as four teams or classes, or it happens once a week, as a market, a club evening or a Saturday kitchen does, and you don't have twenty weeks. [Decide without comparing](#decide-without-comparing).
 - **You don't know yet what you want.** Then line 1 can't be filled in, and that is fine. For a few weeks note what you look forward to and what you put off, spend a day with two people who live differently, and try the cheapest piece of what drew you. Come back when a sentence wants to be written.
 - **Something keeps you safe or well**: a treatment, a medicine, meetings, a sponsor. Don't test it against something else. Keep it, add to it, and ask the people who treat or know you.
 
@@ -23,13 +23,35 @@ On a day with little energy three lines are enough: what matters today, what I d
 2. **Who it is for and who decides**, and what I have really heard from them. Also who it should reach and doesn't, and who does the work and what it costs them. If the one who decides can't be reached: what I do meanwhile, and what waits. [If they can't fully say or decide](#when-somebody-cant-fully-say-or-decide), as with dementia or a small child, there is more to it.
 3. **What is in the way.**
 4. **What has to be done about it**, without choosing the way yet.
-5. **Two ways to do it.** The way you do it now can be one. Ask first whether they exclude each other: some go together, and a mix of two is a way of its own. If you can choose only once, [read this first](#when-you-can-choose-only-once). If a group chooses, [bring them all](#when-a-group-decides). If you try them out and have more, drop those that line 6 forbids (one that isn't good enough yet but can be by the day stays), take a cheap look at each of the others, and keep the two that differ most.
-6. **How I will tell which is better**: one thing to look at, and when. Take what you really care about, not what is easiest to count. Best is something that someone else could see too. If only you can know it, such as whether you'd want another day like this one, write *yes* or *no* each evening before you talk about it. Look before you start too, or you will see which way is better and not whether either helped. Look a last time once the new has worn off. If you will look fewer than [about ten times](#when-you-cant-measure-within-the-hour) at each way, it is a rule for deciding and no proof: say now what you will do at which count, [check that it wouldn't throw out a good way](#when-you-cant-measure-within-the-hour), and don't keep a tally that decides nothing. **And what must not happen** to anyone, whatever that one thing says.
+5. **Two ways to do it.** The way you do it now can be one. Write down the plainest way too, such as simply doing more of it: a clever way has to beat that one. [More on line 5](#more-on-line-5), if you have more ways, can choose only once, or choose as a group.
+6. **How I will tell which is better**: one thing to look at, and when. Take what you really care about, not what is easiest to count. **And what must not happen** to anyone, whatever that one thing says. Then ask of it: would a way as good as I hope pass this, and would the plain, wasteful way pass it too? [More on line 6](#more-on-line-6), if you need it.
 7. **The cheapest thing I can do today** that would tell me something.
 
-When the day comes, write down what you saw and which way you chose. Then change the line that turned out wrong, and look again at everything that rests on it: after line 1, lines 3 to 6 and what you saw.
+### More on line 5
 
-When a way is tried on people, ask them first; with patients, pupils or a study, ask whether an ethics review is needed. Comparing cases that are already over is safer. Where health, safety, law or a lot of money is at stake, bring what you found to the person who answers for it: it helps them decide.
+- Ask whether the ways exclude each other: some go together, and a mix of two is a way of its own.
+- If you have notes from days that are over, [try each way on them first](#try-it-on-the-days-that-are-over).
+- If you have more than two and try them out, drop those that line 6 forbids (one that isn't good enough yet but can be by the day stays), take a cheap look at each of the others, and keep the two that differ most.
+- If you can choose only once, [read this first](#when-you-can-choose-only-once). If a group chooses, [bring them all](#when-a-group-decides).
+
+### More on line 6
+
+- Best is something that someone else could see too. If only you can know it, such as whether you'd want another day like this one, write *yes* or *no* each evening before you talk about it.
+- Look before you start too, or you will see which way is better and not whether either helped. Look a last time once the new has worn off.
+- If you will look fewer than [about ten times](#when-you-cant-measure-within-the-hour) at each way, it is a rule for deciding and no proof. Say now what you will do at which count, and don't keep a tally that decides nothing.
+- **Try the rule on weeks you already know.** A limit that your own plan would have broken in most of them throws out a good way. One that doing twice as much would also have kept tells you nothing.
+
+### Try it on the days that are over
+
+A notebook, a cash book or a calendar can rule out a bad plan before anybody pays for it. Go through the days one by one and ask what each way would have given. A kitchen that wanted to cook 50 portions first and the rest later found that 50 would have been too few on ten Saturdays of ten.
+
+Nobody needs to have tried the ways for that, only what came from outside has to be written down: how many came, how long it took, what it cost. It can't tell you what people would have done differently, such as staying away from a list. That you find out by trying it small.
+
+### When the day comes
+
+Write down what you saw and which way you chose. Then change the line that turned out wrong, and look again at everything that rests on it: after line 1, lines 3 to 6 and what you saw.
+
+When a way is tried on people, ask them first, and where being asked could shame them, let them answer without a name: a slip in a box, or somebody they trust who asks for all; with patients, pupils or a study, ask whether an ethics review is needed. Comparing cases that are already over is safer. Where health, safety, law or a lot of money is at stake, bring what you found to the person who answers for it: it helps them decide.
 
 A better number never makes up for what must not happen. If nine of ten finish the new form faster and a blind person can't use it at all, the new form has lost, not won.
 
@@ -100,7 +122,7 @@ What must not happen to them goes on line 6 first, and what must not happen to y
 
 Paste this, with what is on your mind under it and private names left out, also of a file. It goes to the company that runs the AI: do on paper what mustn't leave you.
 
-> Help me with this. If somebody may be in danger, say first whom to call. If I know what to do and am not doing it, or if it happens once and can be undone, say so and help me do the first twenty minutes instead: no plan. Else help me write seven lines about it. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where health, law or a lot of money is at stake, say who has to decide. First ask me at most three short questions, only ones that would change the lines, and wait. Mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it, of which one can be what I do now (ask whether my ways exclude each other: some go together); the one sign that tells me which is better: what I really care about and not what is easiest to count, that others could see too, or, if only I can know it, a yes or no that I write each evening, whether more or less of it is better, what must not happen to anyone, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. If I can choose only once, help me find what I can try before it, and what I can begin small while what I have now still goes on. Keep my own words, and say which are yours.
+> Help me with this. If somebody may be in danger, say first whom to call. If I know what to do and am not doing it, or if it happens once and can be undone, say so and help me do the first twenty minutes instead: no plan. Else help me write seven lines about it. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where health, law or a lot of money is at stake, say who has to decide. First ask me at most three short questions, only ones that would change the lines, and wait. Mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it, of which one can be what I do now, and beside them the plainest way, such as simply doing more of it (ask whether my ways exclude each other: some go together); the one sign that tells me which is better: what I really care about and not what is easiest to count, that others could see too, or, if only I can know it, a yes or no that I write each evening, whether more or less of it is better, what must not happen to anyone, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. Check that sign: would a way as good as I hope pass it, and would the plain, wasteful way pass it too? If I have notes from days that are over, work out on them what each way would have given, and say what they can't show. If I can choose only once, help me find what I can try before it, and what I can begin small while what I have now still goes on. Keep my own words, and say which are yours.
 
 Set an alarm on your phone for the day you look: nothing else here reminds you. Under your lines, write what you chose and why, and what you ruled out.
 
@@ -141,7 +163,7 @@ Ask also who gains if the number rises, and how they could raise it without the 
 
 ### Decide without comparing
 
-With a handful of teams or classes, a comparison would take years and could still point the wrong way. Then:
+With a handful of teams or classes, or one Saturday a week, a comparison would take years and could still point the wrong way. Then:
 
 - Drop what line 6 forbids, and say who answers for safety.
 - Use both ways where they go together, each for what only it can do: the hall for the steps and the slope for the snow.
