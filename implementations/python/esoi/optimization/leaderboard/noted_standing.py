@@ -137,6 +137,18 @@ def named(condition: str) -> str:
     return condition or "no condition noted"
 
 
+def grows_better(held: Dict[str, List[Try]], direction: str) -> bool:
+    """Whether the later half of the tries is better than the earlier one for every alternative, each with at least four on different days: practice, or a season that helps them all."""
+    def halves(found: List[Try]) -> bool:
+        dated = sorted((t for t in found if t.date), key=lambda t: t.date)
+        half = len(dated) // 2
+        if len(dated) < 4 or len(dated) < len(found) or dated[half - 1].date == dated[-half].date:
+            return False
+        early, late = (average([v for t in part for v in t.values]) for part in (dated[:half], dated[-half:]))
+        return late < early if direction == "lower" else late > early
+    return bool(held) and all(halves(found) for found in held.values())
+
+
 LOOKED_OFTEN = "Whoever looks after each new result and stops at a good moment is misled more often than that."
 
 
@@ -176,17 +188,19 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gat
                        + ": note more results, or choose by what you care about.", level=True)
     if order := one_after_the_other({impl: [(t.date, f"{t.condition} {t.reason}") for t in found] for impl, found in held.items()}):
         note += f" {order}"
+    if grows_better(held, direction):
+        note += " Every one of them got better with time, so an average counts the first tries as much as the last. Look at the last tries of each, equally many tries in and at the same time."
     pairs = {impl: list(zip(parts[best], parts[impl])) for impl in ranked[1:]}
     values, counted = [{v for p in found for v in p} for found in parts.values()], all(t.result.kind == NUMBER for found in held.values() for t in found)
     exact = (f"{best} is ahead, and each way gave the same number every time. What isn't known is whether other examples would show it too, so note results from others."
              if all(len(v) == 1 for v in values) and counted and all(sum(map(len, found)) > 1 for found in parts.values()) else "")
     if max(least_chance(p) for p in pairs.values()) * rivals >= alpha:
-        return stands(best, False, exact or f"can't tell yet: {best} is ahead, but with so few results the next ones may go the other way. {how_many_more(pairs, rivals, alpha)}{' Where the same example gives the same number every time, note other examples.' if counted else ''}")
+        return stands(best, False, exact or f"can't tell yet: {best} has the better average so far, and with so few results the next ones may turn that round. {how_many_more(pairs, rivals, alpha)}{' Where the same example gives the same number every time, note other examples.' if counted else ''}")
     passed = gate({impl: [t for t in found if t.condition in shared] for impl, found in held.items()})
     if passed.asks:
         return stands(best, False, f"{best} is ahead so far, and how sure that is can't be said before this is known. {passed.asks.text}", asks=passed.asks)
     if passed.unfair:
-        return Verdict("", False, f"this can't count as a fair comparison, because {passed.unfair}." + (" Say with each result where it was tried (--where), and compare them under the same one" if passed.where else " Ask somebody who was there, or choose by what you know"), False)
+        return Verdict("", False, f"this can't count as a fair comparison, because {passed.unfair}." + (" If each was tried in several places or by several teams, say with each result which one it was (--where): they are then compared only where both were tried. One name for all of them changes nothing" if passed.where else " Ask somebody who was there, or choose by what you know"), False)
     if passed.held is not held and sum(map(len, passed.held.values())) < sum(len([t for t in found if t.condition in shared]) for found in held.values()):   # one event noted several times counts once
         return compare(passed.held, direction, alpha)
     odds = min(1.0, max(chance_within(p) for p in pairs.values()) * rivals)   # the least certain of the comparisons, corrected for how many there are
@@ -194,7 +208,7 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gat
     if odds < alpha:
         times = max(1, round(odds * 100))
         return stands(best, True, exact or f"{best} is ahead, and chance alone would rarely give a gap this large ({'less than once' if odds < 0.005 else f'about {times} time' + ('s' if times > 1 else '')} in 100{corrected}). {LOOKED_OFTEN}")
-    return stands(best, False, exact or f"can't tell yet: {best} is ahead, but chance alone would give a gap this large about {round(odds * 100)} times in 100{corrected}. More results would settle it. {LOOKED_OFTEN}")
+    return stands(best, False, exact or f"can't tell yet: {best} has the better average so far, and chance alone would give a gap this large about {round(odds * 100)} times in 100{corrected}. More results help only if the same people or teams try each way, in the same places. {LOOKED_OFTEN}")
 
 
 @dataclass

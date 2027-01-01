@@ -90,10 +90,10 @@ def same_notes(found: List[Try]) -> List[Tuple[int, Try]]:
 
 
 def harm(config: Any, solution_id: str, held: Held, never: str) -> Tuple[Optional[Open], str]:
-    """Whether what must not happen did, for each result that doesn't say; and what nobody can say of it."""
+    """Whether what must not happen did, for each result that doesn't say; and what nobody can say of it. What happened on a day that nobody knows is never put to a result."""
     if not never:
         return None, ""
-    unknown = []
+    unknown, sometime = [], []
     said = said_about(config, solution_id, "harm")
     for impl, found in held.items():
         mine = [a for a in said if about(a[0], impl)]
@@ -101,7 +101,8 @@ def harm(config: Any, solution_id: str, held: Held, never: str) -> Tuple[Optiona
         told = {n: next((a[1] for a in reversed(mine) if covers(a, n, one.date)), None) for n, one in silent}
         means = {n: closed_answers.read("harm", told[n]).meaning if told[n] else "" for n, _ in silent}
         unknown += [impl] if "unknown" in means.values() else []
-        silent = [(n, one) for n, one in silent if means[n] not in ("no", "unknown")]
+        sometime += [impl] if "sometime" in means.values() else []
+        silent = [(n, one) for n, one in silent if means[n] not in ("no", "unknown", "sometime")]
         if not silent:
             continue
         answer, claim = next((told[n] for n, _ in silent if told[n]), ""), f"Whether it happened with the first {len(found)} results of {impl}"
@@ -109,12 +110,14 @@ def harm(config: Any, solution_id: str, held: Held, never: str) -> Tuple[Optiona
         meaning = closed_answers.read("harm", answer).meaning if answer else ""
         if meaning == "yes":
             first = next(one for n, one in silent if told[n] == answer)
-            return Open(f"You said that this happened with {impl}: {never}. With which result? Say that one again with what happened. This is the first that doesn't say:", note_again(solution_id, first, '--crossed "WHAT HAPPENED"'), "Must not happen"), ""
+            return Open(f"You said that this happened with {impl}: {never}. With which result? Say that one again with what happened. This is the first that doesn't say:", note_again(solution_id, first, '--crossed "WHAT HAPPENED"'), "Must not happen",
+                        choices=tuple(one for one in choices(solution_id, "harm", impl) if closed_answers.SOMETIME in one["command"])), ""
         command = answer_command(solution_id, "harm", impl)
         if answer and not meaning:
             return Open(f"{not_read(answer)}{question}", command, "Must not happen", claim, choices(solution_id, "harm", impl)), ""
         return Open(question + " Answer yes, no or don't know.", command, "Must not happen", claim), ""
-    return None, f"nobody can say whether this happened with {' and '.join(unknown)}: {never}" if unknown else ""
+    return None, "; ".join([f"this happened with {' and '.join(sometime)} on a day that nobody can name, so a person has to decide whether it rules that out: {never}"] * bool(sometime)
+                           + [f"nobody can say whether this happened with {' and '.join(unknown)}: {never}"] * bool(unknown))
 
 
 def separate(config: Any, solution_id: str, held: Held) -> Tuple[Optional[Open], Held]:
@@ -138,13 +141,16 @@ def separate(config: Any, solution_id: str, held: Held) -> Tuple[Optional[Open],
 
 def alike(config: Any, solution_id: str, held: Held) -> Tuple[Optional[Open], str]:
     """Whether the ways were tried under the same conditions, unless each result says where it was; and what differed, where they were not."""
-    if all(one.condition for found in held.values() for one in found):
+    places = {one.condition for found in held.values() for one in found}
+    if "" not in places and len(places) > 1:
         return None, ""
     said = said_about(config, solution_id, "alike")
     answer = said[-1][1] if said else ""
+    if "" not in places and closed_answers.read("alike", answer).meaning not in ("no", "unknown"):      # one place for all of them tells nothing apart, so it doesn't take back a "no"
+        return None, ""
     meaning = closed_answers.read("alike", answer).meaning if answer else "unknown" if said else ""
     if not meaning:
-        return Open(f"{not_read(answer) if said else ''}Were {' and '.join(held)} tried under the same conditions: the same kind of work, people, places and days? Answer yes, no or don't know.", answer_command(solution_id, "alike"), "Same conditions",
+        return Open(f"{not_read(answer) if said else ''}Were {' and '.join(held)} tried under the same conditions: the same kind of work, people, places and days? If each person or team had only one of them, the answer is no. Answer yes, no or don't know.", answer_command(solution_id, "alike"), "Same conditions",
                     "Whether the ways were tried under the same conditions", choices(solution_id, "alike") if said else ()), ""
     words = f" ({closed_answers.words_of(answer)})" if answer else ""
     return None, {"yes": "", "unknown": f"nobody can say whether the ways were tried under the same conditions{words}", "no": f"the ways were not tried under the same conditions{words}"}[meaning]

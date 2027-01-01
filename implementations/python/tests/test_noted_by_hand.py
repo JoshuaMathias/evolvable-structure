@@ -83,7 +83,7 @@ def test_words_only_from_an_intent_to_a_choice(bread):
     for name, result in (("Tuesday market", "8/10"), ("tuesday-market", "0.7"), ("Ask ten customers", "30%"), ("ask-ten-customers", "0.2")):
         code, said = bread("attest", "find-buyers", name, "--result", result, "--reason", "what happened")
         assert code == 0
-    assert "can't tell yet: tuesday-market is ahead" in said and "with so few results" in said and "Share of people asked who buy; higher counts as better" in said
+    assert "can't tell yet: tuesday-market has the better average so far" in said and "with so few results" in said and "Share of people asked who buy; higher counts as better" in said
     board = bread("leaderboard")[1]
     assert "75% on average (2 results: 8/10, 0.7)" in board and "NOT MEASURED  find-buyers: A shop window" in board and "tokens" not in board
     assert bread("select", "--promote", "find-buyers")[0] == 0 and selected(bread) == ""   # a lead that may be chance is only proposed
@@ -186,13 +186,13 @@ def test_a_first_plain_number_asks_which_way_is_better_and_the_answer_is_kept(br
     code, said = bread("attest", "find-buyers", "Tuesday market", "--result", "45")
     assert code == 0 and "No result is noted yet" in said and "--higher-is-better" in said and "--lower-is-better" in said and not list(bread.root.rglob("results.csv"))
     assert "lower counts as better" in note(bread, "Tuesday market", "45", "--lower-is-better")
-    assert "tuesday-market is ahead" in note(bread, "Ask ten customers", "60")
-    assert "ask-ten-customers is ahead" in note(bread, "Ask ten customers", "61", "--higher-is-better")   # what was said last holds
+    assert "tuesday-market has the better average so far" in note(bread, "Ask ten customers", "60")
+    assert "ask-ten-customers has the better average so far" in note(bread, "Ask ten customers", "61", "--higher-is-better")   # what was said last holds
 
 
 def test_a_metric_that_says_lower_is_better_needs_no_flag(bread):
     note(measured(bread, "Dollars lost per acre", "--lower-is-better"), "Tuesday market", "40")
-    assert "lower counts as better (as written with the metric)" in note(bread, "Ask ten customers", "300") and "tuesday-market is ahead" in note(bread, "Ask ten customers", "250")
+    assert "lower counts as better (as written with the metric)" in note(bread, "Ask ten customers", "300") and "tuesday-market has the better average so far" in note(bread, "Ask ten customers", "250")
 
 
 def test_a_persons_override_holds_until_a_person_lifts_it(bread):
@@ -368,7 +368,7 @@ def test_like_is_compared_with_like(bread):
     assert "this comparison isn't fair" in note(bread, "Ask ten customers", "9000", "--where", "south")
     note(bread, "Ask ten customers", "3000", "--where", "north")
     said = bread("select", "--promote", "find-buyers")[1]
-    assert "tuesday-market is ahead" in said and "Compared only where each was tried: north" in said and selected(bread) == ""
+    assert "tuesday-market has the better average so far" in said and "Compared only where each was tried: north" in said and selected(bread) == ""
 
 
 def test_numbers_are_read_and_shown_as_people_write_them(bread):
@@ -850,7 +850,7 @@ def test_no_order_is_given_where_one_way_has_no_average(bread):
     note(bread, "Tuesday market", "30/100", "--each-separate")
     note(bread, "Ask ten customers", "3/10")
     rows, sure = table_of(bread)
-    assert "not averaged" in " ".join(rows[1]) and "no order can be given, because tuesday-market is counted in two ways" in sure and "is ahead" not in bread("leaderboard")[1] + bread("next")[1]
+    assert "not averaged" in " ".join(rows[1]) and "no order can be given, because tuesday-market is counted in two ways" in sure and not any(words in bread("leaderboard")[1] + bread("next")[1] for words in ("is ahead", "better average"))
 
 
 def test_the_correction_for_several_rivals_is_said():

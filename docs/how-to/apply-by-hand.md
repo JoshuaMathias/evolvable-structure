@@ -11,6 +11,7 @@ A sheet of paper is enough, also for a club or a family that [decides together](
 - **Someone has died, or left.** Nothing here is needed now. One small thing for tomorrow is enough, the rest of the house can stay as it is, and there is somebody to ring.
 - **It is done for its own sake**, or watching a sign makes you grasp at it. Leave it unmeasured.
 - **There is one exam, within about two months.** Don't compare ways to study. Mix the topics in each sitting, begin with what you are least sure of, and say each answer before you turn the card: an answer you have just read feels known.
+- **You have only a few to compare with**, such as four teams or classes, or what you want to compare is never the same twice. [Decide without comparing](#decide-without-comparing).
 - **You don't know yet what you want.** Then line 1 can't be filled in, and that is fine. For a few weeks note what you look forward to and what you put off, spend a day with two people who live differently, and try the cheapest piece of what drew you. Come back when a sentence wants to be written.
 - **Something keeps you safe or well**: a treatment, a medicine, meetings, a sponsor. Don't test it against something else. Keep it, add to it, and ask the people who treat or know you.
 
@@ -116,17 +117,17 @@ A case is then one real event: a customer you talked to, a week, a planting. Bef
 | An amount: a gap as large as its usual ups and downs | about 17 |
 | An amount: a gap half as large as its usual ups and downs | about 65 |
 
-That many show it 8 times in 10. If you will have fewer, look at an earlier sign that comes more often (who asks for the price, not who buys), try a bigger change, or decide without comparing.
+That many show it 8 times in 10. If you will have fewer, look at an earlier sign that comes more often (who asks for the price, not who buys), try a bigger change, or [decide without comparing](#decide-without-comparing).
 
-**When practice makes you better**, compare where each way stands now, by its last tries, and not the average of all. Name a safe way to fall back on, and the day on which you would turn to it.
+**When practice makes you better**, compare where each way stands now, by its last tries, and not the average of all. Take the last ones of both equally many tries in and from the same weeks: whoever practised three weeks longer looks better for that alone. Name a safe way to fall back on, and the day on which you would turn to it.
 
 Write down which result would make you choose the other way, and in the end how sure you are.
 
-**Before you start, look for what would fool you.** Every comparison that goes wrong goes wrong in one of these ways, whatever it is about. Where an answer is no, change the plan, or decide without comparing.
+**Before you start, look for what would fool you.** Every comparison that goes wrong goes wrong in one of these ways, whatever it is about. Where an answer is no, change the plan, or [decide without comparing](#decide-without-comparing).
 
 1. **Is each try separate from the others?** A whole class, ward or team that gets one way is one try, so count the classes and not the people: those in one class share a teacher, an hour and each other, and 104 pupils in four classes may tell you no more than about thirty would. Let each class have both ways and compare within the class.
 2. **Does a try show only the way it had?** What is learned can't be unlearned, pain and sleep carry over, and guests book in one week and come in another, so taking turns by the week mixes them. Then stay longer with each and rest in between; or give each person one way when you first meet them, by a coin or by turns, and count them under it whenever they come back; or, for studying and teaching, split the topics, half for each way, and test on both. With several classes, let half of them have the first topic one way and the other half the other way, and swap at the next topic. For one exam soon, see [the list at the top](#when-to-skip-this).
-3. **Do both ways get the same chance?** Similar customers, the same season, half of them the other way first, and **both ways within each kind of work** (all punctures at a fixed price and all services by the hour compare work, not prices). Two groups of people can be counted against each other ("65 of 84") only when chance or a rule fixed beforehand put each person in theirs. The support you turn to on the hardest days will always look worse in the count.
+3. **Do both ways get the same chance?** If you have results from before, look first whether anybody had both ways. Where teams A and B only ever trained in the hall and C and D only on the slope, no number of such evenings tells the place from the team. Similar customers, the same season, half of them the other way first, and **both ways within each kind of work** (all punctures at a fixed price and all services by the hour compare work, not prices). Two groups of people can be counted against each other ("65 of 84") only when chance or a rule fixed beforehand put each person in theirs. The support you turn to on the hardest days will always look worse in the count.
 4. **Who is missing from the count?** Those who came can't tell you about those who stayed away. Count everybody who was offered a way, and ask two or three who said no.
 5. **Would your rule throw out a good way?** Say the way is as good as you hope: how often would your count still reject it? A way that works for 1 in 10 brings nothing at all in ten tries about one time in three. Give up on "none" only after three times as many tries as one success should take: thirty, for 1 in 10. And ask the same the other way round: how often would a useless way pass?
 
@@ -137,6 +138,15 @@ Write down which result would make you choose the other way, and in the end how 
 **Neither may be enough.** Write the amount below which neither counts: what a month or an hour has to bring, your own time included.
 
 Ask also who gains if the number rises, and how they could raise it without the result. If that is easy, let someone else keep a second sign.
+
+### Decide without comparing
+
+With a handful of teams or classes, a comparison would take years and could still point the wrong way. Then:
+
+- Drop what line 6 forbids, and say who answers for safety.
+- Use both ways where they go together, each for what only it can do: the hall for the steps and the slope for the snow.
+- Otherwise take the one that costs less to undo, and [ask those who have done it](#ask-those-who-have-done-it).
+- Look at whether you get where you need to be (*under 14 minutes by April*), and not at which way is better. If you don't, change something.
 
 ### Ask those who have done it
 

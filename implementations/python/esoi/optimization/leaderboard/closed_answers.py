@@ -14,6 +14,7 @@ YES, NO = {"yes", "y"}, {"no", "n"}
 UNKNOWN = {"don't know", "dont know", "i don't know", "i dont know", "don't know yet", "unknown", "not sure", "nobody can say", "no idea", "idk", "?"}
 NONE = {"nothing", "none"}
 SKIPPED = {"", "skip", "skipped"}
+SOMETIME = "yes, and nobody can say when"      # it happened, and the result it belongs to isn't known
 ONCE, AGAIN = "once", "again and again"
 #: How often something can be tried, and the days between two tries; 0 where no pace is fixed.
 OFTEN: Dict[str, float] = {"every day": 1, "twice a week": 3.5, "every week": 7, "every 2 weeks": 14, "every month": 30, AGAIN: 0, ONCE: 0}
@@ -107,6 +108,8 @@ def read(key: str, said: str) -> Reading:
         return Reading(text if text in OFTEN else "", words)
     if key == "look":
         return Reading(text if one_day(text) else "", words)
+    if key == "harm" and text == SOMETIME:
+        return Reading("sometime", words)
     if key == "never":      # the words are the thing itself
         return Reading("none" if text in NONE else "named", words)
     if key == "went":
@@ -170,7 +173,7 @@ def choices(key: str) -> List[Choice]:
     """What can be answered to a question that has a list."""
     if key == "often":
         return [Choice({AGAIN: "Again and again, with no fixed pace", ONCE: "Only one time"}.get(one, one[0].upper() + one[1:]), one) for one in OFTEN]
-    return [Choice(label, meaning) for label, meaning in zip(YES_OR_NO.get(key, ()), ("yes", "no", "don't know"))]
+    return [Choice(label, meaning) for label, meaning in zip(YES_OR_NO.get(key, ()), ("yes", "no", "don't know"))] + [Choice("Yes, and nobody can say when", SOMETIME)] * (key == "harm")
 
 
 def pace(said: str) -> str:

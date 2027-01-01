@@ -1,7 +1,6 @@
 """No chance figure and no proposal from results noted by hand before four things are known: separate events, the same conditions, sizes that can be compared, and whether what must not happen did."""
 import re
 import shlex
-import shlex
 
 import pytest
 
@@ -137,7 +136,7 @@ def test_an_answer_that_is_not_read_is_kept_and_asked_about_once_and_never_guess
     unknown(shop)
     answer(shop, said)
     found = asks(shop)
-    assert f"You said: “{said}”" in found.question and [one["label"][:3] for one in found.choices] == ["Yes", "No,", "Nob"] and not FIGURE.search(look(shop))
+    assert f"You said: “{said}”" in found.question and [one["label"][:3] for one in found.choices] == ["Yes", "No,", "Nob"] + ["Yes"] * (unknown is harm) and not FIGURE.search(look(shop))
     command = next(one["command"] for one in found.choices if f'--meaning "{means}"' in one["command"])
     assert command in look(shop) and shop(*shlex.split(command)[1:])[0] == 0
     now = asks(shop)
@@ -150,3 +149,35 @@ def test_an_event_that_nobody_can_speak_for_gives_no_figure(shop):
     while (asked := asks(shop)) and asked.label == "Must not happen":      # once for each way, and never again
         answer(shop, "I don't know")
     assert asks(shop) is None and "nobody can say whether this happened with" in look(shop) and not FIGURE.search(look(shop))
+
+
+def test_one_name_for_every_place_does_not_take_back_that_the_conditions_differed(shop):
+    conditions(shop)
+    answer(shop, "no")
+    for n in range(5):
+        for way, result in ((MARKET, "9/10"), (ASKING, "2/10")):
+            note(shop, way, result, "--reason", f"day {n}", "--where", "last season")
+    said = look(shop)
+    assert not FIGURE.search(said) and "not tried under the same conditions" in said
+
+
+def test_what_happened_on_a_day_nobody_knows_is_put_to_no_result(shop):
+    harm(shop)
+    answer(shop, "yes")
+    open_ = asks(shop)
+    ready, = [one["command"] for one in open_.choices]
+    assert "nobody can say when" in ready and ready in open_.text
+    code, out = shop(*shlex.split(ready)[1:])
+    assert code == 0 and "no result is blamed" in out, out
+    while asks(shop):
+        answer(shop, "no")
+    said = look(shop)
+    assert "on a day that nobody can name" in said and not FIGURE.search(said) and "crossed a line" not in said
+
+
+@pytest.mark.parametrize("hall,slope,said", [((900, 880, 860, 840), (890, 870, 850, 830), True), ((900, 880, 860, 840), (830, 850, 870, 890), False)])
+def test_it_is_said_when_every_way_got_better_with_time(shop, hall, slope, said):
+    for day, pair in enumerate(zip(hall, slope), 1):
+        for way, seconds in zip((MARKET, ASKING), pair):
+            note(shop, way, str(seconds), "--lower-is-better", "--on", f"2026-11-{day:02d}", "--reason", f"evening {day}")
+    assert ("got better with time" in look(shop)) is said, look(shop)

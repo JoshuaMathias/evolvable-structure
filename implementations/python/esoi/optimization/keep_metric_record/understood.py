@@ -20,7 +20,7 @@ TAKE_BACK = "To take this note back:"
 MEANINGS = {("never", "none"): "nothing is named that must not happen", ("never", "unknown"): "nobody can name it yet, so stop when something goes wrong for anyone, and note it", ("never", "named"): "a way that causes this is stopped until somebody decides, whatever its number",
             ("alike", "yes"): "both were tried under the same conditions", ("alike", "no"): "the conditions were not the same, so the numbers alone can't decide",
             ("alike", "unknown"): "nobody can say whether the conditions were the same, so the numbers alone can't decide", ("harm", "yes"): "it happened, and `esoi next` asks with which result",
-            ("harm", "no"): "nothing of the kind happened", ("harm", "unknown"): "nobody can say whether it happened, so the numbers alone can't decide", ("separate", "yes"): "each was an event of its own",
+            ("harm", "sometime"): "it happened, on a day nobody can name, so no result is blamed for it and a person has to decide", ("harm", "no"): "nothing of the kind happened", ("harm", "unknown"): "nobody can say whether it happened, so the numbers alone can't decide", ("separate", "yes"): "each was an event of its own",
             ("separate", "no"): "it is one event, noted several times", ("separate", "unknown"): "nobody can say, so it counts as one event"}
 
 

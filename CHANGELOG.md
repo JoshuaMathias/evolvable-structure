@@ -4,6 +4,8 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **Results noted by hand promise less.** One name for all places (`--where "last season"`) no longer takes back your answer that the conditions differed. "More results would settle it" now says when they would. A way that isn't clearly better has "the better average so far", and where all got better with time, that is said. What must not happen and did, on a day nobody knows, is kept with `--meaning "yes, and nobody can say when"`, and no result is blamed. Nothing to change. The paper page has [Decide without comparing](docs/how-to/apply-by-hand.md#decide-without-comparing).
+
 ## 0.25.0 (2027-01-01)
 
 - **Starting all tests keeps to its time also after many test files changed.** In 0.24.0 every test of a changed file ran, however many there were. Nothing to change.
