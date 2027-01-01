@@ -100,6 +100,7 @@ result, case_outcomes, passed_share, passed_range, balanced_score, held_out_pass
 goals = plan_toward_a_milestone_in_periods(milestone, readings, periods=periods, division=division)
 chosen, by, others = choose_highest_leverage(candidates, context, period)
 moves = keep_next_dates_true(items=items, context=context, today=today)
+focus, perspectives, branches, parts, unsettled = settle_what_is_next_in_a_period(...)
 promotion_outcome = promote_the_winner(determination, kept_results, specification, solution=solution, apply_mode=apply_mode, promotion_setting=promotion_setting)
 measuring_solution, parameters = provide_measuring_solutions(measured_solution, metric=metric)
 may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = when_metrics_are_run(current_state, kept_runs, others_measurements, sequential_stopping_inputs, tiers=tiers, expiry=expiry, run_limit=run_limit, spend_approver=spend_approver, measurement_policy=measurement_policy, spend_bound=spend_bound, interval_validity=interval_validity)
@@ -135,7 +136,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **[Narrow exploration](alternative_exploration/SPECS.md#prob-alternatives-unconsidered):** The alternatives compared for a solution are those its contributors already know, so a better way that lies in another field, perspective or method goes unproposed.
 - **[What is next ignores the time](keep_metric_record/SPECS.md#prob-next-ignores-the-time):** What is named as next does not fit the time it is asked in, because the person's schedule is not read.
 - **[Measurement of a copy](measurement_harness/SPECS.md#prob-evaluation-detached-from-shipped-code):** What is measured is a copy, a part or an earlier form of an implementation, and not the implementation as it is truly used.
-- and 5 more: all 15 are in [plan_in_periods/SPECS.md](plan_in_periods/SPECS.md#problems)
+- and 6 more: all 16 are in [plan_in_periods/SPECS.md](plan_in_periods/SPECS.md#problems)
 
 **Ideals**
 
@@ -390,6 +391,32 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Check answers against labels](measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** Cases: a set of dated items and what matters. Accepted answer: the moves the person leaves standing.
+
+### [Settle what is next in a period](plan_in_periods/README.md) ([`settle-what-is-next-in-a-period`](plan_in_periods/SPECS.md#settle-what-is-next-in-a-period))
+
+**Purpose:** Let anyone look at any length of time and leave knowing what comes first in it.
+
+**Approach:** Settle one focus from several perspectives, what each branch is responsible for, and the purpose of each shorter stretch one level down, and leave everything else until that stretch begins.
+
+**Application question:** What comes first for you in this period?
+
+**Out of scope:** Dividing a measured milestone into goals. What is done inside a shorter stretch. Writing anything without a confirmation.
+
+- **Problems:**
+  - **[Too much to face at once](plan_in_periods/SPECS.md#prob-long-period-too-much-to-face):** The longer the period, the more has gathered to decide in it, so its review is put off or ends without one clear thing that comes first.
+  - **[The period fills with what presses](plan_in_periods/SPECS.md#prob-period-filled-by-urgency):** What is urgent or easy is done first in a period, and the step that would change the most has no near date of its own, so it waits.
+- **Ideals:**
+  - **[Greatest difference first](provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first):** What changes the most in the long run deserves a near step before what merely presses.
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi.run("settle-what-is-next-in-a-period", ...)`
+- **Selected implementation:** **[One Call Checked Against What Was Given](plan_in_periods/SPECS.md#settle-what-is-next-in-a-periodone-call-checked-against-what-was-given):** One model call settles focus, branches and parts against each other. Code then drops every branch, part and source that was not given, lets one branch lead, keeps the first step near, and lists what was forgotten.
+- **Latest result:** not measured yet
+- **Metric:** **[Check answers against labels](plan_in_periods/SPECS.md#metric-for-settle-what-is-next-in-a-period):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 1)]
+  - **Measured by:**
+    - **[Check answers against labels](measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** Cases: lives with what is known of them, at every level of period. Accepted answer: all settled, every claim found in what was given.
 
 ### [Promote the best implementation](promote_the_winner/README.md) ([`promote-the-winner`](promote_the_winner/SPECS.md#promote-the-winner))
 
@@ -875,6 +902,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Plan toward a milestone in periods](plan_in_periods/README.md)** (solution with implementations): Show what to reach in each period, from now until a milestone is due.
 - **[Choose the highest leverage step](plan_in_periods/README.md)** (solution with implementations): Keep what would change the most from being crowded out of a period by what merely presses.
 - **[Keep next dates true](plan_in_periods/README.md)** (solution with implementations): Keep the order of what comes next right without asking a person to maintain it.
+- **[Settle what is next in a period](plan_in_periods/README.md)** (solution with implementations): Let anyone look at any length of time and leave knowing what comes first in it.
 - **[Promote the best implementation](promote_the_winner/README.md)** (solution with implementations): Make the best implementation of each solution its selection, for all who depend on it.
 - **[Run metrics when they can change a decision](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Spare the people who run metrics from paying for measurements that cannot change a decision, and from skipping the ones a decision needs.
 - **[Run a tier before the one below has passed](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Let the person or AI who is about to override see whether something else should be done instead.

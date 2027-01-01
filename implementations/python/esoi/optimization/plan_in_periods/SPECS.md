@@ -8,7 +8,7 @@
 
 ### prob-period-filled-by-urgency
 
-<!-- esoi-base: name=62ada1b6 description=5992afb5 who_has_it=e428dc49 significance=eb20b713 impediment=ac10dcb3 constraints=eb0a23cb workarounds=d5918cef solution_ids=35e02505 ideal_ids=298a5e95 parent_problem_ids=0b42a250 -->
+<!-- esoi-base: name=62ada1b6 description=5992afb5 who_has_it=e428dc49 significance=eb20b713 impediment=ac10dcb3 constraints=eb0a23cb workarounds=d5918cef solution_ids=3ebdcc61 ideal_ids=298a5e95 parent_problem_ids=0b42a250 -->
 
 **Name:** The period fills with what presses
 
@@ -26,6 +26,7 @@
 
 **Solution ids:**
 - [choose-highest-leverage](#choose-highest-leverage) (Choose the highest leverage step)
+- [settle-what-is-next-in-a-period](#settle-what-is-next-in-a-period) (Settle what is next in a period)
 
 **Ideal ids:**
 - [ideal-greatest-difference-first](../provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first) (Greatest difference first)
@@ -55,6 +56,35 @@
 
 **Solution ids:**
 - [keep-next-dates-true](#keep-next-dates-true) (Keep next dates true)
+
+**Ideal ids:**
+- [ideal-greatest-difference-first](../provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first) (Greatest difference first)
+
+**Parent problem ids:**
+- [prob-work-does-not-last](../../SPECS.md#prob-work-does-not-last) (Short-lived work)
+
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
+
+### prob-long-period-too-much-to-face
+
+<!-- esoi-base: name=98ef4306 description=9e164845 who_has_it=f67bf4e9 significance=13d715a2 impediment=a1c11164 constraints=968cb5d1 workarounds=68b57b07 solution_ids=19a68186 ideal_ids=298a5e95 parent_problem_ids=0b42a250 -->
+
+**Name:** Too much to face at once
+
+**Description:** The longer the period, the more has gathered to decide in it, so its review is put off or ends without one clear thing that comes first.
+
+**Who has it:** People and teams reviewing a month, a quarter or a year, and whoever leads the review with them.
+
+**Significance:** On one extreme, the year is never looked at as a whole and passes as a row of weeks; on the other extreme, its review decides every detail of it at once, and the details are wrong by spring.
+
+**Impediment:** What is open grows with time and attention does not, people seldom know beforehand what deserves to be first, and nothing says how far down to plan.
+
+**Constraints:** The same rule for every length of period. Show what each suggestion rests on. Leave out of sight what need not be decided now, and say that it is there.
+
+**Workarounds:** A word for the year, a retreat with a notebook, resolutions, or skipping the long reviews and planning week by week.
+
+**Solution ids:**
+- [settle-what-is-next-in-a-period](#settle-what-is-next-in-a-period) (Settle what is next in a period)
 
 **Ideal ids:**
 - [ideal-greatest-difference-first](../provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first) (Greatest difference first)
@@ -242,6 +272,70 @@
 
 > Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Inputs, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
+### settle-what-is-next-in-a-period
+
+<!-- esoi-base: name=ba1f97c1 approach=796c9b36 purpose=31dd1857 description=b2fa0e79 out_of_scope=a2b39bd4 measures_of_success=b63dd484 milestones=ea8ea7aa limitations=1ba61e28 inputs=dadad761 outputs=ad880698 effects=dc937b59 usage_notes=2985162f application_question=387c64ad problem_ids=2554315e ideal_ids=298a5e95 metric_ids=29c2fc8c interface_name=a2c66176 implementations=c5059073 selected=c5059073 authoritative_metric_id=29c2fc8c milestones_sentence=0281a96e -->
+
+> Chosen now: [One Call Checked Against What Was Given](#settle-what-is-next-in-a-periodone-call-checked-against-what-was-given) (it is the one selected).
+
+**Name:** Settle what is next in a period
+
+**Approach:** Settle one focus from several perspectives, what each branch is responsible for, and the purpose of each shorter stretch one level down, and leave everything else until that stretch begins.
+
+**Purpose:** Let anyone look at any length of time and leave knowing what comes first in it.
+
+**Description:** Everything held in a period is put before one question: what is next. Two to four perspectives each name their own focus, what it rests on and the best reason against it, and one is recommended with a first step that has a near date. Every branch (a quest, a project, an area) then gets a role: it leads, keeps going with one goal, or rests, and resting is an answer. Each shorter stretch one level down gets a purpose, as a solution is given its purpose before the rest of it is specified. The person may say in their own words what to change, as often as they like, and nothing is written until they confirm. Settling a year and settling a week are the same act with another label, so what is next is known at every level from the longest to the day.
+
+**Out of scope:** Dividing a measured milestone into goals. What is done inside a shorter stretch. Writing anything without a confirmation.
+
+**Measures of success:** The person settles it in one sitting, can say what comes first and why, and keeps that focus to the end of the period or changes it on purpose.
+
+**Milestones:**
+- thirty-lives-settled
+  - **Sentence:** Tier 4: for 27 of 30 unlike lives, across every level of period, the focus, every branch and every part are settled from what is known, with nothing invented.
+
+**Limitations:** It knows only what was recorded or said, so a life with few notes gets perspectives that hold loosely, and they say so.
+
+**Inputs:**
+- scope (the period, its branches, its shorter stretches, what is known and what the person wrote)
+- before and feedback (the last draft and what to change in it, when there is one)
+
+**Outputs:**
+- focus (the one thing, why, its first step and the day for it)
+- perspectives (each with what it rests on, how well it holds and the reason against it)
+- branches (lead, steady or rest, with one goal)
+- parts (the purpose of each shorter stretch)
+- unsettled (what was not answered)
+
+**Effects:** None
+
+**Usage notes:** Call it with the same code for every level. Offer going through every branch as a choice. Show the recommended focus first and the other perspectives beside it. Use next_at_every_level at the end to show what is next from the longest level to the shortest.
+
+**Application question:** What comes first for you in this period?
+
+**Problem ids:**
+- [prob-long-period-too-much-to-face](#prob-long-period-too-much-to-face) (Too much to face at once)
+- [prob-period-filled-by-urgency](#prob-period-filled-by-urgency) (The period fills with what presses)
+
+**Ideal ids:**
+- [ideal-greatest-difference-first](../provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first) (Greatest difference first)
+
+**Metric ids:**
+- [metric-period-settled](#metric-for-settle-what-is-next-in-a-period)
+
+**Interface name:** PeriodSettling
+
+**Implementations:**
+- [one-call-checked-against-what-was-given](#settle-what-is-next-in-a-periodone-call-checked-against-what-was-given) (One Call Checked Against What Was Given)
+
+**Selected:** [one-call-checked-against-what-was-given](#settle-what-is-next-in-a-periodone-call-checked-against-what-was-given) (One Call Checked Against What Was Given)
+
+**Authoritative metric id:** [metric-period-settled](#metric-for-settle-what-is-next-in-a-period)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parameters, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+
 ## Implementations
 
 ### choose-highest-leverage:top-of-leverage-rating
@@ -283,6 +377,28 @@
 - [implementations/python/esoi/optimization/plan_in_periods/keep_dates.py::OneCallGuardedByWhoSetIt](keep_dates.py)
 
 **Solution id:** [keep-next-dates-true](#keep-next-dates-true) (Keep next dates true)
+
+**Uses solution ids:**
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### settle-what-is-next-in-a-period:one-call-checked-against-what-was-given
+
+<!-- esoi-base: name=223cfc9a description=f37932d2 advantages=9d15d4b4 disadvantages=cc1c5a27 artifacts=f1a7d73d solution_id=19a68186 uses_solution_ids=06474cab -->
+
+**Name:** One Call Checked Against What Was Given
+
+**Description:** One model call settles focus, branches and parts against each other. Code then drops every branch, part and source that was not given, lets one branch lead, keeps the first step near, and lists what was forgotten.
+
+**Advantages:** The parts of the plan agree with each other, and a made up source cannot reach the person.
+
+**Disadvantages:** A very large life makes one long reply, and how well a perspective holds is read from the number and kinds of its sources, not from their quality.
+
+**Artifacts:**
+- [implementations/python/esoi/optimization/plan_in_periods/settle_period.py::OneCallCheckedAgainstWhatWasGiven](settle_period.py)
+
+**Solution id:** [settle-what-is-next-in-a-period](#settle-what-is-next-in-a-period) (Settle what is next in a period)
 
 **Uses solution ids:**
 - [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
@@ -392,6 +508,59 @@
 - **Check answers against labels** ([labelled-answer-check](../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
   - **Question:** What would you accept as a right answer in each of your cases?
   - **Answer:** Cases: a set of dated items and what matters. Accepted answer: the moves the person leaves standing.
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Expiration, Run policy ids.
+
+### Metric for Settle what is next in a period
+
+<!-- esoi-base: purpose=790c2e08 cascading_conditionals=d48baea9 formula=6d3b68c5 solution_ids=19a68186 measuring_solution_ids=06a1716c command=82b68647 parent_metric_ids=3845908f cascading_conditionals_instruction=5610ff1a cascading_conditionals_pass=6f78e2a4 cascading_conditionals_when=9a29b804 parameters=1faabbf6 -->
+
+**Metric id:** metric-period-settled · **Measures:** [settle-what-is-next-in-a-period](#settle-what-is-next-in-a-period)
+
+**Formula:** [(labelled-answer-check, 1)]
+
+> **Measured by:**
+>
+> - **Check answers against labels** ([labelled-answer-check](../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+
+**Purpose:** Ensures a period of any length ends settled, from what is known.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction:** The implementation's specification is rated on the default first tier questions.
+  - **Pass:** Every answer is Sound or Full.
+  - **When:** Before an implementation is built.
+- form [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction:** Tests with no model: what was not given is dropped, one branch leads, and the first step stays near.
+  - **Pass:** Every test passes.
+  - **When:** On every change to the code.
+- one-life [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction:** One real period in the adopting product.
+  - **Pass:** Focus, branches and parts are all settled.
+  - **When:** After the form tier passes.
+- thirty-lives [sample=sample:30 | real=yes | min-pass-rate=0.9 | tier=4 | stop=failure]
+  - **Instruction:** Thirty unlike lives across every level of period, in the adopting product.
+  - **Pass:** 27 of 30 are settled with nothing invented.
+  - **When:** After one life passes.
+
+**Solution ids:**
+- [settle-what-is-next-in-a-period](#settle-what-is-next-in-a-period) (Settle what is next in a period)
+
+**Measuring solution ids:**
+- [labelled-answer-check](../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Check answers against labels)
+
+**Command:** python -m pytest implementations/python/tests/test_settle_period.py
+
+**Parent metric ids:**
+- [metric-evolvability](../../SPECS.md#metric-for-ensure-structure-evolvability)
+
+**Parameters:**
+
+- **Check answers against labels** ([labelled-answer-check](../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
+  - **Question:** What would you accept as a right answer in each of your cases?
+  - **Answer:** Cases: lives with what is known of them, at every level of period. Accepted answer: all settled, every claim found in what was given.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

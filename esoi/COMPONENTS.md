@@ -221,3 +221,4 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Keep Next Dates True | `keep-next-dates` | tools | Chooses which next dates to move and why, holding a person's date unless it passed or puts the wrong thing first. | keep-next-dates-true |
 | Scope For Now | `scope-for-now` | core | Says which scope of an actor's intents the present moment belongs to, from their schedule. | know-scope-for-now |
 | Theory and Strategy Cases | `theory-and-strategy-cases` | docs | 130 cases, with the answers expected, for the kinds of explanation, the two measures of a theory and a strategy, and the step from one level of a strategy to the next. | explain-a-phenomenon, measure-scientific-utility, measure-fit-with-theory, reach-an-intended-state |
+| Settle A Period | `settle-period` | tools | Settles the focus, the branches and the parts of any period from what is known, and says what is next at every level. | settle-what-is-next-in-a-period |
