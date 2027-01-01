@@ -35,6 +35,24 @@ def own_output_store(tmp_path_factory, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path_factory.mktemp("outputs")))
 
 
+@pytest.fixture(autouse=True, scope="module")
+def no_packages_left_registered(tmp_path_factory):
+    """A package a test file made in a temporary folder is forgotten when that file ends. On 2027-01-01 four left behind by other files declared
+    ``greet-a-person`` too, and a test that ran after them could no longer tell which one was meant."""
+    from esoi.runtime.implementation_selection import selection_registry
+    before = set(selection_registry.REGISTRY)
+    yield
+    temporary = str(tmp_path_factory.getbasetemp().resolve())
+    made = {name.split(".")[0] for name, module in list(sys.modules.items())
+            if getattr(module, "__file__", None) and str(Path(module.__file__).resolve()).startswith(temporary)}
+    for key in [k for k in selection_registry.REGISTRY if k not in before and k[0].split(".")[0] in made]:
+        selection_registry.REGISTRY.pop(key)
+    for scope in [s for s in selection_registry.PROJECTS if s.split(".")[0] in made]:
+        selection_registry.PROJECTS.pop(scope)
+    for name in [n for n in sys.modules if n.split(".")[0] in made]:
+        sys.modules.pop(name)
+
+
 @pytest.fixture(autouse=True)
 def run_by_a_person(monkeypatch):
     """The tests say the same whether a person or an AI agent runs them: the variables an agent sets are taken away, and a test of them sets its own."""
@@ -120,9 +138,8 @@ def forget_demo_package(root):
     imports it and registers its solutions; left behind, the next copy would find this copy's ``demo`` modules and registry entries
     instead of its own, and fail with a missing module."""
     from esoi.runtime.implementation_selection import selection_registry
-    for name, module in list(sys.modules.items()):
-        if (name == "demo" or name.startswith("demo.")) and str(getattr(module, "__file__", "") or "").startswith(str(root)):
-            sys.modules.pop(name)
+    for name in [n for n in sys.modules if n.split(".")[0] in ("demo", "greet_a_person")]:    # from any folder: what is registered is forgotten for all
+        sys.modules.pop(name)
     sys.path[:] = [entry for entry in sys.path if not str(entry).startswith(str(root))]    # or the next copy would import this one's code
     for key in [k for k in selection_registry.REGISTRY if k[0] == "demo"]:
         selection_registry.REGISTRY.pop(key)
