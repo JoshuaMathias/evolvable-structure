@@ -36,6 +36,18 @@ proposed foundation: would a metric in an unrelated domain use it with different
 domain's metric, and its measuring solutions are the ways of measuring it combines. A way of measuring that holds in any domain belongs in this library; one
 that holds only for one kind of system (a model judge for AI systems, for example) belongs in the library for that kind of system.
 
+### Whose cases they are
+
+Cases belong to a solution's metric, and measuring solutions use them:
+
+- **A case** is a situation one solution has to handle, such as "a guest books for two nights in April".
+- **A measuring solution** is a way to measure that many metrics use. It says what a case must look like, how many there are, how they are chosen and how each is scored. It holds none of the cases of the solutions it measures.
+- **A metric** puts the two together: this measuring solution, with these parameters, on these cases.
+
+Change the cases and you ask something else of this one solution. Improve the measuring solution and every metric that uses it measures better.
+
+A measuring solution is a solution too, so its own metric has cases of its own: pairs where it is known which one is better, to see whether it scores that one higher. Cases can also be used again, by a narrower solution from the one it specializes, and by a metric that builds on another.
+
 ## Every metric outputs a number
 
 Every metric outputs a number, so they are all the same kind. A rule that holds or does not, such as "a write stays inside
