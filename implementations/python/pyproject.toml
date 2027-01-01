@@ -31,6 +31,10 @@ dev = ["pytest>=7.0"]
 [project.scripts]
 esoi = "esoi.__main__:main"
 
+# pytest loads it by itself; it does nothing in a project whose esoi.toml doesn't say `[tests] choose = true`.
+[project.entry-points.pytest11]
+esoi = "esoi.structure.intent_registry.review_the_impact_of_a_change.pytest_hook"
+
 [project.urls]
 Homepage = "https://github.com/JoshuaMathias/evolvable-structure"
 Issues = "https://github.com/JoshuaMathias/evolvable-structure/issues"

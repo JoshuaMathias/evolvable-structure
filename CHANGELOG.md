@@ -4,6 +4,8 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **Starting all tests can run the ones that matter.** With `[tests] choose = true` in `esoi.toml`, `pytest` runs what failed, what was seen to run the changed code and a spread over the rest, within a time you set, and says what it left out. `pytest --all-tests` runs everything. It is off unless you write it; nothing to change. [How](docs/how-to/run-the-check-in-ci.md#while-you-develop-only-what-the-change-can-reach)
+
 ## 0.23.1 (2027-01-01)
 
 - **0.23.0 isn't on PyPI; this is the version to install from there.** Two of ESOI's own checks failed on the tagged commit: two questions were worded against its rule for them, and a generated table was old. All of 0.23.0 is in this version.

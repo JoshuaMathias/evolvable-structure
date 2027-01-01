@@ -44,6 +44,7 @@ TABLES: Dict[str, Any] = {
     "sheets": {**dict.fromkeys(("sheet_id_env", "sheet_id", "credentials_env", "credentials", "state_file", "env_file")), "tabs": {NAMED: dict.fromkeys(("csv", "key", "prefix"))},
                "after_run": {NAMED: dict.fromkeys(("csv", "title", "key", "colors", "person", "sheet_id_env"))}},
     "skill": {**dict.fromkeys(("dir", "include", "copies", "notice", "private_dirs", "source")), "substitute": dict.fromkeys(("file", "pattern", "replacement", "reason"))},
+    "tests": dict.fromkeys(("choose", "seconds")),
     "tier_one": dict.fromkeys(("verifier", "owner")),
 }
 
