@@ -1,12 +1,16 @@
 # ESOI: Evolvable Structure that Optimizes Intent
 
-In plain words: say what you want and what gets in the way. Write down at least two ways to do it, try them on the same examples, and keep the one that does better. When a better way comes along, swap it in without redoing the rest. ESOI doesn't check whether what you write down is true: that stays with you.
+**ESOI helps you choose how to do something, and change your mind later without starting over.**
 
-**Tested so far with people played by AI**, each with a task of their own. **Who got something to go on with:** those who had one choice to make and used the paper pages, such as a journalist with five stories, a nurse in a new country and four others ([an example like the nurse's](docs/how-to/apply-by-hand.md#an-example-from-a-life)). **Whom not:** those who used the program. All six stopped, five after a serious flaw, and AI agents wrote no better programs with it. The paper pages don't need it.
+A hostel owner wants more guests to book directly. Free breakfast, or 10% off? She writes seven lines: what she wants, who decides, what's in the way, what has to be done, two ways to do it, how she'll tell which is better and what must not happen, and what she can do today. Within an hour she sees that breakfast can't pay for itself, and which way to try from April. (She was played by AI, trying this project.)
+
+In code it's the same: two functions that do one job, the same examples for both, and the better one is used until a better one comes.
 
 ESOI is a design framework for pragmatic understanding. It ensures every aspect of your ideas or code can measurably improve over time, while maintaining "evolvable structure."
 
 The same specifications (problems, ideals, solutions, implementations, metrics) work for code, business, and life. In code, you declare a solution interface, implement alternatives, run them on metrics, and the esoi library ensures the best implementation is what's used at any given time.
+
+**Tested so far with people played by AI**, each with a task of their own. **Who got something to go on with:** those who had one choice to make and used the paper pages, such as a journalist with five stories, a nurse in a new country and four others ([an example like the nurse's](docs/how-to/apply-by-hand.md#an-example-from-a-life)). **Whom not:** those who used the program. All six stopped, five after a serious flaw, and AI agents wrote no better programs with it. The paper pages don't need it.
 
 **Start where you are:**
 

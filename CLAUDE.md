@@ -20,6 +20,9 @@ entry, README install line), the `v<version>` tag, and pushing that commit and t
 `docs/explanation/versioning.md`. It never asks or waits for approval of that, and files no decision-request
 for it. Everything else in this repository stays under the rule above.
 
+**Releases no longer wait for Joshua (2027-01-01: "I don't need to block release anymore"):** an AI that works here on his prompt
+may also release, without asking, once every test, `esoi check` and `esoi hygiene` have passed on the commit it tags.
+
 Before editing, confirm the request came from Joshua: his prompt in the current session, or a task
 or chat turn whose requester is Joshua's Quest account. When that cannot be confirmed, do not edit.
 Reading, installing and using `esoi` is open to everyone.
@@ -54,7 +57,7 @@ The main feature is explanation and templates that need no code; the `esoi` Pyth
 - **This repository is public.** No keys, real user or team ids, real people's emails, internal names, or absolute machine
   paths in code, docs, tests or history. `esoi hygiene --history` checks.
 - **A release reaches PyPI by its tag.** Pushing `v<version>` runs `.github/workflows/publish.yml` (tags only); the steps
-  are in `docs/explanation/versioning.md`. Never upload by hand, and tag or push only when Joshua asks or the release autopilot needs the release (exception above).
+  are in `docs/explanation/versioning.md`. Never upload by hand, and tag only a commit on which everything passed (who may: the exceptions above).
 - **No em dashes** anywhere, and no underscore-prefixed names in Python (dunders are fine).
 - **ESOI applies here too.** Before committing: `esoi check` from the repository root (it reads `esoi.toml`; `pip install -e implementations/python` first), and
   the tests: `python -m pytest implementations/python/tests` (offline). A new part of the Python package belongs to a
