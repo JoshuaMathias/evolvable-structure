@@ -4,6 +4,8 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **You see what needs you without asking the AI.** In a session with an AI, your page is kept in groups: what stands still until you answer, what only you can decide, what was decided for you, what you answered, what is done. Any words of yours are the answer, and in doubt it waits. `esoi next PAGE...` ranks what waits over several pages, `esoi session status PAGE` puts one in order, `esoi session reply` writes your words from an application, and `esoi session decide` takes `--needs-you`, `--blocks` and `--sure`. `[session] order` says what you put first. Nothing to change. [How](docs/how-to/see-where-a-session-stands.md#what-the-ai-does)
+
 ## 0.24.0 (2027-01-01)
 
 - **A feature follows the audience in use.** A result of a stage with `applies=<solution>` now notes which implementation of it was in use. When another one is selected, also in the project you adopt it from, that tier counts as not run. `esoi check --findings` says when a stage applies a solution that doesn't exist. Nothing to change; earlier results are judged as before. [How](docs/how-to/gate-work-by-tier.md#measure-every-feature-with-the-same-audience)

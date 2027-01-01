@@ -311,45 +311,45 @@ def test_whatever_no_command_wrote_is_the_owners_word(page, capsys, at_once):
     assert states(page) == {1: "answered", 2: "answered", 3: "answered", 4: "only_you", 5: "only_you"}
     waits(capsys)      # also once the AI has read them
     assert states(page) == {1: "answered", 2: "answered", 3: "answered", 4: "only_you", 5: "only_you"}
-    listed = esoi(capsys, "session", "needs", "work.md")[1]
-    assert "Blocked until you answer: nothing" in listed and f"[work 4]({page})** Day 4: your ok, it costs money. Is this your answer? \"sure?\"" in listed
+    listed = esoi(capsys, "next", "work.md")[1]
+    assert "Blocked until you answer" not in listed and "**Day 4:** your ok, it costs money" in listed and f"[work 4]({page.resolve()}:" in listed and "Day 2" not in listed
     page.write_text("Status: Complete according to human\n" + page.read_text(encoding="utf-8"), encoding="utf-8")
-    assert "Day 4" not in esoi(capsys, "session", "needs", "work.md")[1]
+    assert esoi(capsys, "next", "work.md")[1].strip() == "Nothing waits for you."      # work that its owner accepted asks nothing more
 
 
-def test_the_list_stands_on_top_of_the_ais_page_and_the_rest_of_it_stays(page, tmp_path, capsys, at_once):
-    status = tmp_path / "work.status.md"
-    status.write_text("# work\n\n## To review\nNothing yet.\n\n## Now\n- Doing now: baking\n", encoding="utf-8")
-    renew = ("session", "needs", "work.md", "--page", "work.status.md")
-    before = status.read_text(encoding="utf-8")
-    assert "Already current" in esoi(capsys, *renew)[1] and status.read_text(encoding="utf-8") == before      # nothing was asked yet
-    page.write_text(page.read_text(encoding="utf-8") + "\n# Questions and answers\n\n## 1. Rye\n\nAnswer:  Yes.\nBy:      you\n", encoding="utf-8")
-    decided(capsys, "Sundays", "--needs-you", "your ok")
-    esoi(capsys, *renew)
-    held = status.read_text(encoding="utf-8")
-    assert "Nothing yet." not in held and "Answered before: 1 -->\n**Blocked until you answer: nothing.**\n\n**Only you" in held and "- **2** Sundays: your ok\n<!-- esoi needs end -->\n\n## Now\n- Doing now: baking\n" in held
-    status.write_text(held.replace("needs end -->\n", "needs end -->\n\n- [The oven](https://example.org): is it straight?\n"), encoding="utf-8")
+def test_the_ais_page_says_how_many_wait_and_the_rest_of_it_stays(page):
+    status = "# work\n\n## To review\nThe oven.\n\n## Now\n- Doing now: baking\n"
+    assert needs.pointed(status, str(page)) == status      # nothing was asked yet
+    page.write_text("Serves: My bakery\n# Questions and answers\n\n## 1. Rye\n\nAnswer:  Yes.\nNeeds you: your ok by 2027-01-09\nBy:      AI\n", encoding="utf-8")
+    told = needs.pointed(status, str(page))
+    assert "Serves: My bakery\n\n## To review\n**Needs you: 1 (first by Jan 9), in work.md**\n\nThe oven.\n\n## Now\n- Doing now: baking\n" in told and needs.pointed(told, str(page)) == told
     page.write_text(page.read_text(encoding="utf-8") + "ok\n", encoding="utf-8")
-    esoi(capsys, *renew)
-    held = status.read_text(encoding="utf-8")
-    assert "being carried out**\n- **2** Sundays: \"ok\"\n<!--" in held and "Only you" not in held and held.count("The oven") == 1 and held.count("esoi needs end") == 1
-    assert "Already current" in esoi(capsys, *renew)[1] and status.read_text(encoding="utf-8") == held
-    waits(capsys)
-    assert esoi(capsys, "session", "done", "2", "--page", "work.md")[0] == 0 and f"Done:    {TODAY}\nBy: " in page.read_text(encoding="utf-8") and page.read_text(encoding="utf-8").endswith("ok\n")
-    assert owner_page.news(json.loads(next((tmp_path / "esoi" / "interactions" / "pages").glob("*.json")).read_text(encoding="utf-8"))["text"], page.read_text(encoding="utf-8")) == ""      # its own writing is no news
-    esoi(capsys, *renew)
-    assert "Sundays" not in status.read_text(encoding="utf-8")
-    assert esoi(capsys, "session", "needs", "gone.md")[0] == 2 and not (tmp_path / "gone.md").exists() and esoi(capsys, "session", "done", "9", "--page", "work.md")[0] == 2
+    assert "**Needs you: nothing**" in needs.pointed(told, str(page))
 
 
-def test_an_answer_is_shown_also_where_none_was_given_before(page, tmp_path, capsys):
-    status = tmp_path / "work.status.md"
-    status.write_text("# work\n", encoding="utf-8")
-    page.write_text("# Questions and answers\n\n## 1. Rye\n\nAnswer:  Yes.\nNeeds you: ok?\nBy:      AI\n", encoding="utf-8")
-    for _ in range(2):
-        esoi(capsys, "session", "needs", "work.md", "--page", "work.status.md")
-        page.write_text(page.read_text(encoding="utf-8").rstrip("\n") + "\nyes\n", encoding="utf-8")
-    assert "being carried out**\n- **1** Rye: \"yes\"" in status.read_text(encoding="utf-8")
+def test_the_page_is_put_in_groups_and_no_word_moves_out_of_its_decision(page, capsys):
+    for title, more in (("Flour", ()), ("Sundays", ("--needs-you", "your ok")), ("Oven", ("--needs-you", "your ok", "--blocks", "the baking"))):
+        decided(capsys, title, *more)
+    before = page.read_text(encoding="utf-8")
+    assert "Left as it is" in esoi(capsys, "session", "status", "work.md")[1]      # saved a moment ago: they may be writing
+    esoi(capsys, "session", "status", "work.md", "--quiet", "0")
+    after = page.read_text(encoding="utf-8")
+    assert needs.held(after) == needs.held(before) and after.index("# Blocked until you answer") < after.index("## 3. Oven") < after.index("# Only you can decide") < after.index("## 2. Sundays") < after.index("## 1. Flour")
+    assert "Already sorted" in esoi(capsys, "session", "status", "work.md", "--quiet", "0")[1] and page.read_text(encoding="utf-8") == after
+    assert esoi(capsys, "session", "reply", "3", "--page", "work.md", "--answer", "yes, on two crates")[0] == 0 and states(page)[3] == "answered"
+    assert esoi(capsys, "session", "reply", "3", "--page", "work.md", "--answer", "no")[0] == 2 and "yes, on two crates" in page.read_text(encoding="utf-8")      # never over another answer
+    assert esoi(capsys, "next", "gone.md")[0] == 2
+
+
+def test_several_pages_make_one_list_and_a_person_may_put_the_date_first(page, tmp_path, capsys):
+    for name, title, more in (("bread", "Oven", "Blocks: the baking\n"), ("garden", "Seeds", "")):
+        by = "March 9, 2027" if name == "bread" else "March 2, 2027"
+        (tmp_path / f"{name}.md").write_text(f"# Questions and answers\n\n## 1. {title}\n\nAnswer:  Yes.\nNeeds you: your ok by {by}\n{more}By:      AI, 2027-02-01\n", encoding="utf-8")
+    listed = esoi(capsys, "next", "garden.md", "bread.md")[1]
+    assert listed.index("1. **Oven") < listed.index("2. **Seeds")
+    (tmp_path / "esoi.toml").write_text((tmp_path / "esoi.toml").read_text(encoding="utf-8") + '\n[session]\norder = ["due"]\n', encoding="utf-8")
+    listed = esoi(capsys, "next", "garden.md", "bread.md")[1]
+    assert listed.index("1. **Seeds") < listed.index("2. **Oven")
 
 
 def test_what_still_waits_is_done_only_with_words_for_it(page, capsys):

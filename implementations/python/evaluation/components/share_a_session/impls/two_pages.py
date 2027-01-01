@@ -12,7 +12,7 @@ def build(meter):
         if kind == "held":
             return held(args["page"])
         if kind == "needs":
-            return needs_shown(args["page"], args["today"], args.get("before"))
+            return needs_shown(args["page"], args["today"])
         page = args.get("page", "")
         for _ in range(args.get("times", 1)):
             page = session_page.status_page(args["facts"], page) if kind == "status" else owner_page.answers_page(page, args["entries"])

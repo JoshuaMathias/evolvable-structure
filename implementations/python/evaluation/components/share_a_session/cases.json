@@ -2331,9 +2331,8 @@
   "area": "needs",
   "description": "an answer counts in any form and under any label, below the fields or on the lines after",
   "args": {
-   "page": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Bed 1\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nNeeds you: \"ok\".\nBy:      AI, 2026-06-09\nok\n\n\n## 2. Bed 2\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nNeeds you: \"ok\".\nBy:      AI, 2026-06-09\nHUman ANa : Yes\n\n\n## 3. Bed 3\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nNeeds you: \"ok\".\nBy:      AI, 2026-06-09\n\nAna:\n  the red one\n\n\n## 4. Bed 4\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nNeeds you: \"ok\".\nBy:      AI, 2026-06-09\nhuamn yes but only on Sundays\n\n\n## 5. Bed 5\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nNeeds you: \"ok\".\nBy:      AI, 2026-06-09\nNo.\n\n\n## 6. Bed 6\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nNeeds you: \"ok\".\nBy:      AI, 2026-06-09\nYes, but can you wait a week?\n\n\n",
-   "today": "2026-06-10",
-   "before": []
+   "page": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n# Only you can decide, whenever you like\n\n\n## 1. Bed 1\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nNeeds you: \"ok\".\nBy:      AI, 2026-06-09\nok\n\n\n## 2. Bed 2\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nNeeds you: \"ok\".\nBy:      AI, 2026-06-09\nHUman ANa : Yes\n\n\n## 3. Bed 3\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nNeeds you: \"ok\".\nBy:      AI, 2026-06-09\n\nAna:\n  the red one\n\n\n## 4. Bed 4\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nNeeds you: \"ok\".\nBy:      AI, 2026-06-09\nhuamn yes but only on Sundays\n\n\n## 5. Bed 5\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nNeeds you: \"ok\".\nBy:      AI, 2026-06-09\nNo.\n\n\n## 6. Bed 6\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nNeeds you: \"ok\".\nBy:      AI, 2026-06-09\nYes, but can you wait a week?\n\n\n",
+   "today": "2026-06-10"
   },
   "expect": {
    "eq": {
@@ -2378,7 +2377,7 @@
   "id": "SES-033",
   "kind": "needs",
   "area": "needs",
-  "description": "a decision whose By names no AI is the owner's; what is done is gone, and with it what was answered above it",
+  "description": "a decision whose By names no AI is the owner's; what is done stands last, and with it what was answered above it",
   "args": {
    "page": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Bed 1\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nBy:      you\n\n\n## 2. Bed 2\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nDone:    2026-06-09\nBy:      you\n\n\n## 3. Bed 3\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nNeeds you: \"ok\".\nBy:      Ana, 2026-06-09\n\n\n## 4. Bed 4\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nBy:      /helper, changed by you\n\n\n## 5. Bed 5\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nBy:      /helper, from your words\n\n\n",
    "today": "2026-06-10"
@@ -2389,7 +2388,9 @@
     "found": [
      "decided_for_you 5",
      "answered 4",
-     "answered 3"
+     "answered 3",
+     "done 2",
+     "done 1"
     ],
     "questions": 0
    }
@@ -2399,7 +2400,7 @@
   "id": "SES-034",
   "kind": "needs",
   "area": "needs",
-  "description": "what was decided for the owner is shown for three days, and the earlier ones are counted",
+  "description": "what was decided for the owner: the least sure answer first, then the newest",
   "args": {
    "page": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Bed 1\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nBy:      AI\n\n\n## 2. Bed 2\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nBy:      AI, 2 June 2026\n\n\n## 3. Bed 3\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nBy:      AI, June 9 2026 (0.8 sure)\n\n\n## 4. Bed 4\n\nNow:     It leaks.\nChange:  A new hose.\nAnswer:  Yes.\nWhy:     Water is dear.\nBy:      AI\n\n\n",
    "today": "2026-06-10"
@@ -2409,9 +2410,11 @@
     "sections": [],
     "found": [
      "decided_for_you 3",
-     "decided_for_you 4"
+     "decided_for_you 4",
+     "decided_for_you 2",
+     "decided_for_you 1"
     ],
-    "questions": 2
+    "questions": 0
    }
   }
  },

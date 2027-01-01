@@ -2,6 +2,7 @@
 import re
 from datetime import date
 
+from esoi.optimization.keep_metric_record.next_milestone import rank_for_owner
 from esoi.ui.share_a_session import needs, owner_page
 
 
@@ -21,10 +22,11 @@ def held(page):
     return {"sections": [], "found": [data["status"], *(d["answer"] for d in data["decisions"])], "questions": len(data["questions"])}
 
 
-def needs_shown(page, today, before=None):
-    """Each decision that is shown to the owner as ``group number``, in order, and how many are only counted."""
-    groups = needs.grouped(needs.items(page, {}, date.fromisoformat(today)), before, date.fromisoformat(today))
-    return {"sections": [], "found": [f"{g} {d['number']}" for g in needs.GROUPS for d in groups[g]], "questions": groups["earlier"]}
+def needs_shown(page, today):
+    """Each decision of the owner's page as ``group number``, in the order it is shown."""
+    found = needs.items(page, {}, date.fromisoformat(today))
+    groups = {state: sorted((d for d in found if d["state"] == state), key=rank_for_owner) for state in owner_page.GROUPS}
+    return {"sections": [], "found": [f"{state} {d['number']}" for state, rows in groups.items() for d in rows], "questions": 0}
 
 
 def typed(page, entries):
