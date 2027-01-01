@@ -112,16 +112,23 @@
    "library-adoption": "esoi",
    "likelihood-calibration": "esoi",
    "local-application-index": "esoi",
+   "measure-artifact-quality": "esoi",
    "measure-by-perspective": "esoi",
    "measure-case-discrimination": "esoi",
    "measure-change-quality": "esoi",
+   "measure-comprehensive-perspectives": "esoi",
    "measure-count-against-target": "esoi",
    "measure-daily-streak": "esoi",
+   "measure-diverse-perspectives": "esoi",
    "measure-fit-with-theory": "esoi",
+   "measure-idea-quality": "esoi",
    "measure-leverage": "esoi",
    "measure-measurement-quality": "esoi",
    "measure-outcome-by-date": "esoi",
+   "measure-primary-use": "esoi",
    "measure-rating-quality": "esoi",
+   "measure-reality": "esoi",
+   "measure-scaled-robustness": "esoi",
    "measure-screen-quality": "esoi",
    "measure-structure-completeness": "esoi",
    "measure-structure-fit": "esoi",
@@ -628,6 +635,14 @@
   },
   "specializes": "content-representation"
  },
+ "measure-perspective-coverage": {
+  "applies": "evolve-python-code",
+  "default": "every-kind-on-two-lists",
+  "modules": {
+   "every-kind-on-two-lists": "esoi.optimization.provide_measuring_solutions.measuring.perspective_coverage.interface"
+  },
+  "specializes": "measure-by-perspective"
+ },
  "measure-screen-quality": {
   "applies": "evolve-python-code",
   "default": "look-first-then-rate",
@@ -1062,9 +1077,9 @@
   "applies": "evolve-python-code",
   "default": "priorities-to-weights",
   "evidence": {
-   "detail": "stated-priorities scored higher than priorities-to-weights, but that decides nothing: priorities-to-weights: it can't be compared with the code as it is now: its commit 64f22ee1 is not known here (a squash or a rebase replaces commits), so fetch the branch that has it, or run it again",
+   "detail": "outcome-fitted is exactly equal to priorities-to-weights on the metric (0.889 against 0.889), so priorities-to-weights stays; stated-priorities is ahead of priorities-to-weights, but not by enough to expect the same on other cases (1 against 0.889; two-sided exact McNemar test, p=1, 1 of 9 cases disagree); more cases would settle it",
    "p": 1.0,
-   "verdict": "UNMEASURED"
+   "verdict": "LOSS"
   },
   "modules": {
    "framework-judged": "esoi.optimization.measurement_harness.weighing.interface",

@@ -357,7 +357,7 @@ The first is one real case that has to pass, from the perspective of an end user
 | Tier | It asks, in plain words | Solution |
 |---|---|---|
 | 1 | Is it worth trying? | [Measure idea quality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-idea-quality): the alternatives side by side, before anything is built |
-| 2 | Is the implementation itself high quality? | [Measure artifact quality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-artifact-quality): critical thinking and the free checks |
+| 2 | Is the work itself high quality? | [Measure artifact quality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-artifact-quality): critical thinking and the free checks |
 | 3 | Does it work for its primary use case? | [Measure primary use](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-primary-use): tried through the solution's interface |
 | 4 | Does it hold for people and situations that differ? | [Measure diverse perspectives](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-diverse-perspectives) |
 | 5 | Is any kind of use or any point of view left out? | [Measure comprehensive perspectives](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-comprehensive-perspectives) |

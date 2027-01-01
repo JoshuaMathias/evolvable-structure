@@ -239,7 +239,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Read the actor's own schedule, take the most particular block that holds now, and say nothing when no block does.
 
-**Application question:** Which part of your plans is this time for?
+**Application question:** What part of your plans is this time for?
 
 **Out of scope:** Making a schedule. Ordering what lies inside a scope.
 
@@ -372,7 +372,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Move a date only when it no longer says what comes next, move a person's own date only for a clear reason, and show every move with why and a way back.
 
-**Application question:** Which of these dates no longer says what comes next?
+**Application question:** What dates here no longer say what comes next?
 
 **Out of scope:** Choosing how items without a date are ordered. Deciding what a milestone says. Ordering between items that share a date.
 

@@ -91,7 +91,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Read the actor's own schedule, take the most particular block that holds now, and say nothing when no block does.
 
-**Application question:** Which part of your plans is this time for?
+**Application question:** What part of your plans is this time for?
 
 **Out of scope:** Making a schedule. Ordering what lies inside a scope.
 

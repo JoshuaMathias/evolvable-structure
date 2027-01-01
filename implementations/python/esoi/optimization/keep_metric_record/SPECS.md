@@ -182,7 +182,7 @@
 
 ### know-scope-for-now
 
-<!-- esoi-base: name=3827ce2a approach=53cc65f5 purpose=fd205087 description=a370ad64 out_of_scope=9d728508 measures_of_success=c0ae1311 milestones=44ba794a limitations=f6a182d8 parameters=b81e461c outputs=5f161c91 effects=dc937b59 usage_notes=a136519d application_question=091170d1 problem_ids=982614be ideal_ids=298a5e95 metric_ids=d18847de interface_name=04104358 implementations=1404c1f9 selected=1404c1f9 authoritative_metric_id=d18847de milestones_sentence=c4a9c8c5 -->
+<!-- esoi-base: name=3827ce2a approach=53cc65f5 purpose=fd205087 description=a370ad64 out_of_scope=9d728508 measures_of_success=c0ae1311 milestones=44ba794a limitations=f6a182d8 parameters=b81e461c outputs=5f161c91 effects=dc937b59 usage_notes=a136519d application_question=d30ec64b problem_ids=982614be ideal_ids=298a5e95 metric_ids=d18847de interface_name=04104358 implementations=1404c1f9 selected=1404c1f9 authoritative_metric_id=d18847de milestones_sentence=c4a9c8c5 -->
 
 > Chosen now: [Shortest Block Holding Now](#know-scope-for-nowshortest-block-holding-now) (it is the one selected).
 
@@ -215,7 +215,7 @@
 
 **Usage notes:** Give the actor's wall time. A moment outside every block is not an error.
 
-**Application question:** Which part of your plans is this time for?
+**Application question:** What part of your plans is this time for?
 
 **Problem ids:**
 - [prob-next-ignores-the-time](#prob-next-ignores-the-time) (What is next ignores the time)

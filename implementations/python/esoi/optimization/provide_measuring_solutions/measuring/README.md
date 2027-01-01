@@ -547,7 +547,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Run every free check that applies, then read the artifact against its specification as its strongest critic would, and answer each objection with evidence or a change.
 
-**Application question:** Is the implementation itself high quality?
+**Application question:** Is the work itself high quality?
 
 **Out of scope:** Whether the idea was worth building, and whether it works for someone.
 

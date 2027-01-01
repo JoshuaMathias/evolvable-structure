@@ -78,7 +78,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Move a date only when it no longer says what comes next, move a person's own date only for a clear reason, and show every move with why and a way back.
 
-**Application question:** Which of these dates no longer says what comes next?
+**Application question:** What dates here no longer say what comes next?
 
 **Out of scope:** Choosing how items without a date are ordered. Deciding what a milestone says. Ordering between items that share a date.
 

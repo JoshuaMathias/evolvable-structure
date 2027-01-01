@@ -185,7 +185,7 @@
 
 ### keep-next-dates-true
 
-<!-- esoi-base: name=14af2ad7 approach=32ebfb14 purpose=f25438da description=bc39e998 out_of_scope=5d3ec61d measures_of_success=acb143c8 milestones=a3746a2c limitations=1ce2c0ec parameters=0ae78699 outputs=64ec0e51 effects=dc937b59 usage_notes=df7a947e application_question=2f21b2ff problem_ids=c1354c41 ideal_ids=298a5e95 metric_ids=eae06943 interface_name=5f7ea612 implementations=9379db27 selected=9379db27 authoritative_metric_id=eae06943 milestones_sentence=78257acd -->
+<!-- esoi-base: name=14af2ad7 approach=32ebfb14 purpose=f25438da description=bc39e998 out_of_scope=5d3ec61d measures_of_success=acb143c8 milestones=a3746a2c limitations=1ce2c0ec parameters=0ae78699 outputs=64ec0e51 effects=dc937b59 usage_notes=df7a947e application_question=14cd5f13 problem_ids=c1354c41 ideal_ids=298a5e95 metric_ids=eae06943 interface_name=5f7ea612 implementations=9379db27 selected=9379db27 authoritative_metric_id=eae06943 milestones_sentence=78257acd -->
 
 > Chosen now: [One Call Guarded by Who Set It](#keep-next-dates-trueone-call-guarded-by-who-set-it) (it is the one selected).
 
@@ -218,7 +218,7 @@
 
 **Usage notes:** Keep who set each date, and count unknown as a person. Never override a date the person just put back. Never turn a move into a request for attention.
 
-**Application question:** Which of these dates no longer says what comes next?
+**Application question:** What dates here no longer say what comes next?
 
 **Problem ids:**
 - [prob-dates-stop-saying-what-is-next](#prob-dates-stop-saying-what-is-next) (Dates stop saying what is next)

@@ -1308,7 +1308,7 @@
 
 ### measure-artifact-quality
 
-<!-- esoi-base: name=882ea491 approach=00bbbcd8 purpose=6a2d103a description=57a0d548 out_of_scope=63bddcbe measures_of_success=324619f4 milestones=95fc6986 limitations=738b1030 knowledge=85127f0a usage_notes=75bb709c application_question=c5189f73 specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=f924ffae perspective=db113508 holder=32e83e92 -->
+<!-- esoi-base: name=882ea491 approach=00bbbcd8 purpose=6a2d103a description=57a0d548 out_of_scope=63bddcbe measures_of_success=324619f4 milestones=95fc6986 limitations=738b1030 knowledge=85127f0a usage_notes=75bb709c application_question=f2872b80 specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=f924ffae perspective=db113508 holder=32e83e92 -->
 
 > No implementation is selected yet.
 
@@ -1339,7 +1339,7 @@
 
 **Usage notes:** ESOI's measures for this: the critical-thinking scale for a judgement, Measure change quality for a change, Measure structure fit for where it belongs, Measure screen quality for a screen, Rate a field against its definition for a specification. Defaults of a stage that applies it: tier 2, every case, at no cost, and each has to pass; from the perspective of a critic. What the stage writes itself wins.
 
-**Application question:** Is the implementation itself high quality?
+**Application question:** Is the work itself high quality?
 
 **Specializes:** measure-by-perspective
 

@@ -12,7 +12,7 @@ BARS = ("gate", "min-pass-rate")
 
 TIER_SOLUTIONS: Dict[int, Tuple[str, str]] = {
     1: ("measure-idea-quality", "Is it worth trying?"),
-    2: ("measure-artifact-quality", "Is the implementation itself high quality?"),
+    2: ("measure-artifact-quality", "Is the work itself high quality?"),
     3: ("measure-primary-use", "Does it work for its primary use case?"),
     4: ("measure-diverse-perspectives", "Does it hold for people and situations that differ?"),
     5: ("measure-comprehensive-perspectives", "Is any kind of use or any point of view left out?"),
