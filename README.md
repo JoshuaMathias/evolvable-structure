@@ -22,6 +22,8 @@ ESOI doesn't check whether what you write down is true: that stays with you.
 - **With an AI over days:** [Two pages, one for each of you](docs/how-to/see-where-a-session-stands.md).
 - **With questions:** [What ESOI is](docs/explanation/what-is-esoi.md).
 
+If you came without code, one of the first two pages is all you need: most of what follows here is about studies and the program.
+
 ![ESOI at a glance: an intent holds a problem, an ideal, a solution, its implementations and the metric that picks the best one](docs/assets/esoi-structure.svg)
 
 # Latest study

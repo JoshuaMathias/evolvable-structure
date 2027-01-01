@@ -10,7 +10,7 @@ A sheet of paper is enough, also for a club or a family that [decides together](
 - **It finds out what it is by being made**, as a story or a painting does. Don't write down its ending or a measure. If you are stuck, write two ways back in, try each for an evening, and go where you want to go on.
 - **Someone has died, or left.** Nothing here is needed now. One small thing for tomorrow is enough, the rest of the house can stay as it is, and there is somebody to ring.
 - **It is done for its own sake**, or watching a sign makes you grasp at it. Leave it unmeasured.
-- **There is one exam, within about two months.** Don't compare ways to study. Mix the topics in each sitting, begin with what you are least sure of, and say each answer before you turn the card: an answer you have just read feels known.
+- **There is one exam, within about two months.** Don't compare ways to study. Mix the topics in each sitting, begin with what you are least sure of, and say each answer before you turn the card: an answer you have just read feels known. With more time, see [when you want to learn something](#when-you-want-to-learn-something).
 - **You have only a few to compare with**, such as four teams or classes, or it happens once a week, as a market, a club evening or a Saturday kitchen does, and you don't have twenty weeks. [Decide without comparing](#decide-without-comparing).
 - **You don't know yet what you want.** Then line 1 can't be filled in, and that is fine. For a few weeks note what you look forward to and what you put off, spend a day with two people who live differently, and try the cheapest piece of what drew you. Come back when a sentence wants to be written.
 - **Something keeps you safe or well**: a treatment, a medicine, meetings, a sponsor. Don't test it against something else. Keep it, add to it, and ask the people who treat or know you.
@@ -37,6 +37,7 @@ On a day with little energy three lines are enough: what matters today, what I d
 ### More on line 6
 
 - Best is something that someone else could see too. If only you can know it, such as whether you'd want another day like this one, write *yes* or *no* each evening before you talk about it.
+- **Who is fond of you is a kind judge.** Don't ask them whether it was good. Ask for something that kindness can't change: both of you write down what you meant and what you understood, and compare.
 - Look before you start too, or you will see which way is better and not whether either helped. Look a last time once the new has worn off.
 - If you will look fewer than [about ten times](#when-you-cant-measure-within-the-hour) at each way, it is a rule for deciding and no proof. Say now what you will do at which count, and don't keep a tally that decides nothing.
 - **Try the rule on weeks you already know.** A limit that your own plan would have broken in most of them throws out a good way. One that doing twice as much would also have kept tells you nothing.
@@ -80,6 +81,17 @@ This is done once and gets one answer, so nobody takes turns or counts tries: st
 
 When an effect carries over, as with pain, sleep or exhaustion, stay with one way for longer and rest in between.
 
+### When you want to learn something
+
+A language for a visit, an instrument, a trade. Which way you choose matters less than what you do in each sitting:
+
+- **Practise the thing itself.** Write down the evening, the piece or the job you are learning for, and take from it the few sentences, bars or steps you will need first.
+- **Bring it back from memory** before you look, aloud if it will be spoken. What you have just read or heard feels known and isn't yet.
+- **Come back to it after days, not minutes:** tomorrow, in three days, in a week. What you missed comes back sooner.
+- **Somebody who can do it better is worth asking to slow down**, to stay with your few sentences, and to let you finish.
+
+Line 6 is then what you can do without help on a day you name, such as five minutes on one subject, and not how many days you practised.
+
 ### When two people want different things
 
 Then there are two lines 1 and two lines 6, and neither person writes the other's.
@@ -122,7 +134,7 @@ What must not happen to them goes on line 6 first, and what must not happen to y
 
 Paste this, with what is on your mind under it and private names left out, also of a file. It goes to the company that runs the AI: do on paper what mustn't leave you.
 
-> Help me with this. If somebody may be in danger, say first whom to call. If I know what to do and am not doing it, or if it happens once and can be undone, say so and help me do the first twenty minutes instead: no plan. Else help me write seven lines about it. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where health, law or a lot of money is at stake, say who has to decide. First ask me at most three short questions, only ones that would change the lines, and wait. Mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it, of which one can be what I do now, and beside them the plainest way, such as simply doing more of it (ask whether my ways exclude each other: some go together); the one sign that tells me which is better: what I really care about and not what is easiest to count, that others could see too, or, if only I can know it, a yes or no that I write each evening, whether more or less of it is better, what must not happen to anyone, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. Check that sign: would a way as good as I hope pass it, and would the plain, wasteful way pass it too? If I have notes from days that are over, work out on them what each way would have given, and say what they can't show. If I can choose only once, help me find what I can try before it, and what I can begin small while what I have now still goes on. Keep my own words, and say which are yours.
+> Help me with this. If somebody may be in danger, say first whom to call. If I know what to do and am not doing it, or if it happens once and can be undone, say so and help me do the first twenty minutes instead: no plan. Else help me write seven lines about it. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where health, law or a lot of money is at stake, say who has to decide. First ask me at most three short questions, only ones that would change the lines, and wait. Mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it, of which one can be what I do now, and beside them the plainest way, such as simply doing more of it (ask whether my ways exclude each other: some go together); the one sign that tells me which is better: what I really care about and not what is easiest to count, that others could see too, or, if only I can know it, a yes or no that I write each evening, whether more or less of it is better, what must not happen to anyone, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. If the one who judges is fond of me, find a sign that kindness can't change. Check that sign: would a way as good as I hope pass it, and would the plain, wasteful way pass it too? If I have notes from days that are over, work out on them what each way would have given, and say what they can't show. If I can choose only once, help me find what I can try before it, and what I can begin small while what I have now still goes on. Keep my own words, and say which are yours.
 
 Set an alarm on your phone for the day you look: nothing else here reminds you. Under your lines, write what you chose and why, and what you ruled out.
 
