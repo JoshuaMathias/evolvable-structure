@@ -16,7 +16,7 @@ from esoi.optimization.leaderboard.results_log import Row
 from esoi.optimization.leaderboard.held_out_parts import whole_row
 from esoi.optimization.leaderboard.cascade_stages import Stage, load_stages
 from esoi.structure.intent_registry import intents
-from esoi.structure.intent_registry.tables import ids, once_per_snapshot
+from esoi.structure.intent_registry.tables import ids, once_per_file
 
 PEER_READING = Reading(lead_requirement.target, lead_requirement.counts, lead_requirement.PEER, stats.fisher_exact_two_sided)   # what the ``peer`` floor takes from ``lead_requirement`` and ``stats``
 
@@ -213,17 +213,28 @@ def with_case_runs(config, component: str, row: Row, cases: Optional[FrozenSet[s
     return found
 
 
+RESULT_KEY = ("component", "impl", "cases_sha", "git_sha", "sample")
+
+
+def ended_cases(path: Path) -> Dict[tuple, List[Row]]:
+    """The recorded cases of the runs that ended, by ``RESULT_KEY``."""
+    from esoi.optimization.when_metrics_are_run import run_log
+    entries = run_log.read(path)
+    done = {e["run_id"] for e in entries if e["kind"] == "end" and e["status"] == "done"}
+    found: Dict[tuple, List[Row]] = {}
+    for e in entries:
+        if e["kind"] == "case" and e["recorded"] == "yes" and e["run_id"] in done:
+            found.setdefault(tuple((e.get(k) or "").strip() for k in RESULT_KEY), []).append(e)
+    return found
+
+
 def recorded_runs(config, component: str, row: Row) -> Dict[str, List[Row]]:
     """``{run id: its case entries}`` of the recorded runs that ended, in the log of runs, of the implementation, cases, version, sample and scorer of a result."""
     from esoi.optimization.when_metrics_are_run import run_log
-    path = config.root / config.runs_log
-    entries = once_per_snapshot(("runs log", str(path)), lambda: run_log.read(path))
-    done = {e["run_id"] for e in entries if e["kind"] == "end" and e["status"] == "done"}
     runs: Dict[str, List[Row]] = {}
-    for e in entries:
-        if e["kind"] == "case" and e["recorded"] == "yes" and e["run_id"] in done and e["component"] == component \
-                and all((e.get(k) or "").strip() == (row.get(k) or "").strip() for k in ("impl", "cases_sha", "git_sha", "sample")) \
-                and (not row.get("scorer_fingerprint") or run_log.stored_row(e).get("scorer", "") == row["scorer_fingerprint"]):
+    path = config.root / config.runs_log
+    for e in once_per_file("ended cases", path, lambda: ended_cases(path)).get((component, *((row.get(k) or "").strip() for k in RESULT_KEY[1:])), []):
+        if not row.get("scorer_fingerprint") or run_log.stored_row(e).get("scorer", "") == row["scorer_fingerprint"]:
             runs.setdefault(e["run_id"], []).append(e)
     return runs
 
@@ -282,7 +293,7 @@ def scored_by_case(config, component: str, row: Row) -> Row:
         return {**row, "not_known": f"the score isn't known: [balance.{component}] can't be used ({exc})"}
     if not (weights["cost"] or weights["time"]):      # both definitions are the same then
         return row
-    kept = held_out_parts.run_rows(once_per_snapshot(("per-case log", str(config.root / config.per_case)), lambda: results_log.per_case_rows(config)), whole)
+    kept = held_out_parts.run_rows(once_per_file("per-case rows", config.root / config.per_case, lambda: results_log.per_case_rows(config)), whole)
     if slice_of:
         kept = [r for r in kept if slice_of in ids(r.get("circumstances", ""))]
     names = {r["case_id"] for r in kept}
@@ -511,7 +522,7 @@ def decision_for(config, component: str, stages: List[Stage], history: Dict[str,
         else:
             judge = others_stale(name)
         others[name] = standings(stages, results_log.all_results(config.results_path).get(name, {}), today, judge, config.evaluation)
-    log = once_per_snapshot(("per-case log", str(config.root / config.per_case)), lambda: results_log.per_case_rows(config))
+    log = once_per_file("per-case rows", config.root / config.per_case, lambda: results_log.per_case_rows(config))
     evidence = lead_requirement.Evidence(log, history)
     keep_case_runs(config, component, standing)
     names = sorted({n for s in stages for n in s.requirement.part_names})

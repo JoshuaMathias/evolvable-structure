@@ -133,6 +133,23 @@ def once_per_snapshot(key: tuple, compute: Callable[[], T]) -> T:
     return SNAPSHOT[key]  # type: ignore[return-value]
 
 
+FILE_HELD: Dict[tuple, tuple] = {}   # (what was worked out, path) -> (modification time and size, the answer)
+
+
+def once_per_file(name: str, path: Path, compute: Callable[[], T]) -> T:
+    """``compute()``, what ``name`` works out from the file at ``path``, remembered while the file stays the same (the answer is shared, so a caller must not change it). For a
+    log that every recorded result asks and that only grows: a command that reads it once per question spends its time reading."""
+    path = Path(path)
+    if not path.is_file():
+        return compute()
+    now = path.stat()
+    stamp = (now.st_mtime_ns, now.st_size)
+    held = FILE_HELD.get((name, str(path)))
+    if held is None or held[0] != stamp:
+        held = FILE_HELD[(name, str(path))] = (stamp, compute())
+    return held[1]
+
+
 def parse_csv(path: Path) -> List[Dict[str, str]]:
     with path.open(newline="", encoding="utf-8-sig") as handle:   # a sheet export may start with a byte-order mark
         return [{k: (v or "") for k, v in row.items() if k} for row in csv.DictReader(handle)]

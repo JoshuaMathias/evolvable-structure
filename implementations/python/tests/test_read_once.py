@@ -92,3 +92,15 @@ def test_a_snapshot_answers_once_and_a_written_specification_ends_it(tmp_path):
         tables.write_csv(tmp_path / "x.csv", ["a"], [{"a": "1"}])
         assert tables.once_per_snapshot(("k",), derive) == 4
     assert not tables.SNAPSHOT
+
+
+def test_what_a_file_says_is_worked_out_once_until_the_file_changes(tmp_path):
+    log, worked = tmp_path / "runs.csv", []
+
+    def derive():
+        worked.append(1)
+        return log.read_text()
+    log.write_text("a")
+    assert [tables.once_per_file("text", log, derive) for _ in range(3)] == ["a"] * 3 and len(worked) == 1
+    log.write_text("a, and a later row")
+    assert tables.once_per_file("text", log, derive) == "a, and a later row" and len(worked) == 2
