@@ -61,7 +61,7 @@ The main feature is explanation and templates that need no code; the `esoi` Pyth
   are in `docs/explanation/versioning.md`. Never upload by hand, and tag only a commit that passed what a release needs (what, and who may: the exceptions above).
 - **No em dashes** anywhere, and no underscore-prefixed names in Python (dunders are fine).
 - **ESOI applies here too.** Before committing: `esoi check` from the repository root (it reads `esoi.toml`; `pip install -e implementations/python` first), and
-  the tests: `python -m pytest implementations/python/tests` (offline). A new part of the Python package belongs to a
+  the tests: `python -m pytest implementations/python/tests` (offline; it chooses the tests that matter for the change and says what it left out, so don't add `--all-tests`). A new part of the Python package belongs to a
   component in `esoi/components.csv` and serves a solution in the specifications (`implementations/python/esoi/**/solutions.csv`, beside its code).
 - **Metric runs follow `esoi/metric-run-policy.md`.** Every recorded metric here is offline: run the part you changed, then
   `esoi check`; after committing measured code or cases, `esoi run --stale --plan` shows which recorded results no longer describe the code, and a stale row only informs (a changed case file, changed code, a dirty tree or changed circumstances are one information line from `esoi check` (each listed by `--findings`), never a to do or a problem unless an expiration passed or `esoi check --for-decision`; only a malformed row, such as one with no `git_sha`, fails): run a metric when what it teaches is worth its cost (`esoi run --stale --for-decision` when a decision depends on it), never from a commit hook or a CI step. The

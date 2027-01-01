@@ -1,6 +1,6 @@
 """The pytest plugin that steps in when somebody starts all tests of a project: it runs the ones that matter now (``chosen_tests``) and says so in one line.
 
-pytest loads it wherever ESOI is installed, and it does nothing unless the project's ``esoi.toml`` says ``[tests] choose = true``. Tests that somebody names, by a file, a name or
+pytest loads it wherever ESOI is installed. It does nothing in a project without an ``esoi.toml``, in one that says ``[tests] choose = false``, or before Python 3.12. Tests that somebody names, by a file, a name or
 ``-k``, run as asked; ``--all-tests`` runs everything. During every run it notes what each test runs, which is what the next choice rests on."""
 from __future__ import annotations
 
@@ -17,14 +17,14 @@ TOOL = "esoi tests"
 
 
 def settings(start: Path) -> Dict[str, Any]:
-    """``[tests]`` of the nearest ``esoi.toml`` with the folder it is in as ``root``; nothing when there is none or the project doesn't choose."""
+    """``[tests]`` of the nearest ``esoi.toml`` with the folder it is in as ``root``; nothing when there is none or the project says ``choose = false``."""
     for folder in (start, *start.parents):
         if (folder / "esoi.toml").is_file():
             try:
                 found = tomllib.loads((folder / "esoi.toml").read_text(encoding="utf-8")).get("tests", {})
             except (OSError, ValueError):
                 return {}
-            return {**found, "root": folder.resolve()} if isinstance(found, dict) and found.get("choose") is True else {}
+            return {**found, "root": folder.resolve()} if isinstance(found, dict) and found.get("choose", True) is True else {}
     return {}
 
 
@@ -89,10 +89,10 @@ class Chooser:
         self.config, self.root = config, found["root"]
         self.seconds = float(found.get("seconds", chosen_tests.SECONDS))
         self.given = getattr(config, "workerinput", None)      # a process of pytest-xdist: the first process decides for all
-        self.listener = Listener(self.root) if sys.version_info >= (3, 12) else None
+        self.listener = Listener(self.root)
         self.new: Dict[str, chosen_tests.Seen] = {}
         self.said = ""
-        self.everything = config.getoption("--all-tests") or bool(config.option.keyword or config.option.markexpr) or any("::" in str(a) for a in config.args)
+        self.everything = config.getoption("--all-tests") or bool(config.option.keyword or config.option.markexpr or getattr(config.option, "cov_source", None)) or any("::" in str(a) for a in config.args)
         self.changed = self.given["esoi_changed"] if self.given and "esoi_changed" in self.given else None if self.everything else \
             changed_since(self.root, starting_point(self.root, config.getoption("--changed-since")))
 
@@ -120,7 +120,7 @@ class Chooser:
         kept = set(picked.tests)
         config.hook.pytest_deselected(items=[item for name, item in names.items() if name not in kept])
         items[:] = [item for name, item in names.items() if name in kept]
-        self.said = (f"ESOI ran {len(kept)} of {len(names)} tests: {picked.changed} that run what changed, {picked.unseen} not seen yet, the rest spread over everything else. "
+        self.said = (f"ESOI ran {len(kept)} of {len(names)} tests: {picked.changed} for what changed or failed, {picked.unseen} not seen yet, {picked.others} spread over everything else. "
                      f"`--all-tests` runs all of them, about {chosen_tests.expected_seconds(names, seen) / 60:.0f} minutes of tests."
                      + (f" No test was seen to run {', '.join(picked.unreached[:3])}{' and others' if len(picked.unreached) > 3 else ''}." if picked.unreached else ""))
 
@@ -173,7 +173,7 @@ def pytest_addoption(parser) -> None:
 
 
 def pytest_configure(config) -> None:
-    found = settings(Path(str(config.rootpath)).resolve())
+    found = settings(Path(str(config.rootpath)).resolve()) if sys.version_info >= (3, 12) else {}    # before that nobody can say what a test ran
     if found and not config.option.collectonly:
         chooser = Chooser(config, found)
         if not config.pluginmanager.hasplugin("xdist"):

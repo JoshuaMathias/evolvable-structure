@@ -40,7 +40,6 @@ include = [
 
 # Whoever starts all tests gets the ones that matter now, within this many seconds of tests added up (`pytest --all-tests` runs all).
 [tests]
-choose = true
 seconds = 600
 
 # Pages outside docs/ the generated wiki carries (README.md links the steps page, whose source is the skill's steps.md).

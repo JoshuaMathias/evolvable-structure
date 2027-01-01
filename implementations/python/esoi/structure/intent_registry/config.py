@@ -102,7 +102,7 @@ class Config:
     records: Dict[str, Any] = field(default_factory=dict)   # [records] approved_fields: columns the specification's owner approved; operator_types: kinds of operator the project adds
     switching: Dict[str, Any] = field(default_factory=dict)   # [switching] and [switching.<solution id>]: stricter requirements for switching (esoi.optimization.leaderboard.switching_policy.policy_for)
     tier_one: Dict[str, Any] = field(default_factory=dict)   # [tier_one] verifier = "module:function": who may vouch for a person's tier 1 rating (esoi.optimization.leaderboard.tier_one)
-    tests: Dict[str, Any] = field(default_factory=dict)   # [tests] choose = true, seconds = 600: whoever starts all tests gets the ones that matter now (esoi.structure.intent_registry.review_the_impact_of_a_change.pytest_hook)
+    tests: Dict[str, Any] = field(default_factory=dict)   # [tests] choose = false turns it off, seconds = 600: whoever starts all tests gets the ones that matter now (esoi.structure.intent_registry.review_the_impact_of_a_change.pytest_hook)
     expiration: Dict[str, Any] = field(default_factory=dict)   # [expiration] default = "90 days": when results expire unless a metric or stage says otherwise (esoi.optimization.leaderboard.cascade_stages.load_stages)
     evidence: Dict[str, Any] = field(default_factory=dict)   # [evidence] file = "path.csv", [evidence.aliases] candidate = "implementation" and [evidence.agreement] source = "..." with kind = [agreed, compared] (the weight of each source kind) (esoi.optimization.when_metrics_are_run.public_evidence.evidence_records)
     readme: Dict[str, Any] = field(default_factory=dict)   # [readme] layout = "glance" | "full" | "links": the README layout (esoi.understanding.readable_specs.readme)

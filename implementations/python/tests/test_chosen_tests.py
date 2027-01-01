@@ -27,6 +27,12 @@ def test_a_test_nobody_has_seen_takes_its_turn_and_a_change_no_test_ran_is_named
     assert "t/test_new.py::x" in found.tests and found.unreached == ["lonely.py"]
 
 
+def test_a_change_that_everything_runs_leaves_time_for_tests_nobody_has_seen():
+    seen = {f"t/test_a.py::{n}": Seen(1, {"low.py::f"}) for n in range(200)}
+    found = choose([*seen, *(f"t/test_new.py::{n}" for n in range(200))], seen, ["low.py"], 100)
+    assert found.changed >= 60 and found.unseen >= 10 and len(found.tests) <= 105
+
+
 def test_what_is_kept_is_read_again_and_a_broken_store_is_no_knowledge(tmp_path):
     chosen_tests.save(tmp_path, SEEN)
     assert chosen_tests.load(tmp_path) == SEEN
@@ -37,7 +43,7 @@ def test_what_is_kept_is_read_again_and_a_broken_store_is_no_knowledge(tmp_path)
 @pytest.fixture
 def project(tmp_path):
     """Two modules, each with a quick test and a slow one, in a project that allows one second of tests."""
-    (tmp_path / "esoi.toml").write_text("[tests]\nchoose = true\nseconds = 1\n")
+    (tmp_path / "esoi.toml").write_text("[tests]\nseconds = 1\n")
     (tmp_path / ".gitignore").write_text(".esoi_cache/\n__pycache__/\n")
     for name in ("low", "other"):
         (tmp_path / f"{name}.py").write_text("def f():\n    return 1\n")
@@ -59,5 +65,11 @@ def test_starting_everything_runs_the_choice_and_says_so(project, tmp_path):
     said = project()
     assert "ESOI ran 3 of 4 tests" in said and "test_low.py::test_slow PASSED" in said and "test_other.py::test_slow" not in said and "--all-tests" in said
     assert "2 passed" in project("test_other.py") and "1 passed" in project("test_low.py::test_slow")      # what is named runs as asked
-    (tmp_path / "esoi.toml").write_text("")
+    (tmp_path / "esoi.toml").write_text("[tests]\nchoose = false\nseconds = 1\n")
     assert "4 passed" in project()
+
+
+def test_many_quick_tests_are_all_run_once_some_were_seen():
+    quick = {f"t/test_q.py::{n}": Seen(0.001, {"low.py::f"}) for n in range(30)}
+    everything = [*quick, *(f"t/test_r.py::{n}" for n in range(5000))]
+    assert chosen_tests.expected_seconds(everything, {}) > chosen_tests.SECONDS > chosen_tests.expected_seconds(everything, quick)
