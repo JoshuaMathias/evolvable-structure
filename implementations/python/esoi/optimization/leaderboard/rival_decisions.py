@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from esoi.optimization.leaderboard import gate_cases, stats
 from esoi.optimization.leaderboard.arm_kinds import is_ablation
 from esoi.optimization.leaderboard.case_identity import cases_key, comparable_with, largest_run, scorers_differ, unverified
-from esoi.optimization.leaderboard.held_out_parts import case_numbers, case_runs, part_of, part_row, whole_row
+from esoi.optimization.leaderboard.held_out_parts import blended_from, case_numbers, case_runs, case_weights, is_blend, mean_over, part_of, part_row, shares_of, whole_row
 from esoi.optimization.leaderboard.ranking import estimate, pass_rate, rank, uses_balanced
 from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial
 from esoi.optimization.leaderboard.rival_pairing import history_of, looks_between, rival_pairs
@@ -98,19 +98,48 @@ SCORE_UNITS = 10 ** 6      # a case's score is kept with six decimals, and compa
 def case_leads(per_case: Optional[List[Row]], own: Row, rival: Row) -> Optional[Tuple[Dict[str, int], str]]:
     """``({case id: by how much the rival did better, below 0 where the selected arm did}, test name)`` in whole numbers from the per-case outcomes of these two
     results, or ``None``. Pass or fail per case is McNemar's exact test; a balanced-score metric compares the scores of each case. Repeated runs of a case are one case: its pass rates over the same
-    number of runs of each arm (the newest ones, since one run against several would favour an arm by the number of its runs) are compared, and each case counts once however often it was run."""
+    number of runs of each arm (the newest ones, since one run against several would favour an arm by the number of its runs) are compared, and each case counts once however often it was run.
+    Where the results build on other repositories, each case weighs as much as in the score."""
+    if not same_parts(own, rival):
+        return None
     if uses_balanced(own, rival):
         a, b = case_numbers(per_case, own), case_numbers(per_case, rival)
         if not same_cases(a, b):
             return None
-        return {c: round(b[c] * SCORE_UNITS) - round(a[c] * SCORE_UNITS) for c in a}, "exact sign-flip test on the scores of each case" if max(runs_of(own), runs_of(rival)) < 2 else f"exact sign-flip test on the mean score of each case over {max(runs_of(own), runs_of(rival))} runs"
+        most = 1 if newest_only(per_case, own, rival) else max(runs_of(own), runs_of(rival))
+        return at_their_weight(own, {c: round(b[c] * SCORE_UNITS) - round(a[c] * SCORE_UNITS) for c in a}), ("exact sign-flip test on the scores of each case" if most < 2 else f"exact sign-flip test on the mean score of each case over {most} runs") + AT_ITS_SHARE * is_blend(own)
     a, b = case_runs(per_case, own), case_runs(per_case, rival)
     if not same_cases(a, b):
         return None
     runs = {case: min(len(a[case]), len(b[case])) for case in a}
     whole = math.lcm(*filter(None, runs.values()))
     leads = {case: (b[case][-n:].count("1") - a[case][-n:].count("1")) * whole // n if n else 0 for case, n in runs.items()}
-    return leads, "exact McNemar test" if whole < 2 else f"exact sign-flip test on each case's pass rate over {max(runs.values())} runs"
+    test = f"exact sign-flip test on each case's pass rate over {max(runs.values())} runs" if whole > 1 else "exact sign-flip test on pass or fail of each case" if is_blend(own) else "exact McNemar test"
+    return at_their_weight(own, leads), test + AT_ITS_SHARE * is_blend(own)
+
+
+AT_ITS_SHARE = ", each repository's cases at its share"
+
+
+def same_parts(own: Row, rival: Row) -> bool:
+    """Whether both results build on the same cases of other repositories at the same shares, or both on none."""
+    return is_blend(own) == is_blend(rival) and (not is_blend(own) or (blended_from(own) == blended_from(rival) and shares_of(own) == shares_of(rival)))
+
+
+def at_their_weight(row: Row, leads: Dict[str, int]) -> Dict[str, int]:
+    """The leads on each case, in whole numbers, each as heavy as its case is in the score: in a result that builds on other repositories the cases of a part carry its share together."""
+    weights = case_weights(row, leads) if is_blend(row) else {}
+    whole = math.lcm(*(w.denominator for w in weights.values()))
+    return {c: lead * int(weights[c] * whole) for c, lead in leads.items()} if weights else leads
+
+
+def newest_only(per_case: Optional[List[Row]], own: Row, rival: Row) -> int:
+    """Of how many of the newest runs of each case the test speaks, where the scores beside it count more runs than that; 0 where both speak of the same ones."""
+    if uses_balanced(own, rival):
+        return int(any(runs_of(row) > 1 and abs(mean_over(row, case_numbers(per_case, row) or {}) - pass_rate(row)) > 0.0006 for row in (own, rival)))
+    mine, theirs = case_runs(per_case, own) or {}, case_runs(per_case, rival) or {}
+    used = {case: min(len(mine[case]), len(theirs[case])) for case in mine if case in theirs}
+    return max(used.values(), default=0) if any(n < max(runs_of(own), runs_of(rival)) for n in used.values()) else 0
 
 
 NAMED_CASES = 6   # how many cases a line names before it counts the rest
@@ -158,7 +187,7 @@ def pass_counts(row: Row) -> Tuple[int, int]:
 def interval_label(row: Row) -> str:
     """`` (95% 0.38 to 0.96)``: the Wilson interval of the pass rate, each case counted once, or blank when the row has no usable counts."""
     try:
-        return f" (95% {stats.interval_shown(*pass_counts(row))})"
+        return "" if is_blend(row) else f" (95% {stats.interval_shown(*pass_counts(row))})"      # of a blend nobody passed so many cases
     except (KeyError, ValueError):
         return ""
 
@@ -189,8 +218,8 @@ class PairTest:
 
 def aggregate_counts(own: Row, rival: Row) -> Optional[Tuple[int, int, int, int]]:
     """``(rival passed, rival cases, selected passed, selected cases)`` when both rows are verified runs of the same cases and sample
-    with pass counts and the metric is the pass rate: enough for an unpaired exact test when no per-case rows exist."""
-    if unverified(own) or unverified(rival) or uses_balanced(own, rival) or has_balanced(own, rival):
+    with pass counts and the metric is the pass rate: enough for an unpaired exact test when no per-case rows exist. A result that builds on other repositories has no such count."""
+    if is_blend(own) or is_blend(rival) or unverified(own) or unverified(rival) or uses_balanced(own, rival) or has_balanced(own, rival):
         return None
     try:
         counts = (*pass_counts(rival), *pass_counts(own))
@@ -221,7 +250,7 @@ def decisions(rows: Rows, selected: str, eval_dir: Optional[Path] = None, histor
             decision = Decision(rival["impl"], "tie", NO_VERDICT, f"no verdict between {rival['impl']} and {selected}: {part}", own, rival)
         else:
             (own, rival), test = next(tests)
-            decision = untested_decision(own, rival, selected, policy) if test is None else tested_decision(own, rival, selected, policy, test)
+            decision = untested_decision(own, rival, selected, policy, why_no_test(per_case, own, rival)) if test is None else tested_decision(own, rival, selected, policy, test)
             decision.p_incumbent = None if test is None else test.p
             decision = both_parts(replace(decision, chosen_on=part[1]), selected)
         decision.choosing = [r for row in history_of(rows, history).get(decision.rival, []) if not is_partial(row) and not row.get("not_known")
@@ -314,15 +343,20 @@ def pair_tests(pairs: List[Tuple[Row, Row]], per_case: Optional[List[Row]], hist
         p = next(adjusted)
         counted = test.counted + (f"; p={test.p:.3g} before the correction for {tests} rivals" if p > test.p else "")
         needs = f"; look {looks}, alpha {alpha:.3g}" if looks > 1 else f"; a first look needs p below {alpha:.3g}" if alpha <= p < policy.alpha else ""
-        out.append(replace(test, p=p, alpha=alpha, counted=counted + needs + GROWN * grown(history, own, rival)))
+        out.append(replace(test, p=p, alpha=alpha, counted=counted + needs + looked_before(history, own, rival)))
     return out
 
 
-GROWN = "; the cases grew since the two were first compared, and whoever looks after each addition and stops at a good moment is misled more often than p says"
+def looked_before(history: Optional[Dict[str, List[Row]]], own: Row, rival: Row) -> str:
+    """What is said where the two could be compared before on less: on fewer cases of an earlier case file, or on fewer runs of these cases. Each such look is one more chance to be misled, and p doesn't
+    count them: the log doesn't tell runs that were all planned beforehand, which are one look, from runs added until the result pleased."""
+    own, rival = whole_row(own), whole_row(rival)
+    grew = ["the cases grew"] * grown(history, own, rival) + ["runs were added"] * (max(runs_of(own), runs_of(rival)) > 1)
+    return f"; {' and '.join(grew)} since the two were first compared, and whoever looks after each addition and stops at a good moment is misled more often than p says" if grew else ""
 
 
 def grown(history: Optional[Dict[str, List[Row]]], own: Row, rival: Row) -> bool:
-    """Whether both already had a result on fewer cases of an earlier case file: each such look is one more chance to be misled, and p doesn't count them."""
+    """Whether both already had a result on fewer cases of an earlier case file."""
     fewer = [{r.get("cases_sha") for r in (history or {}).get(row["impl"], []) if not is_partial(r) and not (r.get("sample") or "").strip() and pass_counts(r)[1] < pass_counts(row)[1]} for row in (own, rival)]
     return bool((fewer[0] & fewer[1]) - {own.get("cases_sha"), "", None})
 
@@ -335,8 +369,8 @@ def exact_test_of(per_case: Optional[List[Row]], own: Row, rival: Row, policy: P
         leads, test = tuple(found[0].values()), found[1]
         differ, toward, shared = sum(map(bool, leads)), sum(leads), len(leads)
         two, exact = stats.sign_flip(leads)   # two-sided: a direction picked from the data is not tested one-sided
-        most = max(runs_of(own), runs_of(rival))
-        newest = f", counting the newest of up to {most} runs of a case" if most > 1 and "runs" not in test else ""
+        runs, ahead = newest_only(per_case, own, rival), f"{(rival if toward > 0 else own)['impl']} did better" if toward else "neither did better"
+        newest = f"; p compares only the newest {'run' if runs == 1 else f'{runs} runs'} of each, in which {ahead}, and the scores count every run" if runs else ""
         return PairTest(two, policy.alpha, (toward > 0) - (toward < 0), differ, shared, test.replace("exact", "two-sided exact") if exact else test.replace("exact", "two-sided") + f" ({stats.FLIPS:,} random flips)",
                         f"{differ} of {shared} cases disagree{newest}{scores_unused(per_case, own, rival)}", True, scores_unused(per_case, own, rival))
     agg = aggregate_counts(own, rival)
@@ -348,13 +382,28 @@ def exact_test_of(per_case: Optional[List[Row]], own: Row, rival: Row, policy: P
                     f"{rival['impl']} passed {xr} of {nr}, {own['impl']} {xo} of {no}", False)
 
 
-def untested_decision(own: Row, rival: Row, selected: str, policy: Policy) -> Decision:
-    """No test is possible: the point estimates decide, labelled a best guess."""
+def why_no_test(per_case: Optional[List[Row]], own: Row, rival: Row) -> str:
+    """Why two results can't be tested: for those that build on other repositories what is missing, and what gives it."""
+    if not (is_blend(own) or is_blend(rival)):
+        return "no case counts or per-case rows allow a test"
+    again = lambda row: f"Next: `esoi run {row['component']} --impl {row['impl']} --record`"      # noqa: E731
+    names = lambda row: " and ".join(name for name, _ in blended_from(row))      # noqa: E731
+    for row in (own, rival):
+        if is_blend(row) and not shares_of(row):
+            return f"an earlier version of esoi recorded {row['impl']} without how much each case of {names(row)} counts. {again(row)}"
+    if not same_parts(own, rival):
+        return "the two don't build on the same cases of other repositories at the same shares"
+    row = next((row for row in (own, rival) if (case_numbers if uses_balanced(own, rival) else case_runs)(per_case, row) is None), rival)
+    return f"what came of each single case of {names(row)} isn't known for {row['impl']}, only the total. Record it again there, then here. {again(row)}"
+
+
+def untested_decision(own: Row, rival: Row, selected: str, policy: Policy, why: str) -> Decision:
+    """No test is possible: the point estimates decide, labelled a best guess, with why."""
     name = rival["impl"]
     mine, theirs = estimate(own), estimate(rival)
     figures = figures_of(rival, own)
     first, second = (name, selected) if theirs > mine else (selected, name)
-    note = f"{first} is ahead of {second}, {NOT_ENOUGH} ({figures}; a best guess, since no case counts or per-case rows allow a test)"
+    note = f"{first} is ahead of {second}, {NOT_ENOUGH} ({figures}; a best guess, since {why})"
     if theirs > mine and policy.require_significance:
         return Decision(name, "rival", "best guess", note + f"; the {policy.source('require_significance')} requires significance, so {selected} stays", own, rival)
     if theirs > mine:

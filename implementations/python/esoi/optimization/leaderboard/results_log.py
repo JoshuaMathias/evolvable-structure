@@ -14,6 +14,7 @@ Row = Dict[str, str]
 Rows = Dict[str, Row]
 
 SLICE_MARK = "slice:"
+DERIVED = "derived from the run of the same date"      # the ``details`` of a slice row
 NUMBERS = ("cases", "passed", "balanced", "cost_usd", "model_calls", "tokens_in", "tokens_out", "seconds")      # what a ranking reads: a line where one can't be read is refused, never read as 0
 
 

@@ -31,6 +31,8 @@ that does not build on a foundation, or a consumer with no private cases yet, is
 `[balance.<component>]`. The weights of that balance stay the consumer's and are fixed before any arm is scored; the foundation's balance is not
 imported. A sampled or `--only` run scores the consumer's own cases only and says so: composition is for whole sets. The per-case outcomes of the
 foundation's cases join the consumer's per-case log, so the paired test of the leaderboard sees every case the number rests on.
+It compares two arms case by case within each part, and each case weighs as much as in the number (the row keeps the `shares`). Where the single cases of a part aren't known, or an
+earlier version recorded the row without its shares, there is no p, and the verdict says why and what to run.
 
 ## Inherited gates, and tightening them
 

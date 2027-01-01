@@ -43,7 +43,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import case_identity, results_log
+from esoi.optimization.leaderboard import case_identity, results_log, stats
 from esoi.optimization.leaderboard.provenance import UNCHECKED
 from esoi.optimization.measurement_harness import arm_loading, balance, case_loading, component_folder, kept_answers, run_errors
 from esoi.optimization.measurement_harness.resource_metering.interface import case_costs
@@ -189,7 +189,14 @@ def cases_of(part: Part) -> Tuple[List[float], List[Optional[float]], List[Optio
         if total != "" and not float(total):
             return [0.0] * part.cases
         return [float(v) for v in found] if len(found) == part.cases and all(found) else [None] * part.cases
-    return [part.passed / part.cases] * part.cases, each(part.cost, "cost_usd"), each(part.seconds, "seconds")      # the mean of what passed is the same however it is spread
+    oks = [float(stats.passed(r.get("ok"))) for r in part.per_case]
+    credits = oks if len(oks) == part.cases and sum(oks) == part.passed else [part.passed / part.cases] * part.cases      # the mean of what passed is the same however it is spread
+    return credits, each(part.cost, "cost_usd"), each(part.seconds, "seconds")
+
+
+def scores_of(config: Config, component: str, part: Part) -> List[Any]:
+    """The score of each case of a part whose single cases are known, as the blend counts it, in their order; blanks where the component sets no balance."""
+    return balance.case_scores(*cases_of(part), config.balance.get(component)) or [""] * len(part.per_case)
 
 
 def totals(own: Dict[str, Any], own_cost: Any, parts: List[Part], passed: float, cases: int) -> Dict[str, Any]:
@@ -206,13 +213,15 @@ def totals(own: Dict[str, Any], own_cost: Any, parts: List[Part], passed: float,
 
 def blend(config: Config, own: Dict[str, Any], own_cost: Any, parts: List[Part], foundations: List[Foundation], table: Optional[Dict[str, Any]], rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     """The composed summary fields: the consumer's own cases (``own`` is its run summary, ``rows`` its cases) and those of each part, weighted by share (shares renormalised over the parts present),
-    each case scored by the consumer's ``[balance.<component>]``."""
+    each case scored by the consumer's ``[balance.<component>]``. ``shares`` keeps what each part counts, the own cases first, so that a test of two results weighs each case as their score does.
+    Without a balance only pass or fail decides, as for a metric that builds on nothing."""
     shares = part_shares(own, parts, foundations)
-    found = [(shares.get("", 0.0), (balance.credits_of(rows), case_costs(config, own, rows), [r["seconds"] for r in rows]))] + [(shares[p.name], cases_of(p)) for p in parts]
+    found = [(shares.get("", 0.0), (balance.credits_of(rows) if table else [float(bool(r["ok"])) for r in rows], case_costs(config, own, rows), [r["seconds"] for r in rows]))] + [(shares[p.name], cases_of(p)) for p in parts]
     credits, costs, seconds = ([v for _, columns in found for v in columns[n]] for n in range(3))
     weights = [share / len(columns[0]) for share, columns in found for _ in columns[0]]
     accuracy = sum(w * c for w, c in zip(weights, credits)) / sum(weights)
-    return {**totals(own, own_cost, parts, accuracy * len(credits), len(credits)), **balance.balanced(credits, costs, seconds, table, weights)}
+    kept = ";".join([f"{shares.get('', 0.0):.10g}"] + [f"{p.name}={shares[p.name]:.10g}" for p in parts])
+    return {**totals(own, own_cost, parts, accuracy * len(credits), len(credits)), "shares": kept, **balance.balanced(credits, costs, seconds, table, weights)}
 
 
 def sum_ratio(cells: List[str]) -> str:

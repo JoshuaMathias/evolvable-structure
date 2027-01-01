@@ -228,7 +228,8 @@ def record_run(run: Run, summary: Dict[str, Any], rows: list, parts: list) -> No
         key = dict(component=component, impl=summary["impl"], cases_sha=cases_digest(component, config.evaluation),
                    circumstances_sha=circumstances.digest(circs) if circs else "", sample=summary["sample"])
         joined = [dict(key, case_id=f"{p.name}:{r['case_id']}", heldout="", ok=r["ok"], calls=r.get("calls", 0), tokens_in=0,
-                       tokens_out=0, seconds=r.get("seconds", 0), cost_usd=r.get("cost_usd", ""), circumstances="", score="") for p in parts for r in p.per_case]
+                       tokens_out=0, seconds=r.get("seconds", 0), cost_usd=r.get("cost_usd", ""), circumstances="", score=score)
+                  for p in parts for r, score in zip(p.per_case, foundation_parts.scores_of(config, component, p))]
         if joined:
             write_per_case(config, joined)
 

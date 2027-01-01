@@ -29,6 +29,7 @@ from typing import Dict, List, Optional, Tuple, Union
 
 from esoi.optimization.leaderboard import ranking, rival_decisions, switching_policy
 from esoi.runtime.implementation_selection import variants
+from esoi.optimization.leaderboard.held_out_parts import is_blend
 from esoi.optimization.leaderboard.results_log import Row
 
 MARGIN, SIGNIFICANT = "margin", "significant"
@@ -220,7 +221,7 @@ def lead_over(lead: Lead, ahead: Row, behind: Row, tests: Optional[Tests] = None
         shown = gap >= lead.value - NO_LEAD
         return shown, f"lead {gap:.3g} {'meets' if shown else 'is below'} the margin {lead.value:g}"
     balanced = ranking.uses_balanced(ahead, behind)
-    if balanced:
+    if balanced or is_blend(ahead) or is_blend(behind):      # of a result that builds on other repositories nobody passed a count
         figures = f"lead {ranking.pass_rate(ahead):.3g} vs {ranking.pass_rate(behind):.3g}"
     elif counts(ahead) is None or counts(behind) is None:
         return False, "no pass counts to test the lead"
@@ -231,7 +232,8 @@ def lead_over(lead: Lead, ahead: Row, behind: Row, tests: Optional[Tests] = None
         return False, f"{figures} is not a higher {'balanced score' if balanced else 'pass rate'}"
     test = (lead_tests(lead.value, ahead, [behind]) if tests is None else tests).get(behind["impl"])
     if test is None:
-        return False, f"{figures} cannot be tested: neither per-case scores nor pass counts allow it"
+        why = rival_decisions.why_no_test(None, ahead, behind) if is_blend(ahead) or is_blend(behind) else "neither per-case scores nor pass counts allow it"
+        return False, f"{figures} cannot be tested: {why}"
     shown = test.shows(-1)   # the leader stands where the leaderboard puts the selected arm
     counted = f", {test.counted}" if test.paired else ""
     return shown, (f"{figures} {'significant' if shown else 'not significant'} at {lead.value:g} (difference {gap:+.3g}; {test.test}, "
