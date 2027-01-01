@@ -33,6 +33,12 @@ def test_a_change_that_everything_runs_leaves_time_for_tests_nobody_has_seen():
     assert found.changed >= 60 and found.unseen >= 10 and len(found.tests) <= 105
 
 
+def test_many_changed_test_files_stay_within_the_time():
+    seen = {f"t/test_{f}.py::{n}": Seen(1, {"low.py::f"}) for f in "abcd" for n in range(100)}
+    found = choose(list(seen), seen, [f"t/test_{f}.py" for f in "abcd"], 100)
+    assert len(found.tests) <= 100 and {t.partition("::")[0] for t in found.tests} == {f"t/test_{f}.py" for f in "abcd"}
+
+
 def test_what_is_kept_is_read_again_and_a_broken_store_is_no_knowledge(tmp_path):
     chosen_tests.save(tmp_path, SEEN)
     assert chosen_tests.load(tmp_path) == SEEN

@@ -4,6 +4,9 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.25.0 (2027-01-01)
+
+- **Starting all tests keeps to its time also after many test files changed.** In 0.24.0 every test of a changed file ran, however many there were. Nothing to change.
 - **You see what needs you without asking the AI.** In a session with an AI, your page is kept in groups: what stands still until you answer, what only you can decide, what was decided for you, what you answered, what is done. Any words of yours are the answer, and in doubt it waits. `esoi next PAGE...` ranks what waits over several pages, `esoi session status PAGE` puts one in order, `esoi session reply` writes your words from an application, and `esoi session decide` takes `--needs-you`, `--blocks` and `--sure`. `[session] order` says what you put first. Nothing to change. [How](docs/how-to/see-where-a-session-stands.md#what-the-ai-does)
 
 ## 0.24.0 (2027-01-01)

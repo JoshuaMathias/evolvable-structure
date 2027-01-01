@@ -5,6 +5,7 @@ time that is left, so what is known grows with every run. It can miss a fault th
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, List, Sequence, Set, Tuple
@@ -89,7 +90,9 @@ def covering(tests: Sequence[str], seen: Dict[str, Seen], wanted: Set[str], room
 def choose(tests: Sequence[str], seen: Dict[str, Seen], changed: Sequence[str], seconds: float = SECONDS) -> Choice:
     """The tests to run of ``tests`` (pytest's ids, ``file::name``) after ``changed`` files, within ``seconds`` of tests added up."""
     moved = set(changed)
-    first = [t for t in tests if t.partition("::")[0] in moved or (t in seen and not seen[t].passed)]    # the test itself changed, or it failed the last time
+    first = [t for t in tests if t in seen and not seen[t].passed]
+    own = [t for t in tests if t.partition("::")[0] in moved and t not in set(first)]    # in a test file that changed; a spread of them when they alone would take over half of the time
+    first += own[::max(1, math.ceil(expected_seconds(own, seen) / (seconds / 2)))]
     taken, room = set(first), seconds - expected_seconds(first, seen)
     known = [t for t in tests if t in seen and t not in taken]
     touched = {one for t in known for one in seen[t].ran if one.partition("::")[0] in moved}
