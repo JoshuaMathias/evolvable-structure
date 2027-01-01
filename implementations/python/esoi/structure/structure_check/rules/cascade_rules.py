@@ -188,11 +188,16 @@ def run(ctx: Context) -> list:
     if in_words:
         ctx.advisory.append(f"S32 metrics.csv: the expiration of {', '.join(in_words[:3])}{f' and {len(in_words) - 3} more' if len(in_words) > 3 else ''} is a sentence, which ESOI can't watch: you decide when to measure "
                             f"again. To be told after some days: `esoi specs set {in_words[0]} expiration \"90 days\"`")
+    from esoi.structure.library_adoption.applied import package_solutions
+    known = {r.get("solution_id") for r in ctx.registry.every_solution()} | set(package_solutions())
     chosen = switching_policy.policies(ctx.config, ctx.registry, results_log.per_case_rows(ctx.config))
     for metric in ctx.registry.metrics:
         stages, errors = cascade_stages.load_stages(ctx.config, metric)
         mid = metric.get("metric_id", "")
         bad.extend(f"S32 metrics.csv {mid}: {why}" for why in errors)
+        ctx.advisory.extend(f"S32 metrics.csv {mid}: stage {st.name} applies {st.applies}, which is no solution of this project or of ESOI. Correct the id, or adopt it from the project "
+                            f"that has it: a row in solutions.csv with `{st.applies}` and `@<project>/{st.applies}` under adopts"
+                            for st in stages if st.applies and st.applies not in known)
         from esoi.optimization.leaderboard import rating_scale
         bad.extend(f"S32 metrics.csv {mid}: stage {st.name}'s scale does not define its values: {why}"
                    for st in stages if st.idea and (why := rating_scale.problem(st.scale, ctx.config.root)))

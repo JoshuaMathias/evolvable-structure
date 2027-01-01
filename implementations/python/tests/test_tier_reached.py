@@ -59,3 +59,54 @@ def test_a_way_to_measure_names_the_metrics_that_use_it(asked):
     tables.write_csv(path, cols, rows)
     code, said = asked("cascade measure-purpose-met --tier 4")
     assert code == 2 and "`esoi cascade greeting-pass-rate --tier 4`" in said
+
+
+AUDIENCE = {"solution_id": "ask-the-audience", "name": "Ask the audience", "selected": "ask-the-audience:hundred", "implementations": "ask-the-audience:hundred;ask-the-audience:schools"}
+
+
+@pytest.fixture
+def library(asked, tmp_path_factory):
+    """Another project holds the audience; this one adopts the solution and names it at its tier 4. Answers ``choose(name)``: the audience that project selects."""
+    from pathlib import Path
+    other, here = tmp_path_factory.mktemp("audience"), Path.cwd()
+    (other / "esoi").mkdir()
+    (other / "esoi.toml").write_text('package = "audience"\n')
+
+    def choose(name):
+        tables.write_csv(other / "esoi" / "solutions.csv", list(AUDIENCE), [{**AUDIENCE, "selected": f"ask-the-audience:{name}"}])
+    choose("hundred")
+    (here / "esoi.toml").write_text((here / "esoi.toml").read_text() + f'\n[adopts.audience]\nrepo = "{other}"\n')
+    path = here / "esoi" / "solutions.csv"
+    cols, rows = tables.read_header(path), tables.read_csv(path)
+    cols += [] if "adopts" in cols else ["adopts"]
+    tables.write_csv(path, cols, [*rows, {"solution_id": "ask-the-audience", "name": "Ask the audience", "adopts": "@audience/ask-the-audience"}])
+    apply_way(here, "ask-the-audience")
+    return choose
+
+
+def apply_way(here, solution_id):
+    path = next(p for p in here.rglob("metrics.csv") if "greeting-pass-rate" in p.read_text(encoding="utf-8"))
+    rows, cols = tables.read_csv(path), tables.read_header(path)
+    for r in rows:
+        if r["metric_id"] == "greeting-pass-rate":
+            r["cascading_conditionals"] = STAGES.replace("tier=4", f"tier=4 | applies={solution_id}")
+    tables.write_csv(path, cols, rows)
+
+
+def test_a_tier_passed_with_one_audience_counts_as_not_run_once_the_other_project_chooses_another(asked, library):
+    assert asked("run greet_a_person --impl live --sample 1 --record")[0] == 0
+    assert asked("run greet_a_person --impl live --record")[0] == 0
+    assert asked("cascade greet-a-person --tier 4 --impl live")[0] == 0
+    library("schools")
+    code, said = asked("cascade greet-a-person --tier 4 --impl live")
+    assert code == 1 and "it was measured with hundred, and ask-the-audience now uses schools" in said
+    assert asked("cascade greet-a-person --tier 3 --impl live")[0] == 0      # the cheaper tier asked nobody, so it stands
+    assert asked("run greet_a_person --impl live --record")[0] == 0
+    assert asked("cascade greet-a-person --tier 4 --impl live")[0] == 0
+
+
+def test_a_stage_that_applies_an_unknown_solution_is_told(asked, library):
+    from pathlib import Path
+    assert "no solution of this project or of ESOI" not in asked("check --findings")[1]
+    apply_way(Path.cwd(), "ask-nobody")
+    assert "applies ask-nobody, which is no solution of this project or of ESOI" in asked("check --findings")[1]

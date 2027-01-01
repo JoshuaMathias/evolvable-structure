@@ -327,7 +327,7 @@ def resolve(loaded, solution_id: str, impl: str) -> Tuple[str, str]:
     return arm, ""
 
 
-STALE_KEYS = ("impl", "git_sha", "cases_sha", "sample", "builds_on", "code_shas", "code_fingerprint")   # what a row's staleness depends on (stale_reasons.stale_reason)
+STALE_KEYS = ("impl", "git_sha", "cases_sha", "sample", "builds_on", "code_shas", "code_fingerprint", "applied")   # what a row's staleness depends on (stale_reasons.stale_reason)
 
 
 KNOWN_STALE: Dict[Tuple, str] = {}   # (project root, the tree's state, component, row key) -> why the row is stale, for this process
@@ -372,7 +372,7 @@ def remembered(stale: Callable[[Dict[str, str]], str], config=None, component: s
         key = tuple((row.get(k) or "") for k in STALE_KEYS)
         if state and any(k[:2] != (str(config.root), state) for k in list(KNOWN_STALE)[:1]):
             KNOWN_STALE.clear()   # the repository moved on: only answers for its current state are kept
-        store, full = (KNOWN_STALE, (str(config.root), state, component) + key) if state else (local, key)
+        store, full = (KNOWN_STALE, (str(config.root), state, component) + key) if state and not (row.get("applied") and config.adopts) else (local, key)   # another project's choice is not in this one's state
         if full not in store:
             store[full] = stale(row)
         return store[full]
