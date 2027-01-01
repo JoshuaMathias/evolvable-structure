@@ -27,7 +27,7 @@ import datetime
 import json
 import re
 from dataclasses import replace
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount, failure, quoted, sentence
 from esoi.structure.intent_registry import milestones
@@ -281,6 +281,15 @@ def intent_solutions(loaded, intent_id: str) -> List[Dict[str, str]]:
 
 def rank(e: Dict[str, Any]) -> Tuple[bool, str]:
     return (not e["target"], moment(e["target"]) if e["target"] else "")
+
+
+FACTORS = {"stops work": lambda e: not e["blocks"], "due": rank, "stops most": lambda e: -e["blocks"], "weighty": lambda e: not e["weighty"], "unsure": lambda e: e["sure"], "new": lambda e: not e["new"], "newest": lambda e: -e["number"]}
+
+
+def rank_for_owner(e: Dict[str, Any], first: Sequence[str] = ()) -> Tuple[Any, ...]:
+    """The same order for what waits for a person: what stops work now, then the earliest ``target`` as in ``rank``, then what stops the most, then what can't be undone or costs money, then the least sure draft, then the newest.
+    ``first`` holds the factors (``FACTORS``) that this person puts before the others."""
+    return tuple(FACTORS[name](e) for name in dict.fromkeys((*first, *FACTORS)))
 
 
 def order(found: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

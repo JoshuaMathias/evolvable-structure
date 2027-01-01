@@ -72,7 +72,17 @@ def run_cascade(config, args: argparse.Namespace) -> int:
         return cascade_report_run_cli(config, args.solution, args.strict)
 
 
+def owners_pages(args: argparse.Namespace) -> bool:
+    """Whether ``esoi next`` is asked about pages of a session with an AI, and not about a specification."""
+    return bool(args.pages) or args.subject.endswith(".md")
+
+
 def run_next_unguarded(config, args: argparse.Namespace) -> int:
+    if owners_pages(args):
+        from esoi.ui.share_a_session import needs
+        lines, error = needs.next_for_owner([args.subject, *args.pages])
+        print("\n".join(lines) or failure(error), file=sys.stderr if error else sys.stdout)
+        return 2 if error else 0
     from esoi.optimization.keep_metric_record import next_milestone
     for name, value in (("target", args.target), ("met", args.met)):
         if value:
@@ -81,6 +91,9 @@ def run_next_unguarded(config, args: argparse.Namespace) -> int:
         return next_milestone.write_work(config, args.subject, args.by, args.work, args.artifacts)
     from esoi.structure.intent_registry import intents
     from esoi.optimization.keep_metric_record import answer_in_place
+    if not (args.json or args.everything):
+        from esoi.ui.share_a_session import needs
+        print("".join(f"{line}\n" for line in needs.holding(config, args.subject.partition("#")[0])), end="")
     if not (args.once or args.all or args.json or args.rules or args.everything or args.person or args.focus or args.prompt is not None) and answer_in_place.possible():
         return answer_in_place.Round(config, args.subject, args.run_line, args.config).go()
     if args.everything:
@@ -271,7 +284,8 @@ cascade | | The stages of a costly metric, what each implementation reached, and
     solution | nargs=? default= |
     --strict | action=store_true | Exit 1 when another implementation is to replace the selected one, or the selected one failed a gate case or is below its stage's minimum
 next | | The one next step for a solution, an intent or a milestone id, as a question and the command that answers it; --all prints everything known about it, --json the same as data (computed, never stored; a task in another system carries the milestone id)
-    subject | nargs=? default= | A solution id, an intent id or a milestone id (<solution id>#<key>); none: with no intent yet the entry act, with several parent-less intents the choose-intent act, else the top intent
+    subject | nargs=? default= | A solution id, an intent id or a milestone id (<solution id>#<key>); none: with no intent yet the entry act, with several parent-less intents the choose-intent act, else the top intent. Or the page of a session with an AI, or several: what waits there for its owner, in one order
+    pages | nargs=* | More pages of sessions
     --person | default= | The opaque key of the person asking, supplied by the caller (ESOI never resolves identity): the act is recorded as offered to them, and their last focus is the default focus
     --focus | default= | What to focus on (an intent or a solution id), a parameter from the caller
     --prompt | default=None | Your answer to the first question, in your own words, when you begin something; --all lists every way it could go on
@@ -321,7 +335,7 @@ def run_structure_fit(config, args: argparse.Namespace) -> int:
 
 def register(sub) -> None:
     """Add this container's sub-commands to the ``esoi`` parser."""
-    command_table.register(sub, TABLE, globals())
+    command_table.register(sub, TABLE, globals(), {"next": {"needs_config": lambda args: not owners_pages(args)}})
 
 
 def run_next(config, args: argparse.Namespace) -> int:

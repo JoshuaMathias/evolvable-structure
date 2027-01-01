@@ -15,7 +15,7 @@ from esoi.optimization.keep_metric_record import next_milestone
 from esoi.structure.intent_registry import intents, milestones, registry
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import ids
-from esoi.ui.share_a_session import owner_page
+from esoi.ui.share_a_session import needs, owner_page
 from esoi.understanding.solution_consideration import knowledge
 
 # The status page: each section in order, whether the specifications fill it, and what stands there until the session writes something.
@@ -183,11 +183,18 @@ def status_page(data: Dict[str, Any], page: str = "", title: str = "") -> str:
     return "\n\n".join(out) + "\n"
 
 
-def session(project: Config, subject: str = "", path: str = "") -> Tuple[List[str], Optional[str]]:
-    """The command: ``(lines to print, what is wrong)``. With no ``path`` the page is printed and nothing is written."""
+def session(project: Config, subject: str = "", path: str = "", quiet: float = needs.CALM, looked: int = 0) -> Tuple[List[str], Optional[str]]:
+    """The command: ``(lines to print, what is wrong)``. With no ``path`` the page is printed and nothing is written. The owner's page beside it is put in order too."""
+    if subject and Path(subject).is_file():      # the owner's page itself: put in order, and with ``path`` said on the AI's page
+        return needs.told([subject, *[path] * bool(path)], lambda: [needs.sort(subject, quiet, looked)] + [f"{'Wrote' if owner_page.write(path, lambda page: needs.pointed(page, subject)) else 'Already current:'} {path}"] * bool(path))
     data, error = facts(project, subject) if subject else ({}, "say which solution the session is about: `esoi session status SOLUTION`")
     if error or not path:
         return [] if error else status_page(data).splitlines(), error
-    wrote = owner_page.write(path, lambda page: status_page(data, page, Path(path).name.split(".")[0]))
+    if page := needs.beside(path):
+        owner_page.kept(project, page, solution=subject or "")
+        drafted = needs.drafted_on(page)
+        if needs.calm(page, quiet):
+            owner_page.renew(project, page, lambda text: needs.arranged(text, drafted, first=needs.first_for(page)))
+    wrote = owner_page.write(path, lambda text: needs.pointed(status_page(data, text, Path(path).name.split(".")[0]), page))
     missing = [f"{level}: {', '.join(names)}" for level, names in gaps(data).items() if names]
     return [f"{'Wrote' if wrote else 'Already current:'} {path}"] + (["Fill these in with `esoi specs`, then run this again:"] + [f"  {m}" for m in missing] if missing else []), None

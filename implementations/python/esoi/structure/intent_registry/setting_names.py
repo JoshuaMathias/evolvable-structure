@@ -41,6 +41,7 @@ TABLES: Dict[str, Any] = {
     "readme": {"layout": VALUE},
     "records": {**dict.fromkeys(("template_version", "operator_types", "beside_code", "arm_folders", "complete")), "approved_fields": ANY},
     "remote": {**dict.fromkeys(("adapter", "state_file")), "options": ANY},
+    "session": {"order": VALUE},
     "sheets": {**dict.fromkeys(("sheet_id_env", "sheet_id", "credentials_env", "credentials", "state_file", "env_file")), "tabs": {NAMED: dict.fromkeys(("csv", "key", "prefix"))},
                "after_run": {NAMED: dict.fromkeys(("csv", "title", "key", "colors", "person", "sheet_id_env"))}},
     "skill": {**dict.fromkeys(("dir", "include", "copies", "notice", "private_dirs", "source")), "substitute": dict.fromkeys(("file", "pattern", "replacement", "reason"))},

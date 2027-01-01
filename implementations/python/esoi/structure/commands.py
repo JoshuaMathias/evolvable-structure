@@ -156,8 +156,9 @@ def run_interpret(config, args: argparse.Namespace) -> int:
 
 def run_session(config, args: argparse.Namespace) -> int:
     from esoi.ui.share_a_session import owner_page, session_page
+    args.subject = " ".join(args.subject)
     if args.page_kind == "status":
-        return print_lines(*session_page.session(config, args.subject, args.page))
+        return print_lines(*session_page.session(config, args.subject, args.page, args.quiet, args.looked))
     return print_lines(*owner_page.session(config, args))
 
 
@@ -987,14 +988,18 @@ interpret | | Hand a request in the person's own words, with the open acts and t
     --paid-ok | action=store_true | A classifier declared PAID = True is refused without this
     --json | action=store_true | As data
 session | | The two pages of a session with an AI, in any editor: docs/how-to/see-where-a-session-stands.md. status: the AI's page about the solution the work is on, renewed from the specifications, with what the session wrote kept. answers: the owner's page; what they typed behind "Answer:" is carried out as if given to `esoi next`, and what `esoi next --person KEY` asked since is added
-    page_kind | choices=status,answers,wait,set,decide | The page or what to do. wait: end once the owner changed their page and stopped saving, and print what changed. set: write the first line of their page, "Status: Working" or "Status: Complete according to AI". decide: add a decision that you drafted
-    subject | nargs=? default= | For status: the solution id the session is about; for set: the status; for decide: the title
+    page_kind | choices=status,answers,wait,set,decide,done,reply | The page or what to do. wait: end once the owner changed their page and stopped saving, and print what changed. set: write the first line of their page, "Status: Working" or "Status: Complete according to AI". decide: add a decision that you drafted. done: note that one is carried out. reply: write the owner's own words behind "Your answer:", from an application where they answered; never over another answer. Each of these puts the owner's page in order: what waits for them first
+    subject | nargs=* | For status: the solution id the session is about, or the owner's page, to put only that in order; for set: the status; for decide: the title; for done: the numbers; for reply: the number
     --person | default= | For answers: the opaque key of the person
-    --quiet | type=float default=60 metavar=SECONDS | For wait: how long the owner has not saved
+    --quiet | type=float default=60 metavar=SECONDS | For wait: how long the owner has not saved; for status: how long before their page is put in order
     --now | default= | For decide: what is the case today
     --change | default= | For decide: what you propose
-    --answer | default= | For decide: the answer you drafted, which holds until the owner writes another
-    --why | default= | For decide: the reason, in a line
+    --answer | default= | For decide: the answer you drafted, which holds until the owner writes another; for reply: the owner's exact words
+    --why | default= | For decide: the reason, in a line; for done: what came of it
+    --needs-you | default= | For decide: what only the owner can give, by when, and what happens without it
+    --blocks | default= | For decide: what stands still until the owner answers
+    --looked | type=int default=0 metavar=NUMBER | For status of the owner's page: the highest number of a decision they have seen there, where another program knows it; what is above it is marked as new
+    --sure | type=float metavar=0-1 | For decide: how sure you are of the answer you drafted
     --page | default= metavar=FILE | The page to renew in place (left out: print it)
 learn | | Explain one topic of ESOI from its own text, only when the person lacks it: with no topic it names the topics (the six specification types intent, problem, ideal, solution, implementation and metric, then the principles); an id that is not one is refused with the list; the judge (ESOI_JUDGE) or the person's own answer decides
     topic | nargs=? default= |
@@ -1170,7 +1175,7 @@ hygiene | needs_config=False | Scan for secrets and private data of known shapes
 
 def register(sub) -> None:
     """Add this container's sub-commands to the ``esoi`` parser."""
-    command_table.register(sub, TABLE, globals())
+    command_table.register(sub, TABLE, globals(), {"session": {"needs_config": lambda args: args.page_kind != "reply" and not (args.page_kind == "status" and Path(" ".join(args.subject)).is_file())}})
 
 
 def guarded(fn):

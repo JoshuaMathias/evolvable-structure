@@ -110,6 +110,7 @@ class Config:
     consider: Dict[str, Any] = field(default_factory=dict)   # [consider] budget and [[consider.records]] files of findings and candidates that join a solution's prompt (esoi.understanding.solution_consideration.network_specs)
     philosophy: Dict[str, Any] = field(default_factory=dict)   # [philosophy] assumptions = "path.json" or ".toml": the project's own assumptions, layered over the author's framework (esoi.runtime.implementation_selection.call_context)
     adopts: Dict[str, Any] = field(default_factory=dict)   # [adopts.<library>] repo, url: libraries whose solutions this repository adopts (esoi.structure.library_adoption.resolve)
+    session: Dict[str, Any] = field(default_factory=dict)   # [session] order = ["due", "stops work"]: what comes first of what waits for the owner (esoi.ui.share_a_session.needs)
     source: Optional[Path] = None
 
     def __post_init__(self) -> None:

@@ -10,7 +10,7 @@ __all__ = ["SharedSession"]
 @solution("share-a-session", kind="event", entry="facts", example=(".", "the-steps"))
 @runtime_checkable
 class SharedSession(Protocol):
-    """What the owner of a session needs in view about the solution it works on, as plain data for any surface to show; with the file of their ``page``, also its status, prompt, questions and decisions (``owner``)."""
+    """What the owner of a session needs in view about the solution it works on, as plain data for any surface to show; with the file of their ``page``, also its status, prompt, questions and decisions, and which of these need them, the most important first (``owner``)."""
 
     def facts(self, project: str, solution_id: str, page: str = "") -> Dict[str, Any]: ...
 
@@ -21,5 +21,5 @@ class TwoPages:
 
     def facts(self, project: str, solution_id: str, page: str = "") -> Dict[str, Any]:
         from pathlib import Path
-        from esoi.ui.share_a_session import owner_page, session_page
-        return {**session_page.facts(load(Path(project)), solution_id)[0], **({"owner": owner_page.as_data(owner_page.read(page))} if page else {})}
+        from esoi.ui.share_a_session import needs, owner_page, session_page
+        return {**session_page.facts(load(Path(project)), solution_id)[0], **({"owner": {**owner_page.as_data(owner_page.read(page)), "needs": needs.by_group(page)}} if page else {})}
