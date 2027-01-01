@@ -61,9 +61,11 @@ def run_leaderboard(config, args: argparse.Namespace) -> int:
 
 
 def run_cascade(config, args: argparse.Namespace) -> int:
-    from esoi.optimization.leaderboard.interface import cascade_report_run_cli
+    from esoi.optimization.leaderboard.interface import cascade_report_run_cli, tier_reached_run_cli
     from esoi.structure.intent_registry import intents
     with intents.one_state(config):
+        if args.tier:
+            return tier_reached_run_cli(config, args.solution, args.tier, args.impl)
         return cascade_report_run_cli(config, args.solution, args.strict)
 
 
@@ -263,7 +265,9 @@ leaderboard | | Rank implementations
     --strict | action=store_true | Exit 1 when another implementation is to replace a selected one, a selected one failed a gate case or is below its stage's minimum, a verdict rests on a result of older code or one that can't be compared with the code here, or a selected implementation scores lower than its last result on the same cases by more than chance
     --no-drop | action=store_true | As --strict, and also when a selected implementation scores lower than its last result on the same cases by what chance could explain (for a metric that gives the same score each time)
 cascade | | The stages of a costly metric, what each implementation reached, and what to run next
-    solution | nargs=? default= |
+    solution | nargs=? default= | A solution id; with --tier also a metric id
+    --tier | default= metavar=N | Only whether this tier (a number or final) is passed: ends with 0 when it is, with every tier before it, else 1 with what is missing and the next command
+    --impl | default= | With --tier: this implementation, in place of any of them
     --strict | action=store_true | Exit 1 when another implementation is to replace the selected one, or the selected one failed a gate case or is below its stage's minimum
 next | | The one next step for a solution, an intent or a milestone id, as a question and the command that answers it; --all prints everything known about it, --json the same as data (computed, never stored; a task in another system carries the milestone id)
     subject | nargs=? default= | A solution id, an intent id or a milestone id (<solution id>#<key>); none: with no intent yet the entry act, with several parent-less intents the choose-intent act, else the top intent

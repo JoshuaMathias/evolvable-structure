@@ -1,5 +1,23 @@
 # Gate work by tier
 
+## Tell an AI to pass a tier
+
+Say it in one sentence, with the metric or the solution it measures:
+
+> Pass tier 5 of story-reaches-its-people.
+
+The AI goes on until this command ends with 0, which it does only when that tier and every one before it are passed:
+
+```bash
+esoi cascade story-reaches-its-people --tier 5
+```
+
+Until then it ends with 1 and says what the tier asks, what is missing and the next command. `--impl NAME` asks about one way in place of any of them, and `--tier final` about the last tier. It reads recorded results and runs nothing, so it costs nothing to ask again.
+
+A way to measure, such as a panel of a hundred simulated people, has no tier 5 for your page: the tier belongs to the metric of what you measure with it. Name the way on that metric's stage (`full-audience [applies=ask-the-people | tier=5 | sample=sample:100 | min-pass-rate=0.9]`). Asked about the way itself, the command names the metrics that use it.
+
+## From a program
+
 A program that must refuse work until an implementation has earned it (a study that may not run a costly metric yet, a release
 that waits for tier 4) reads the tiers of a solution's cascade instead of keeping its own list. The tiers are explained in
 [choosing by metric](../explanation/choosing-by-metric.md#standard-tiers).

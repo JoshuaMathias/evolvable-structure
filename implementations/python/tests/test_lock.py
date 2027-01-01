@@ -287,6 +287,11 @@ def test_the_example_package_is_forgotten_from_whatever_folder_it_was_loaded(tmp
     for name in ("demo", "demo.greet", "greet_a_person"):
         monkeypatch.setitem(sys.modules, name, ModuleType(name))
     selection_registry.entry_for("greet-a-person", scope="demo")
-    forget_demo_package(tmp_path)
+    other = tmp_path / "another" / "demo"
+    other.mkdir(parents=True)
+    (other / "greet.py").write_text("")
+    monkeypatch.setattr(sys, "path", [str(other.parent), str(other.parent / "evaluation" / "components"), *sys.path])
+    forget_demo_package(tmp_path / "mine")
+    assert not [entry for entry in sys.path if str(entry).startswith(str(tmp_path))]
     assert not [n for n in sys.modules if n.split(".")[0] in ("demo", "greet_a_person")]
     assert ("demo", "greet-a-person") not in selection_registry.REGISTRY

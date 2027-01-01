@@ -43,6 +43,7 @@ def no_packages_left_registered(tmp_path_factory):
     before = set(selection_registry.REGISTRY)
     yield
     temporary = str(tmp_path_factory.getbasetemp().resolve())
+    sys.path[:] = [entry for entry in sys.path if not str(Path(entry or ".").resolve()).startswith(temporary)]
     made = {name.split(".")[0] for name, module in list(sys.modules.items())
             if getattr(module, "__file__", None) and str(Path(module.__file__).resolve()).startswith(temporary)}
     for key in [k for k in selection_registry.REGISTRY if k not in before and k[0].split(".")[0] in made]:
@@ -129,6 +130,7 @@ def repo(tmp_path_factory):
         TEMPLATE_REPO["root"] = root
     copy = tmp_path_factory.mktemp("case") / "demo"
     shutil.copytree(TEMPLATE_REPO["root"], copy)
+    forget_demo_package(copy)      # what a test without this fixture left behind
     yield copy
     forget_demo_package(copy)
 
@@ -140,7 +142,8 @@ def forget_demo_package(root):
     from esoi.runtime.implementation_selection import selection_registry
     for name in [n for n in sys.modules if n.split(".")[0] in ("demo", "greet_a_person")]:    # from any folder: what is registered is forgotten for all
         sys.modules.pop(name)
-    sys.path[:] = [entry for entry in sys.path if not str(entry).startswith(str(root))]    # or the next copy would import this one's code
+    sys.path[:] = [entry for entry in sys.path if not str(entry).startswith(str(root))    # or the next copy would import this one's code
+                   and not any((folder / "demo" / "greet.py").is_file() for folder in (Path(entry or "."), *Path(entry or ".").parents[:2]))]
     for key in [k for k in selection_registry.REGISTRY if k[0] == "demo"]:
         selection_registry.REGISTRY.pop(key)
     selection_registry.PROJECTS.clear()
