@@ -54,7 +54,7 @@ seconds = 600       # of tests, added up; several processes finish sooner
 - **What it runs:** what failed the last time and the changed tests, then the tests that were seen to run the code that changed since the last release, then a spread over everything else. It says in one line what it left out.
 - **What always runs as asked:** a test, file, `-k` or `-m` that you name, a run that measures coverage, and everything with `pytest --all-tests`.
 - **How it knows:** it notes what each test runs during the runs that happen anyway, in `.esoi_cache/`, so it never needs one full run. It takes Python 3.12 or later; before that all tests run. A runner that starts without `.esoi_cache/` knows nothing yet, and gets the changed tests and an even spread.
-- **What gets through:** of 60 faults planted in ESOI's own code, its 611 tests seen so far found 31. The choice found 30 of those in 16% of their time; tests picked at random found 17. It can't see what a test starts as another program, or code that only runs on import.
+- **What gets through:** of 60 faults planted in ESOI's own code, the 611 tests seen by then found 33. The choice found 32 of those in 16% of their time; tests picked at random found 21. It can't see what a test starts as another program, or code that only runs on import.
 
 Without it, or for one file, ask for the tests that a change can reach:
 
