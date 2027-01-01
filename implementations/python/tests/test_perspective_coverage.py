@@ -14,7 +14,7 @@ def everyone(**more):
 
 
 def test_complete_when_every_kind_is_heard_and_nothing_stands():
-    found = coverage(USES, KINDS, everyone())
+    found = coverage(USES, KINDS, everyone(), second_look=USES + KINDS)
     assert found.complete and found.share == 1 and found.chance_of_new == 0 and not found.why and not found.next_kind
 
 
@@ -23,16 +23,38 @@ def test_a_short_list_of_voices_no_longer_gets_a_full_score():
     assert not found.complete and found.share == pytest.approx(3 / 5) and found.missing_kinds == ("business", "new to it") and found.next_kind == "business"
 
 
+def test_lists_nobody_checked_are_never_complete_however_short():
+    alone = coverage(["cook"], ["home cook"], [Voice("me", "home cook", ("cook",))])
+    assert alone.share == 1 and not alone.complete and "nobody else has looked" in alone.why[0]
+    looked = coverage(["cook"], ["home cook"], [Voice("me", "home cook", ("cook",))], second_look=["home cook", "someone with an allergy"])
+    assert looked.unlisted == ("someone with an allergy",) and not looked.complete
+
+
+def test_no_findings_is_not_nothing_new():
+    silent = [Voice(k, k, tuple(USES)) for k in KINDS]
+    assert chance_of_new(silent) is None and not coverage(USES, KINDS, silent, new_enough=0.1, second_look=()).complete
+
+
+def test_one_text_is_not_a_list_of_findings():
+    with pytest.raises(ValueError, match="list"):
+        esoi.run("measure-perspective-coverage", {"uses": USES, "perspectives": KINDS, "heard": [{"who": "a", "kind": "business", "found": "no timings"}]})
+
+
+def test_only_a_missing_voice_sends_one_to_hear_another():
+    found = coverage(USES, KINDS, everyone(argues=Argument("paper", "seen")), second_look=())
+    assert not found.complete and found.standing and found.next_kind == ""
+
+
 def test_uses_are_covered_as_well_as_perspectives():
     found = coverage(USES, KINDS, [Voice(k, k, ("plan a week",), ("no example",)) for k in KINDS])
     assert found.missing_uses == ("plan a year",) and not found.missing_kinds and not found.complete
 
 
 @pytest.mark.parametrize("argument,stands", [
-    (Argument("pen and paper", "took half the time in three tries"), True), (Argument("pen and paper"), False),
+    (Argument("pen and paper", "took half the time in three tries"), True), (Argument("pen and paper"), False), (Argument("pen and paper", "None."), False),
     (Argument("pen and paper", "took half the time", "compared"), False), (Argument("pen and paper", "took half the time", "disproved"), False)])
 def test_an_argument_stands_while_evidence_justifies_it_and_nothing_answers_it(argument, stands):
-    found = coverage(USES, KINDS, everyone(argues=argument))
+    found = coverage(USES, KINDS, everyone(argues=argument), second_look=KINDS)
     assert bool(found.standing) == stands and found.complete == (not stands)
 
 
@@ -56,8 +78,8 @@ def test_the_chance_of_something_new_falls_as_findings_repeat():
 
 def test_what_is_new_is_shown_and_decides_only_when_asked_to():
     voices = [Voice(k, k, tuple(USES), (f"only {k}",)) for k in KINDS]
-    assert coverage(USES, KINDS, voices).complete and coverage(USES, KINDS, voices).chance_of_new == 1
-    strict = coverage(USES, KINDS, voices, new_enough=0.1)
+    assert coverage(USES, KINDS, voices, second_look=()).complete and coverage(USES, KINDS, voices).chance_of_new == 1
+    strict = coverage(USES, KINDS, voices, new_enough=0.1, second_look=())
     assert not strict.complete and strict.next_kind == "technical" and "would be new" in strict.why[0]
 
 

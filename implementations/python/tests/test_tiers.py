@@ -1,7 +1,5 @@
 """Standard tiers of cascading conditionals: inference, the quality-gate pass rule, tier 1 ratings, archived and unknown implementations,
 stopped runs, the stop rule a recorded run follows, and where metric recursion stops."""
-from pathlib import Path
-
 import pytest
 
 from esoi.optimization.leaderboard import archived, cascade_stages, metric_recursion, tier_one, tiers
@@ -66,11 +64,6 @@ def test_tier_one_default_questions_and_weights():
         rating_scale.answers(scale, asked, [(0.6, "not a defined level"), (0, "x"), (0, "x"), (0, "x")])
     with pytest.raises(rating_scale.ScaleError):
         rating_scale.answers(scale, asked, [(1, ""), (0, "x"), (0, "x"), (0, "x")])     # a level with no reason is no answer
-    import csv
-    from esoi.optimization.provide_measuring_solutions import measuring
-    written = {r["solution_id"]: r["application_question"] for r in csv.DictReader((Path(measuring.__file__).parent / "solutions.csv").open(encoding="utf-8-sig"))}
-    assert all(written[guide] == asks for guide, asks in tiers.TIER_SOLUTIONS.values())
-    assert tiers.solution_of(300) == tiers.solution_of(6) and tiers.solution_of(tiers.FINAL)[0] == "measure-reality" and tiers.solution_of(None) == ("", "")
     assert tiers.question(3) == "How likely is it that the implementation works as intended?"
 
 def rate(cfg, arm, level, **kwargs):

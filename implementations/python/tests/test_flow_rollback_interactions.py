@@ -535,7 +535,7 @@ def test_the_converge_flow_is_a_flow_of_judgment_steps_and_the_walk_metric_is_tw
     found = config_module.load(ROOT)
     flow, error = flow_run.flow_of(found[0] if isinstance(found, tuple) else found, "understanding")
     ids = [s["id"] for s in flow["steps"]]
-    assert not error and ids == ["traced", "grouped", "best", "survivors", "coherence", "heard", "measure-perspective-coverage", "settled", "decided"] and all(("ask_model" in s or "pause" in s or "call" in s) for s in flow["steps"])
+    assert not error and ids == ["traced", "grouped", "best", "survivors", "coherence", "own_list", "heard", "measure-perspective-coverage", "settled", "decided"] and all(("ask_model" in s or "pause" in s or "call" in s) for s in flow["steps"])
     import sys
     sys.path.insert(0, str(Path(__file__).parent.parent / "evaluation" / "components"))
     from structure_completeness import score

@@ -37,8 +37,8 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import gate_cases, results_log
 from esoi.optimization.leaderboard.cascade_stages import FINAL_TIER, Stage, load_stages
+from esoi.optimization.leaderboard.tier_solutions import FINAL, SCALED, TIER_SOLUTIONS   # FINAL: written tiers are 1 to 98 below it
 
-FINAL = 99                     # the number the final tier sorts as; written tiers are 1 to 98 below it
 REPRESENTATIVE = 30            # the skill's tier 4: "a diverse set of 30 representative cases"
 # What each tier's stage answers. Tiers 2 to 4 answer by measured results against the stage's bar, never by a number someone writes; a judged
 # stage answers each question with a level of a defined scale and a reason (rating_scale), as tier 1 does.
@@ -47,18 +47,6 @@ TIER_QUESTIONS = {
     2: "How likely is it that the implementation correctly implements its specification?",
     3: "How likely is it that the implementation works as intended?",
     4: "How likely does the implementation correctly handle a diverse set of cases?",
-}
-
-
-#: The measuring solution that holds each tier's defaults and guidance, with the question it asks in plain words (its application question). Every tier from 6 up to the final one shares one.
-TIER_SOLUTIONS = {
-    1: ("measure-idea-quality", "Is it worth trying?"),
-    2: ("measure-artifact-quality", "Is the implementation itself high quality?"),
-    3: ("measure-primary-use", "Does it work for its primary use case?"),
-    4: ("measure-diverse-perspectives", "Does it hold for people and situations that differ?"),
-    5: ("measure-comprehensive-perspectives", "Is any kind of use or any point of view left out?"),
-    6: ("measure-scaled-robustness", "Does it keep holding at a larger scale?"),
-    FINAL: ("measure-reality", "What happens when people really rely on it?"),
 }
 
 
@@ -93,7 +81,7 @@ def question(tier: Optional[int]) -> str:
 
 def solution_of(tier: Optional[int]) -> Tuple[str, str]:
     """The measuring solution of a tier and the question it asks in plain words (two blanks for no tier)."""
-    return ("", "") if not tier else TIER_SOLUTIONS[tier if tier == FINAL else min(tier, 6)]
+    return ("", "") if not tier else TIER_SOLUTIONS[tier if tier == FINAL else min(tier, SCALED)]
 
 
 def base_tier(stage: Stage) -> int:

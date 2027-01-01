@@ -57,7 +57,7 @@ share, tries_counted = measure_success_share(tries, right_outcome=right_outcome,
 current_streak, longest_streak = measure_daily_streak(days, done_definition=done_definition, rest_days=rest_days)
 reached, reached_on = measure_outcome_by_date(evidence, outcome=outcome, deadline=deadline)
 part_likelihoods, verdict, questions = measure_field_rating(field_definition, value, sufficient_line=sufficient_line, perspective=perspective, holder=holder)
-result = measure_perspective_coverage(heard, uses=uses, perspectives=perspectives, new_enough=new_enough)
+result = measure_perspective_coverage(heard, uses=uses, perspectives=perspectives, new_enough=new_enough, second_look=second_look)
 measure_structure_completeness(scenarios=scenarios, flows=flows, perspective=perspective, holder=holder)
 measure_by_agent_trial(trial=trial, result_form=result_form, pass_rule=pass_rule, perspective=perspective, holder=holder)
 measure_by_perspective(perspective=perspective, holder=holder)
@@ -361,7 +361,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Purpose:** Ensures a person can see whether every kind of use and every kind of perspective that bears on a set of specifications, a metric or a result was heard, and what they still argue for.
 
-**Approach:** List the kinds of use and the kinds of perspective, each with a place for what fits none of them. Hear the kind heard least until every kind on both lists was heard. An argument for a better option is answered when that option is compared with the others, or when evidence shows it wrong.
+**Approach:** List the kinds of use and the kinds of perspective, and have someone who hasn't seen the lists make their own, to find what is missing. Hear the kind heard least until every kind was heard. An argument for a better option is answered when that option is compared with the others, or when evidence shows it wrong.
 
 **Application question:** What do you want to be sure about, and whose points of view matter for it?
 
@@ -530,7 +530,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Whether what is built matches the idea, and how it does in use.
 
-**Inherited:** knowledge, metrics, parameters from measure-by-perspective
+**Inherited:** metrics, parameters from measure-by-perspective
 
 - **Problems:**
   - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
@@ -551,7 +551,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Whether the idea was worth building, and whether it works for someone.
 
-**Inherited:** knowledge, metrics, parameters from measure-by-perspective
+**Inherited:** metrics, parameters from measure-by-perspective
 
 - **Problems:**
   - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
@@ -572,7 +572,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Unusual uses and people, which the next tiers bring.
 
-**Inherited:** knowledge, metrics, parameters from measure-by-perspective
+**Inherited:** metrics, parameters from measure-by-perspective
 
 - **Problems:**
   - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
@@ -593,7 +593,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Every relevant kind, which the next tier covers.
 
-**Inherited:** knowledge, metrics, parameters from measure-by-perspective
+**Inherited:** metrics, parameters from measure-by-perspective
 
 - **Problems:**
   - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
@@ -616,7 +616,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** How it holds at a larger scale, and what happens in reality.
 
-**Inherited:** knowledge, metrics, parameters from measure-by-perspective
+**Inherited:** metrics, parameters from measure-by-perspective
 
 - **Problems:**
   - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
@@ -639,7 +639,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** New kinds of use, which belong in the tier before.
 
-**Inherited:** knowledge, metrics, parameters from measure-by-perspective
+**Inherited:** metrics, parameters from measure-by-perspective
 
 - **Problems:**
   - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
@@ -660,7 +660,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Choosing between ideas quickly, for which it comes too late.
 
-**Inherited:** knowledge, metrics, parameters from measure-by-perspective
+**Inherited:** metrics, parameters from measure-by-perspective
 
 - **Problems:**
   - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.

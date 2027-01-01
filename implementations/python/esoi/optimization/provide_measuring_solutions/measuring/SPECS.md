@@ -154,7 +154,7 @@
 > - [measure-daily-streak](#measure-daily-streak): Record each day as done or not done against the person's definition of done, and count the consecutive days done up to the latest day. No implementation is selected yet.
 > - [measure-outcome-by-date](#measure-outcome-by-date): Record whether the named outcome is reached and when, and answer yes when it was reached on or before the deadline and no when the deadline has passed without it. No implementation is selected yet.
 > - [measure-field-rating](#measure-field-rating): Take the field's definition (its question, its parts, its "What it's not"). For each part, give the likelihood that the value meets it as a probability, calibrated on labelled values. Give a question, in the field's own words, for each part that fails. No implementation is selected yet.
-> - [measure-perspective-coverage](#measure-perspective-coverage): List the kinds of use and the kinds of perspective, each with a place for what fits none of them. Hear the kind heard least until every kind on both lists was heard. An argument for a better option is answered when that option is compared with the others, or when evidence shows it wrong. Chosen now: [Every Kind on Two Lists](#measure-perspective-coverageevery-kind-on-two-lists) (it is the one selected).
+> - [measure-perspective-coverage](#measure-perspective-coverage): List the kinds of use and the kinds of perspective, and have someone who hasn't seen the lists make their own, to find what is missing. Hear the kind heard least until every kind was heard. An argument for a better option is answered when that option is compared with the others, or when evidence shows it wrong. Chosen now: [Every Kind on Two Lists](#measure-perspective-coverageevery-kind-on-two-lists) (it is the one selected).
 > - [measure-structure-completeness](#measure-structure-completeness): Have an agent that has only the repository walk each scenario through the structure with its real next command and specifications, and count the scenarios in which every step has a named handler and nothing is ambiguous or contradictory. No implementation is selected yet.
 > - [measure-by-agent-trial](#measure-by-agent-trial): Print one self-contained brief for the agent, have it submit its result in a fixed form, reject a malformed result with how to fix it, and score the stored results. No implementation is selected yet.
 > - [measure-by-perspective](#measure-by-perspective): Carry the perspective and the holder as optional parameters of the class, each resolved from the tier that places the solution, then the classes the solution specializes, then the default of this class. No implementation is selected yet.
@@ -840,7 +840,7 @@
 
 ### measure-perspective-coverage
 
-<!-- esoi-base: name=5bbcf091 approach=4a49f0c3 purpose=31b2fa68 description=a6bf4b07 out_of_scope=1d00fb99 measures_of_success=1fbef82d milestones=fec458ff limitations=e2d8a1d6 knowledge=4a3309dd parameters=7881aeca inputs=4864c613 outputs=37486a5a usage_notes=63ed7f9c application_question=51068ae3 specializes=585c7005 problem_ids=6f893b60 ideal_ids=7260319a interface_name=b81d83dd implementations=e5102729 selected=e5102729 milestones_sentence=f55c8867 -->
+<!-- esoi-base: name=5bbcf091 approach=0700f7bf purpose=31b2fa68 description=a6bf4b07 out_of_scope=1d00fb99 measures_of_success=1fbef82d milestones=fec458ff limitations=59a8b0e6 knowledge=c27b953f parameters=9025eb7a inputs=4864c613 outputs=1107819d usage_notes=c3013058 application_question=51068ae3 specializes=585c7005 problem_ids=6f893b60 ideal_ids=7260319a interface_name=b81d83dd implementations=e5102729 selected=e5102729 milestones_sentence=f55c8867 -->
 
 > Chosen now: [Every Kind on Two Lists](#measure-perspective-coverageevery-kind-on-two-lists) (it is the one selected).
 
@@ -848,7 +848,7 @@
 
 **Name:** Measure perspective coverage
 
-**Approach:** List the kinds of use and the kinds of perspective, each with a place for what fits none of them. Hear the kind heard least until every kind on both lists was heard. An argument for a better option is answered when that option is compared with the others, or when evidence shows it wrong.
+**Approach:** List the kinds of use and the kinds of perspective, and have someone who hasn't seen the lists make their own, to find what is missing. Hear the kind heard least until every kind was heard. An argument for a better option is answered when that option is compared with the others, or when evidence shows it wrong.
 
 **Purpose:** Ensures a person can see whether every kind of use and every kind of perspective that bears on a set of specifications, a metric or a result was heard, and what they still argue for.
 
@@ -864,27 +864,32 @@
 - owners-confirm
   - **Sentence:** Three people who review a subject say the share shows which positions it still lacks.
 
-**Limitations:** A kind nobody thought to list is seen only when a voice fits none of the kinds. It sees that a perspective was heard and not how well, and perspectives taken by one model share its blind spots.
+**Limitations:** A kind that neither list maker thought of is seen only when a voice fits none of the kinds. It sees that a perspective was heard and not how well, and perspectives taken by one model share its blind spots.
 
 **Knowledge:**
 - Perspectives become a measure through the interpretive framework: the weighing solution's Apply philosophy path decides which perspectives and differences count as known and turns them into structure and shares, so this measure traces from a perspective, to the interpretive framework, to this share. The weighing decisions are not changed here. *(assumption; person:Joshua Mathias, 2026-12-18, in chat, decided how perspectives enter ESOI (through metrics, not as a step).)* <!-- k-measure-perspective-coverage-1 -->
 - Review from other perspectives: read the specifications as the people served, the people who maintain the work, a critic looking for risk, and someone a year from now. Add the problems, ideals and cases they would add. Read each solution's implementation list for purpose and specificity: arms that do different jobs mean a mis-defined solution. Check each against its siblings for overlap and for who owns what it excludes. *(assumption; The author's steps (steps.md), step 15; carried here as this measure's guidance and not as a step of its own.)* <!-- k-measure-perspective-coverage-2 -->
+- The tiers already formalize applying diverse perspectives. What was missing is a formal way to know that the perspectives are systematically comprehensive, for all relevant types of use cases and contexts, and for all relevant types of perspectives. The question to each is: would this perspective argue that there's a better option compared to all the existing alternatives, justified by data or evidence that hasn't yet been proven wrong? *(perspective; owner:2027-01-01)* <!-- k-measure-perspective-coverage-3 -->
+- 78 people of 13 kinds, all played by AI, tried one project and reported 429 findings, which one AI grouped into 271 distinct ones. Of the 71 that at least two of them met, 10 people chosen at random had named 33%, 20 had 55%, 30 had 72% and 48 had 91%. 35 people from four fields of expertise only (technical, business, science, philosophy) had named 75%, and 35 at random 78%. Spreading people evenly over the 13 kinds, or going where the most was new, found no more than choosing at random. After all 78, 48% of the next findings would still be new. *(evidence; The reviews of evaluation/components/would_they_use_it (reviews.json), analysed on 2027-01-01. One reader grouped the findings, and the people looked at different versions of the project.)* <!-- k-measure-perspective-coverage-4 -->
 
 **Parameters:**
 - uses (the kinds of use the subject has)
 - perspectives (the kinds of perspective that would judge it differently, such as the people served, the people who maintain the work, experts of each field it touches, someone new to it, a critic looking for risk and someone a year from now)
 - new_enough (optional: the chance that the next finding is a new one, at or below which enough was heard)
+- second_look (the kinds of use and of perspective named by someone who hadn't seen the lists, by the lists' names where they mean the same; without it nothing is complete)
 
 **Inputs:** heard (each perspective: who, its kind, the kinds of use it spoke for, what it found, and the better option it argues for with its evidence and how it was answered)
 
 **Outputs:**
 - share (kinds heard divided by kinds listed)
 - missing_uses and missing_kinds (the kinds nobody was heard from)
+- unlisted (kinds the second look named that the lists lack)
+- fits_nowhere (who fitted none of the kinds)
 - standing (each argument for a better option that is not answered)
 - chance_of_new (how likely the next finding is one nobody brought yet)
-- complete, why and next_kind (whether it is complete, why not, and whom to hear next)
+- complete, why and next_kind (whether it is complete for these lists, why not, and whom to hear next)
 
-**Usage notes:** Who is heard is the caller's choice: a list by hand, real people, or a system that searches a space of meanings. Begin with one of each kind and spread the rest evenly. Where the kinds are fields of expertise, always list those new to the subject as a kind too. About twelve for each of four kinds is a good first size when what matters is what several people meet: in one project, 48 people chosen at random had named nine in ten of the problems that at least two of 78 met. Don't wait until nobody brings anything new: after 78 people about half of it still was.
+**Usage notes:** Who is heard is the caller's choice: a list by hand, real people, or a system that searches a space of meanings. Begin with one of each kind, and always list those new to the subject as a kind, also where the other kinds are fields of expertise. How many: in the one project this was studied in, with 78 people played by AI, 30 of them had named seven in ten of the problems that at least two met, and 48 nine in ten. Don't wait until nobody brings anything new: after all 78, about half of what came next still was.
 
 **Application question:** What do you want to be sure about, and whose points of view matter for it?
 
@@ -1252,11 +1257,11 @@
 
 ### measure-idea-quality
 
-<!-- esoi-base: name=a354b8ea approach=5eb2e2b7 purpose=65392f95 description=3964efcb out_of_scope=55cb33b4 measures_of_success=93dcbfca milestones=d2a6e38f limitations=ddcabc76 usage_notes=e124a5a7 application_question=3c7ab5db specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=8376b2ac perspective=98fa8fc1 holder=32e83e92 -->
+<!-- esoi-base: name=a354b8ea approach=5eb2e2b7 purpose=65392f95 description=3964efcb out_of_scope=55cb33b4 measures_of_success=8f8ccced milestones=2e047f74 limitations=ddcabc76 knowledge=85127f0a usage_notes=58e59fa9 application_question=3c7ab5db specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=8054e094 perspective=98fa8fc1 holder=32e83e92 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, metrics, parameters from measure-by-perspective.
+> Inherited, and not written here: metrics, parameters from measure-by-perspective.
 
 **Name:** Measure idea quality
 
@@ -1268,17 +1273,20 @@
 
 **Out of scope:** Whether what is built matches the idea, and how it does in use.
 
-**Measures of success:** The share of implementations passed at this tier that the next tier confirms, and of those refused that turn out to have deserved it when someone tried them anyway.
+**Measures of success:** How often the alternative rated highest before anything was built is still the best once two or more of them have been tried.
 
 **Milestones:**
-- guidance-used
-  - **Sentence:** Three metrics of different intents use this tier with its defaults and word nothing again.
-- next-tier-agrees
-  - **Sentence:** Of thirty implementations passed here, the next tier run confirms at least 27.
+- alternatives-first
+  - **Sentence:** Every rating in one project was made with at least three alternatives side by side, doing nothing among them.
+- rated-best-is-best
+  - **Sentence:** Of 30 choices where two or more alternatives were tried later, the one rated highest here was the best in at least 20.
 
 **Limitations:** A well described idea is rated higher than a good one described badly.
 
-**Usage notes:** Start with Explore alternatives when fewer than three are known, and with the first-tier questions of ESOI for the rating. For a choice of approach use the scale of Choose approaches by likelihood. The intent owner's explicit choice stands until a higher tier says otherwise.
+**Knowledge:**
+- ESOI can have a solution for every defined tier, the final one included, which provides defaults and guidance. Tier 1: consider which alternatives to implement or use; is it worth trying? Tier 2: critical thinking; is the implementation itself high quality? Tier 3: testing on the solution interface; does it work for its primary use case? *(perspective; owner:2027-01-01)* <!-- k-tier-solutions-1 -->
+
+**Usage notes:** Start with Explore alternatives when fewer than three are known, and with the first-tier questions of ESOI for the rating. For a choice of approach use the scale of Choose approaches by likelihood. The intent owner's explicit choice stands until a higher tier says otherwise. Defaults of a stage that applies it: tier 1, a rating on ESOI's default scale, by an AI acting as the intent owner. What the stage writes itself wins.
 
 **Application question:** Is it worth trying?
 
@@ -1296,15 +1304,15 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ### measure-artifact-quality
 
-<!-- esoi-base: name=882ea491 approach=00bbbcd8 purpose=6a2d103a description=57a0d548 out_of_scope=63bddcbe measures_of_success=93dcbfca milestones=d2a6e38f limitations=738b1030 usage_notes=6963064d application_question=c5189f73 specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=8376b2ac perspective=db113508 holder=32e83e92 -->
+<!-- esoi-base: name=882ea491 approach=00bbbcd8 purpose=6a2d103a description=57a0d548 out_of_scope=63bddcbe measures_of_success=324619f4 milestones=95fc6986 limitations=738b1030 knowledge=85127f0a usage_notes=75bb709c application_question=c5189f73 specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=f924ffae perspective=db113508 holder=32e83e92 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, metrics, parameters from measure-by-perspective.
+> Inherited, and not written here: metrics, parameters from measure-by-perspective.
 
 **Name:** Measure artifact quality
 
@@ -1316,17 +1324,20 @@
 
 **Out of scope:** Whether the idea was worth building, and whether it works for someone.
 
-**Measures of success:** The share of implementations passed at this tier that the next tier confirms, and of those refused that turn out to have deserved it when someone tried them anyway.
+**Measures of success:** The share of faults found later in use that could have been seen in the artifact and were named here.
 
 **Milestones:**
-- guidance-used
-  - **Sentence:** Three metrics of different intents use this tier with its defaults and word nothing again.
-- next-tier-agrees
-  - **Sentence:** Of thirty implementations passed here, the next tier run confirms at least 27.
+- critic-answered
+  - **Sentence:** For one artifact, every objection of a critic who didn't make it is answered with evidence or a change.
+- little-slips-through
+  - **Sentence:** Of 30 faults found in use that the artifact showed, at least 24 had been named here.
 
 **Limitations:** Good work can still be of no use to anyone, which only trying it shows.
 
-**Usage notes:** ESOI's measures for this: the critical-thinking scale for a judgement, Measure change quality for a change, Measure structure fit for where it belongs, Measure screen quality for a screen, Rate a field against its definition for a specification.
+**Knowledge:**
+- ESOI can have a solution for every defined tier, the final one included, which provides defaults and guidance. Tier 1: consider which alternatives to implement or use; is it worth trying? Tier 2: critical thinking; is the implementation itself high quality? Tier 3: testing on the solution interface; does it work for its primary use case? *(perspective; owner:2027-01-01)* <!-- k-tier-solutions-1 -->
+
+**Usage notes:** ESOI's measures for this: the critical-thinking scale for a judgement, Measure change quality for a change, Measure structure fit for where it belongs, Measure screen quality for a screen, Rate a field against its definition for a specification. Defaults of a stage that applies it: tier 2, every case, at no cost, and each has to pass; from the perspective of a critic. What the stage writes itself wins.
 
 **Application question:** Is the implementation itself high quality?
 
@@ -1344,15 +1355,15 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ### measure-primary-use
 
-<!-- esoi-base: name=f591a32e approach=a690b949 purpose=aedcf684 description=d1580dfd out_of_scope=9159ac2b measures_of_success=93dcbfca milestones=d2a6e38f limitations=4c02b0c3 usage_notes=b0ed5c69 application_question=d211b68c specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=8376b2ac perspective=715f82d2 holder=32e83e92 -->
+<!-- esoi-base: name=f591a32e approach=a690b949 purpose=aedcf684 description=d1580dfd out_of_scope=9159ac2b measures_of_success=1922dda1 milestones=7d7ddfbd limitations=4c02b0c3 knowledge=85127f0a usage_notes=47cacbde application_question=d211b68c specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=ec47cdeb perspective=715f82d2 holder=32e83e92 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, metrics, parameters from measure-by-perspective.
+> Inherited, and not written here: metrics, parameters from measure-by-perspective.
 
 **Name:** Measure primary use
 
@@ -1364,17 +1375,20 @@
 
 **Out of scope:** Unusual uses and people, which the next tiers bring.
 
-**Measures of success:** The share of implementations passed at this tier that the next tier confirms, and of those refused that turn out to have deserved it when someone tried them anyway.
+**Measures of success:** How often a solution that passed here does its main job for the next person who uses it that way.
 
 **Milestones:**
-- guidance-used
-  - **Sentence:** Three metrics of different intents use this tier with its defaults and word nothing again.
-- next-tier-agrees
-  - **Sentence:** Of thirty implementations passed here, the next tier run confirms at least 27.
+- one-use-through
+  - **Sentence:** One typical user reached what they came for through the interface alone.
+- next-users-too
+  - **Sentence:** Of 30 solutions passed here, at least 27 did their main job for the next typical user as well.
 
 **Limitations:** One case that works says little about the others.
 
-**Usage notes:** Use the interface and not what is behind it, so the case holds for every implementation. A simulated user counts as real; a simulated part of the solution does not. Measure by an agent trial hands the case to an AI.
+**Knowledge:**
+- ESOI can have a solution for every defined tier, the final one included, which provides defaults and guidance. Tier 1: consider which alternatives to implement or use; is it worth trying? Tier 2: critical thinking; is the implementation itself high quality? Tier 3: testing on the solution interface; does it work for its primary use case? *(perspective; owner:2027-01-01)* <!-- k-tier-solutions-1 -->
+
+**Usage notes:** Use the interface and not what is behind it, so the case holds for every implementation. A simulated user counts as real; a simulated part of the solution does not. Measure by an agent trial hands the case to an AI. Defaults of a stage that applies it: tier 3, one real case, which has to pass; from the perspective of an end user, taken by an AI. What the stage writes itself wins.
 
 **Application question:** Does it work for its primary use case?
 
@@ -1392,15 +1406,15 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ### measure-diverse-perspectives
 
-<!-- esoi-base: name=db9580a8 approach=bf5b7713 purpose=e6d9e7d7 description=d09d219f out_of_scope=792be469 measures_of_success=93dcbfca milestones=d2a6e38f limitations=8d74e2b6 usage_notes=e629b83c application_question=aab48179 specializes=585c7005 problem_ids=30084d6c ideal_ids=f6c561ad milestones_sentence=8376b2ac perspective=db2a3069 holder=32e83e92 -->
+<!-- esoi-base: name=db9580a8 approach=bf5b7713 purpose=e6d9e7d7 description=d09d219f out_of_scope=792be469 measures_of_success=407caae2 milestones=4a59c10a limitations=8d74e2b6 knowledge=5bc2ab1b usage_notes=68a5b287 application_question=aab48179 specializes=585c7005 problem_ids=30084d6c ideal_ids=f6c561ad milestones_sentence=137dac3e perspective=db2a3069 holder=32e83e92 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, metrics, parameters from measure-by-perspective.
+> Inherited, and not written here: metrics, parameters from measure-by-perspective.
 
 **Name:** Measure diverse perspectives
 
@@ -1412,17 +1426,22 @@
 
 **Out of scope:** Every relevant kind, which the next tier covers.
 
-**Measures of success:** The share of implementations passed at this tier that the next tier confirms, and of those refused that turn out to have deserved it when someone tried them anyway.
+**Measures of success:** The share of the problems that several real users meet which these cases had already shown.
 
 **Milestones:**
-- guidance-used
-  - **Sentence:** Three metrics of different intents use this tier with its defaults and word nothing again.
-- next-tier-agrees
-  - **Sentence:** Of thirty implementations passed here, the next tier run confirms at least 27.
+- kinds-listed-first
+  - **Sentence:** The kinds of use and of perspective were listed before the thirty cases were chosen, and each has a case.
+- shows-what-users-meet
+  - **Sentence:** Of the problems that at least two real users of a solution met, at least seven in ten had been shown here.
 
 **Limitations:** Thirty cases can miss a rare kind altogether, and thirty simulated by one model share its blind spots.
 
-**Usage notes:** Measure perspective coverage says which kinds are missing and which to take next. Ask skeptics to try it applies this to a whole project.
+**Knowledge:**
+- ESOI can have a solution for every defined tier, the final one included, which provides defaults and guidance. Tier 1: consider which alternatives to implement or use; is it worth trying? Tier 2: critical thinking; is the implementation itself high quality? Tier 3: testing on the solution interface; does it work for its primary use case? *(perspective; owner:2027-01-01)* <!-- k-tier-solutions-1 -->
+- The tiers already formalize applying diverse perspectives. What was missing is a formal way to know that the perspectives are systematically comprehensive, for all relevant types of use cases and contexts, and for all relevant types of perspectives. The question to each is: would this perspective argue that there's a better option compared to all the existing alternatives, justified by data or evidence that hasn't yet been proven wrong? *(perspective; owner:2027-01-01)* <!-- k-measure-perspective-coverage-3 -->
+- 78 people of 13 kinds, all played by AI, tried one project and reported 429 findings, which one AI grouped into 271 distinct ones. Of the 71 that at least two of them met, 10 people chosen at random had named 33%, 20 had 55%, 30 had 72% and 48 had 91%. 35 people from four fields of expertise only (technical, business, science, philosophy) had named 75%, and 35 at random 78%. Spreading people evenly over the 13 kinds, or going where the most was new, found no more than choosing at random. After all 78, 48% of the next findings would still be new. *(evidence; The reviews of evaluation/components/would_they_use_it (reviews.json), analysed on 2027-01-01. One reader grouped the findings, and the people looked at different versions of the project.)* <!-- k-measure-perspective-coverage-4 -->
+
+**Usage notes:** Measure perspective coverage says which kinds are missing and which to take next. Ask skeptics to try it applies this to a whole project. Defaults of a stage that applies it: tier 4, 30 real cases, of which 90% have to pass. What the stage writes itself wins.
 
 **Application question:** Does it hold for people and situations that differ?
 
@@ -1442,15 +1461,15 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ### measure-comprehensive-perspectives
 
-<!-- esoi-base: name=aa6a135d approach=92da75c0 purpose=469efba2 description=b0bb0b91 out_of_scope=932c2881 measures_of_success=93dcbfca milestones=d2a6e38f limitations=a8745292 usage_notes=b9de0385 application_question=5bec82b8 specializes=585c7005 problem_ids=30084d6c ideal_ids=f6c561ad milestones_sentence=8376b2ac perspective=4994ad9e holder=32e83e92 -->
+<!-- esoi-base: name=aa6a135d approach=92da75c0 purpose=469efba2 description=b0bb0b91 out_of_scope=932c2881 measures_of_success=2accf5e5 milestones=b2768fbb limitations=a8745292 knowledge=5bc2ab1b usage_notes=25d64379 application_question=5bec82b8 specializes=585c7005 problem_ids=30084d6c ideal_ids=f6c561ad milestones_sentence=9f814bdd perspective=4994ad9e holder=32e83e92 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, metrics, parameters from measure-by-perspective.
+> Inherited, and not written here: metrics, parameters from measure-by-perspective.
 
 **Name:** Measure comprehensive perspectives
 
@@ -1462,17 +1481,22 @@
 
 **Out of scope:** How it holds at a larger scale, and what happens in reality.
 
-**Measures of success:** The share of implementations passed at this tier that the next tier confirms, and of those refused that turn out to have deserved it when someone tried them anyway.
+**Measures of success:** How often a use or a point of view turns up later that none of the cases stood for, and how often a better option turns up that nobody had argued for.
 
 **Milestones:**
-- guidance-used
-  - **Sentence:** Three metrics of different intents use this tier with its defaults and word nothing again.
-- next-tier-agrees
-  - **Sentence:** Of thirty implementations passed here, the next tier run confirms at least 27.
+- lists-checked
+  - **Sentence:** Someone who hadn't seen the two lists made their own, and every kind on it is covered.
+- nothing-left-out
+  - **Sentence:** In a season of use, no more than one in ten new users belongs to a kind that had no case.
 
 **Limitations:** It is complete only for the kinds someone thought to list, so a voice that fits none of them is a sign that the lists lack one.
 
-**Usage notes:** Measure perspective coverage decides when this tier is complete; the hundred is where to begin and not where to stop. Include the cases of the tier before and don't run them again.
+**Knowledge:**
+- ESOI can have a solution for every defined tier, the final one included, which provides defaults and guidance. Tier 1: consider which alternatives to implement or use; is it worth trying? Tier 2: critical thinking; is the implementation itself high quality? Tier 3: testing on the solution interface; does it work for its primary use case? *(perspective; owner:2027-01-01)* <!-- k-tier-solutions-1 -->
+- The tiers already formalize applying diverse perspectives. What was missing is a formal way to know that the perspectives are systematically comprehensive, for all relevant types of use cases and contexts, and for all relevant types of perspectives. The question to each is: would this perspective argue that there's a better option compared to all the existing alternatives, justified by data or evidence that hasn't yet been proven wrong? *(perspective; owner:2027-01-01)* <!-- k-measure-perspective-coverage-3 -->
+- 78 people of 13 kinds, all played by AI, tried one project and reported 429 findings, which one AI grouped into 271 distinct ones. Of the 71 that at least two of them met, 10 people chosen at random had named 33%, 20 had 55%, 30 had 72% and 48 had 91%. 35 people from four fields of expertise only (technical, business, science, philosophy) had named 75%, and 35 at random 78%. Spreading people evenly over the 13 kinds, or going where the most was new, found no more than choosing at random. After all 78, 48% of the next findings would still be new. *(evidence; The reviews of evaluation/components/would_they_use_it (reviews.json), analysed on 2027-01-01. One reader grouped the findings, and the people looked at different versions of the project.)* <!-- k-measure-perspective-coverage-4 -->
+
+**Usage notes:** Measure perspective coverage decides when this tier is complete; the hundred is where to begin and not where to stop. Include the cases of the tier before and don't run them again. Defaults of a stage that applies it: tier 5, 100 real cases with those of the tier before among them, of which 90% have to pass. What the stage writes itself wins.
 
 **Application question:** Is any kind of use or any point of view left out?
 
@@ -1492,15 +1516,15 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ### measure-scaled-robustness
 
-<!-- esoi-base: name=0faca034 approach=a1c3deed purpose=25ec8bc1 description=c578a28d out_of_scope=1446b32e measures_of_success=93dcbfca milestones=d2a6e38f limitations=6f563731 usage_notes=456ca2f4 application_question=6f2cc04c specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=8376b2ac perspective=3c1a5654 holder=5694d08a -->
+<!-- esoi-base: name=0faca034 approach=a1c3deed purpose=25ec8bc1 description=c578a28d out_of_scope=1446b32e measures_of_success=a63a04d7 milestones=51137080 limitations=6f563731 knowledge=85127f0a usage_notes=ecbfffbd application_question=6f2cc04c specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=752ea968 perspective=3c1a5654 holder=5694d08a -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, metrics, parameters from measure-by-perspective.
+> Inherited, and not written here: metrics, parameters from measure-by-perspective.
 
 **Name:** Measure scaled robustness
 
@@ -1512,17 +1536,20 @@
 
 **Out of scope:** New kinds of use, which belong in the tier before.
 
-**Measures of success:** The share of implementations passed at this tier that the next tier confirms, and of those refused that turn out to have deserved it when someone tried them anyway.
+**Measures of success:** How close the rate of failures and the cost for each use measured here are to those seen in use.
 
 **Milestones:**
-- guidance-used
-  - **Sentence:** Three metrics of different intents use this tier with its defaults and word nothing again.
-- next-tier-agrees
-  - **Sentence:** Of thirty implementations passed here, the next tier run confirms at least 27.
+- rare-failures-read
+  - **Sentence:** Each failure among three hundred cases was looked at, and its cause is named.
+- foretells-use
+  - **Sentence:** The rate of failures in the first thousand real uses lies within the range foretold here.
 
 **Limitations:** It costs the most of all simulated tiers, and a thousand cases from one source repeat its gaps.
 
-**Usage notes:** Needs the owner's word or a policy, since it costs more than it teaches for most solutions. Say beforehand at which failures a run stops.
+**Knowledge:**
+- ESOI can have a solution for every defined tier, the final one included, which provides defaults and guidance. Tier 1: consider which alternatives to implement or use; is it worth trying? Tier 2: critical thinking; is the implementation itself high quality? Tier 3: testing on the solution interface; does it work for its primary use case? *(perspective; owner:2027-01-01)* <!-- k-tier-solutions-1 -->
+
+**Usage notes:** Needs the owner's word or a policy, since it costs more than it teaches for most solutions. Say beforehand at which failures a run stops. Defaults of a stage that applies it: tier 6, 300 real cases, of which 90% have to pass. Most solutions that need this tier need a higher bar; write it. What the stage writes itself wins.
 
 **Application question:** Does it keep holding at a larger scale?
 
@@ -1540,15 +1567,15 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ### measure-reality
 
-<!-- esoi-base: name=f733192c approach=dfa8b412 purpose=a619a37c description=776de7d3 out_of_scope=2ec379e0 measures_of_success=7cd89147 milestones=d2a6e38f limitations=af3e5d37 usage_notes=b30df3a9 application_question=b8fc3d4e specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=8376b2ac perspective=7551b9f0 holder=79a54787 -->
+<!-- esoi-base: name=f733192c approach=dfa8b412 purpose=a619a37c description=776de7d3 out_of_scope=2ec379e0 measures_of_success=0362bb02 milestones=c3a5f1ff limitations=af3e5d37 knowledge=85127f0a usage_notes=6eec77df application_question=b8fc3d4e specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=08fee8b0 perspective=7551b9f0 holder=79a54787 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, metrics, parameters from measure-by-perspective.
+> Inherited, and not written here: metrics, parameters from measure-by-perspective.
 
 **Name:** Measure reality
 
@@ -1560,17 +1587,20 @@
 
 **Out of scope:** Choosing between ideas quickly, for which it comes too late.
 
-**Measures of success:** The share of outcomes that someone with no stake would record in the same way, and how often the earlier tiers' results matched them.
+**Measures of success:** The share of outcomes that someone with no stake would record in the same way, and how often the results of earlier tiers matched them.
 
 **Milestones:**
-- guidance-used
-  - **Sentence:** Three metrics of different intents use this tier with its defaults and word nothing again.
-- next-tier-agrees
-  - **Sentence:** Of thirty implementations passed here, the next tier run confirms at least 27.
+- outcome-named-first
+  - **Sentence:** The outcome that would show success was written down before anyone relied on the solution.
+- earlier-tiers-checked
+  - **Sentence:** For 30 uses, what the earlier tiers foretold stands beside what happened, and the metric was mended where they differ.
 
 **Limitations:** Outcomes come late and have other causes as well.
 
-**Usage notes:** Observe outcomes of results keeps how people treated each result. Where the earlier tiers foretold something else, mend the metric first.
+**Knowledge:**
+- ESOI can have a solution for every defined tier, the final one included, which provides defaults and guidance. Tier 1: consider which alternatives to implement or use; is it worth trying? Tier 2: critical thinking; is the implementation itself high quality? Tier 3: testing on the solution interface; does it work for its primary use case? *(perspective; owner:2027-01-01)* <!-- k-tier-solutions-1 -->
+
+**Usage notes:** Observe outcomes of results keeps how people treated each result. Where the earlier tiers foretold something else, mend the metric first. Defaults of a stage that applies it: the final tier, every case there is, seen by people. It has no default bar: what would be good enough in reality is the owner's to say. What the stage writes itself wins.
 
 **Application question:** What happens when people really rely on it?
 
@@ -1588,7 +1618,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Inputs, Outputs, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 

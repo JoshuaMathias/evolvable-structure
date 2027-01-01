@@ -346,7 +346,13 @@ is the last stage, and public evidence has no tier.
 | 6+ | Whatever lies between, as needed: 300 cases, then 1,000 | | never |
 | final | As objective as possible, within the solution's scope | | never |
 
-**Each tier has a solution of its own, with its defaults and guidance,** so a metric words only what is different for it. What a metric states itself always wins.
+**Each tier has a solution of its own, with its defaults and guidance.** A stage that names it in `applies=` needs no other word, and whatever the stage does write wins:
+
+```
+primary-use [applies=measure-primary-use] > diverse [applies=measure-diverse-perspectives | sample=sample:50]
+```
+
+The first is one real case that has to pass, from the perspective of an end user. The second is tier 4 with 50 cases in place of 30, of which 90% have to pass.
 
 | Tier | It asks, in plain words | Solution |
 |---|---|---|
@@ -358,11 +364,11 @@ is the last stage, and public evidence has no tier.
 | 6+ | Does it keep holding at a larger scale? | [Measure scaled robustness](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-scaled-robustness) |
 | final | What happens when people really rely on it? | [Measure reality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-reality) |
 
-`esoi cascade` and `esoi next` name the solution beside the next measurement. To have a stage apply it, with its perspective and holder, write `applies=measure-primary-use` on the stage.
+`esoi cascade` and `esoi next` name the solution beside the next measurement, also for a stage that applies nothing.
 
-**When the perspectives are complete** is settled by [Measure perspective coverage](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage). List the kinds of use and the kinds of perspective first. Ask each perspective: would it argue
-that there is a better option than all the existing alternatives, justified by data or evidence that has not been proven wrong? They are complete when every kind on both lists was heard and each such argument is answered,
-by comparing its option or by evidence that shows it wrong. A voice that fits no kind shows that a list lacks one. In code: `esoi.run("measure-perspective-coverage", {"uses": ..., "perspectives": ..., "heard": ...})`.
+**When the perspectives are complete** is settled by [Measure perspective coverage](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage). List the kinds of use and the kinds of perspective first, and have someone who hasn't seen the lists make their own. Ask each perspective: would it argue
+that there is a better option than all the existing alternatives, justified by data or evidence that has not been proven wrong? They are complete when the second look finds no kind missing, every kind on both lists was heard, and each such argument is answered,
+by comparing its option or by evidence that shows it wrong. A voice that fits no kind shows that a list lacks one. In code: `esoi.run("measure-perspective-coverage", {"uses": ..., "perspectives": ..., "heard": ..., "second_look": ...})`.
 
 A tier's question is what its stage's result answers. Tiers 2 to 4 answer it with measured results against the stage's bar, never by
 someone writing a number; a stage that is itself a judgement (a formal review, an expert model) answers each question with a level of a
