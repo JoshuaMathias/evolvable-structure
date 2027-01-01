@@ -169,7 +169,7 @@ def latest_rows(subject: Subject, stages: List[cascade_stages.Stage]):
     """``(rows per arm at the latest counting stage, that stage or None, why there are none)``."""
     config, arms = subject.config, subject.arms
     if not stages:
-        rows = {impl: rs[-1] for impl, rs in arms.items() if rs and not subject.stale_reason(rs[-1])}
+        rows = {impl: row for impl, rs in arms.items() if rs and not subject.stale_reason(row := results_log.counting(rs)[-1])}
         return rows, None, ("" if rows else "no counting result yet (run `esoi run` on committed code)")
     standing = stage_standings.standings(stages, arms, None, subject.stale_reason, config.evaluation)
     counting = {impl: st for impl, st in standing.items() if st.rows}

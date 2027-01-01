@@ -36,6 +36,22 @@ def is_partial(row: Row) -> bool:
     return bool(slice_id(row)) or (row.get("sample") or "").strip().startswith("only:")
 
 
+OUTDATED = "outdated"      # on a row in memory only: why the result doesn't count today (``stage_standings.pooled_history``)
+
+
+def counting(rows: List[Row]) -> List[Row]:
+    """Of one implementation's results those that count today, or all of them where none does: one of an earlier version never stands in for one of the version that is here."""
+    return [r for r in rows if not r.get(OUTDATED)] or rows
+
+
+RUN = "run_"      # on a slice row in memory only, before the name of a column: what the run that the slice was derived from says there
+
+
+def of_run(row: Row, key: str) -> str:
+    """What the whole run of a row says in a column: a slice row doesn't repeat what was noted of its run."""
+    return row.get(RUN + key, row.get(key)) or ""
+
+
 def blank_counts(row: Row) -> str:
     """What a measured result leaves blank that its pass rate needs: nothing for one that says both, and for a score recorded as one number without any count."""
     missing = [words for name, words in (("passed", "how many cases passed"), ("cases", "how many cases there were")) if not str(row.get(name) or "").strip()]
@@ -78,6 +94,7 @@ def held_results(path: Path, slices: bool = False, stopped: bool = False) -> Dic
 def read_results(path: Path, slices: bool, stopped: bool = False) -> Dict[str, Dict[str, List[Row]]]:
     """``all_results`` read from the file."""
     out: Dict[str, Dict[str, List[Row]]] = {}
+    runs: Dict[tuple, Row] = {}      # the newest whole run so far of each implementation, version and sample: the slice rows of a run follow it
     for number, row in enumerate(read_log(path), 1):
         if not (row.get("component") and row.get("impl")):
             continue   # a line that names no implementation is no result
@@ -88,6 +105,12 @@ def read_results(path: Path, slices: bool, stopped: bool = False) -> Dict[str, D
         blank = "" if noted_by_hand.is_noted(row) else blank_counts(row)
         if not blank and not noted_by_hand.is_noted(row) and (min(count.values()) < 0 or count["passed"] > count["cases"] or count["cases"] % 1):
             raise ConfigError(f"In {Path(path).name}, result {number} ({row['component']}, {row['impl']}, {row.get('date', '')}) says that {row.get('passed')} of {row.get('cases')} cases passed, which can't be: mend that line, then ask again")
+        if slices:
+            of = tuple(as_whole(row).get(k) or "" for k in ("component", "impl", "date", "git_sha", "cases_sha", "sample"))
+            if not slice_id(row):
+                runs[of] = row
+            elif of in runs:
+                row.update({RUN + k: runs[of].get(k) or "" for k in ("details", "cases", "passed", "balanced")})
         if bool(slice_id(row)) != slices or is_stopped(row) != stopped:
             continue
         if noted_by_hand.is_noted(row):

@@ -85,7 +85,7 @@ def cascade_decision(config: Config, registry: Registry, row: dict, component: s
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
     from esoi.structure.intent_registry.tables import ids
     sid = row.get("solution_id", "")
-    history = results_log.all_results(config.results_path).get(component, {})
+    history = stage_standings.counted_history(config, component, results_log.all_results(config.results_path).get(component, {}), stale_reason)
     sufficient = switching_policy.sufficient_tier_for(config, sid)
     selected = (row.get("selected") or "").strip().partition(":")[2]
     for metric in registry.metrics if history else []:

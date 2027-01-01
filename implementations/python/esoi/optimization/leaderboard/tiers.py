@@ -398,7 +398,7 @@ def cascade_of(config, loaded, solution_id: str, metric: Dict[str, str], stages:
     from esoi.optimization.leaderboard import cascade_report, inherited_gate, stage_standings
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
     component = component or cascade_report.metric_arm(config, loaded, metric, [solution_id])[0]
-    history = results_log.all_results(config.results_path).get(component, {}) if component else {}
+    history = stage_standings.counted_history(config, component, results_log.all_results(config.results_path).get(component, {}), stale_reason) if component else {}
     stopped = results_log.all_results(config.results_path, stopped=True).get(component, {}) if component else {}
     standing = stage_standings.standings(stages, history, today, remembered(lambda row: stale_reason(config, component, row, True), config, component),
                                          config.evaluation)

@@ -7,7 +7,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 from esoi.structure.intent_registry.config import Config
 from esoi.optimization.leaderboard.arm_kinds import is_ablation
 from esoi.optimization.leaderboard.case_identity import cases_key, describe_cases, scorers_differ
-from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial
+from esoi.optimization.leaderboard.results_log import OUTDATED, Row, Rows, counting, is_partial
 
 
 def history_of(rows: Rows, history: Optional[Dict[str, List[Row]]] = None) -> Dict[str, List[Row]]:
@@ -43,17 +43,17 @@ def why_unmatched(selected: str, mine: List[Row], theirs: List[Row], recorded: L
         return f"scored on {recorded[-1].get('sample')} only; not comparable: named cases only (no run of the whole set)"
     if why := scored_apart(mine[-1], theirs[-1]):
         return f"{why}, so the two numbers are not compared"
-    return f"scored on {describe_cases(theirs[-1])}, {selected} on {describe_cases(mine[-1])}: no run of the two on the same cases and sample"
+    return f"scored on {describe_cases(theirs[-1])}, {selected} on {describe_cases(mine[-1])}: no run of the two on the same cases and sample" + " that counts today" * any(r.get(OUTDATED) for r in recorded)
 
 
 def rival_pairs(rows: Rows, selected: str, eval_dir: Optional[Path] = None,
                 history: Optional[Dict[str, List[Row]]] = None) -> Tuple[List[Tuple[Row, Row]], List[Tuple[str, str]]]:
     """``(pairs, unmatched)`` for ``selected``. A pair is ``(selected row, rival row)`` scored on the same cases (see
-    ``cases_key``): for each rival, the newest key both arms have a row for, and on it each arm's newest row.
+    ``cases_key``): for each rival, the newest key both arms have a row for, and on it each arm's newest row, among the results that count today (``results_log.counting``).
     ``unmatched`` is ``(rival, why)`` for each rival (ablation and validity arms excluded) that shares no key, so it is
     not compared at all."""
     every = history_of(rows, history)
-    arms = {impl: [r for r in found if not is_partial(r)] for impl, found in every.items()}
+    arms = {impl: counting([r for r in found if not is_partial(r)]) for impl, found in every.items()}
     mine = arms.get(selected) or []
     pairs: List[Tuple[Row, Row]] = []
     unmatched: List[Tuple[str, str]] = []
@@ -65,7 +65,7 @@ def rival_pairs(rows: Rows, selected: str, eval_dir: Optional[Path] = None,
         if best is not None:
             pairs.append((mine[best[1]], theirs[best[0]]))
         elif mine:   # never silently skipped
-            unmatched.append((impl, why_unmatched(selected, mine, theirs, every[impl])))
+            unmatched.append((impl, why_unmatched(selected, mine, theirs, every[impl] + [r for r in every[selected] if not is_partial(r)] if theirs else every[impl])))
     return pairs, unmatched
 
 

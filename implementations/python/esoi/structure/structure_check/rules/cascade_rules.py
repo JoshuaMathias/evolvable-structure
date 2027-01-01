@@ -12,7 +12,7 @@ from typing import Dict, List, Tuple
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import arm_selection, cascade_stages, decided, declared_choice, results_log, stats, switching_policy
 from esoi.optimization.leaderboard.provenance import UNCHECKED
-from esoi.optimization.leaderboard.stage_standings import decision_for
+from esoi.optimization.leaderboard.stage_standings import counted_history, decision_for
 from esoi.structure.intent_registry import circumstances
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import defect_reason, stale_reason
 from esoi.structure.intent_registry.tables import ids
@@ -215,7 +215,7 @@ def run(ctx: Context) -> list:
         today = datetime.date.today()
         from esoi.optimization.leaderboard.switching_policy import sufficient_tier_for
         sufficient = sufficient_tier_for(ctx.config, ids(metric.get("solution_ids", "")))
-        current = decision_for(ctx.config, component, stages, ctx.history[component], lambda row, c=component: stale_reason(ctx.config, c, row, False),
+        current = decision_for(ctx.config, component, stages, counted_history(ctx.config, component, ctx.history[component], stale_reason), lambda row, c=component: stale_reason(ctx.config, c, row, False),
                                today, incumbent, lambda c: (lambda row: stale_reason(ctx.config, c, row, False)),
                                sufficient=sufficient)[1]   # rows on the current cases only
         recorded = decision_for(ctx.config, component, stages, ctx.history[component], lambda row, c=component: defect_reason(ctx.config, c, row),

@@ -23,8 +23,8 @@ from esoi.optimization.leaderboard.held_out_parts import held_out_gap
 from esoi.optimization.leaderboard.declared_choice import declared_decision, rating_offer, replacement_words, unsure
 from esoi.optimization.leaderboard.arm_selection import selected_impls
 from esoi.optimization.leaderboard.case_identity import describe_cases, unverified
-from esoi.optimization.leaderboard.ranking import cost_known, is_sampled, rank, result_words, shown, tokens_label
-from esoi.optimization.leaderboard.results_log import Row, Rows, latest_by_impl, per_case_rows
+from esoi.optimization.leaderboard.ranking import cost_known, is_sampled, passed_over, rank, result_words, shown, tokens_label
+from esoi.optimization.leaderboard.results_log import OUTDATED, Row, Rows, latest_by_impl, per_case_rows
 from esoi.optimization.leaderboard.selection_line import preference
 from esoi.optimization.leaderboard.rival_decisions import best_guess, decisions, interval_label, replacing, standing_words, where_they_differ
 from esoi.optimization.leaderboard.rival_pairing import incomparable_rivals, rival_pairs, scored_apart, stale_rivals
@@ -37,6 +37,19 @@ from esoi.optimization.leaderboard.tried_in_order import one_after_the_other
 from esoi.optimization.leaderboard.verdict_labels import declared_rows, failed_or, held_back, in_words, plain_rows, solution_verdicts, verdict_beside
 
 
+DOES_NOT_COUNT = "  [doesn't count today]"
+
+
+def say_outdated(report: Report, comp: Component, seen: Rows) -> None:
+    """Print which results don't count today and why: those on more cases than the one shown, and the alternatives shown that no other line speaks of."""
+    told = {comp.sel, *(impl for impl, _ in stale_rivals(report.config, comp.name, comp.rows, comp.sel, report.stale, comp.history))} if comp.sel and report.stale else set()
+    for row in passed_over(comp.history):
+        report.say(f"  = {row['impl']} {result_words(row)} on {describe_cases(row)} doesn't count today, so it is neither ranked nor compared: {row[OUTDATED]}")
+    for impl, row in sorted(seen.items()):
+        if row.get(OUTDATED) and impl not in told and not arm_kind(row, report.config.evaluation):
+            report.say(f"  = {impl} {result_words(row)} doesn't count today: {row[OUTDATED]}")
+
+
 def format_rows(rows: Rows, sel: Optional[str], eval_dir: Optional[Path] = None) -> List[str]:
     lines = []
     for r in rank(rows):
@@ -47,7 +60,7 @@ def format_rows(rows: Rows, sel: Optional[str], eval_dir: Optional[Path] = None)
         held = f" (held-out {r['heldout']})" if (r.get("heldout") or "0/0") != "0/0" else ""
         spent = f" calls={r.get('model_calls', '')} tokens={tokens_label(r)} cost={'$' + figure(r['cost_usd']) if cost_known(r) else 'unknown'}" if is_sampled(r) or not cost_known(r) or float(r["cost_usd"]) else ""
         slowest = f" slowest case={figure(r['slowest_case'])}s" if r.get("slowest_case") else ""
-        lines.append(f"  {mark} {r['impl']:<20} {result_words(r)}{'' if (r.get('balanced') or '').strip() else interval_label(r)}{held}{spent}{slowest}  {r.get('date', '')}{tag}{flag}")
+        lines.append(f"  {mark} {r['impl']:<20} {result_words(r)}{'' if (r.get('balanced') or '').strip() else interval_label(r)}{held}{spent}{slowest}  {r.get('date', '')}{tag}{flag}{DOES_NOT_COUNT * bool(r.get(OUTDATED))}")
         if failed := gate_cases.failed_ids(r):   # named by id: the run fails whatever its pass rate
             lines.append(f"      GATE FAILED: {', '.join(failed)}. It may not be adopted, whatever its result")
         gap = held_out_gap(r)
@@ -161,6 +174,7 @@ def say_component(report: Report, comp: Component) -> int:
         say(line)
     if newer := [f"{impl} {result_words(r)} on {describe_cases(r)}" for impl, r in sorted(rows.items()) if impl in seen and r.get("cases") != seen[impl].get("cases")]:
         say(f"  = newer, and on fewer cases: {'; '.join(newer)}")
+    say_outdated(report, comp, seen)
     if typed := sorted(guesses(config, comp.name) & {base_of(impl) for impl in rows}):
         say(f"  {'A guess' if len(typed) == 1 else 'Guesses'}, not {'a measurement' if len(typed) == 1 else 'measurements'}: {', '.join(typed)}. {'Its' if len(typed) == 1 else 'Their'} answers were typed in, so this says what somebody expects, and a real try decides")
     if unused := balance_unused(config, comp.name, rows):
