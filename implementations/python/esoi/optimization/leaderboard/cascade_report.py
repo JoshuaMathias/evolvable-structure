@@ -100,9 +100,7 @@ def report_next_stages(config, stages, standing, component: str, chosen: str, sa
             say(f"  Next for {impl}: nothing ({why})")
             continue
         extra = f"; also check: {stages[index].when}" if stages[index].when else ""
-        from esoi.optimization.leaderboard import tiers
-        guide, asks = tiers.solution_of(tiers.stage_tiers(stages)[index])
-        say(f"  Next for {impl}: {stages[index].name} ({why}): {run_command(component, impl, stages[index])}{extra}" + (f"; it asks: {asks} ({guide})" if guide else ""))
+        say(f"  Next for {impl}: {stages[index].name} ({why}): {run_command(component, impl, stages[index])}{extra}")
 
 
 def rate_ideas(config, loaded, metric: dict, stages, owners: List[str]) -> str:
@@ -144,9 +142,12 @@ class CascadeRun:
 def report_metric(run: CascadeRun, metric: dict, stages, errors, owners: List[str]) -> None:
     """Print one metric's cascade."""
     config, loaded, history, say = run.config, run.loaded, run.history, run.say
-    from esoi.optimization.leaderboard.tiers import label, stage_tiers
+    from esoi.optimization.leaderboard.tiers import label, solution_of, stage_tiers
     named = [f"{s.name} (tier {label(t)}{', ' + s.by if s.by else ''})" if t is not None else s.name for s, t in zip(stages, stage_tiers(stages))]
     say(f"{metric.get('metric_id', '')}: {' > '.join(named) or '(no valid stage)'}")
+    for tier in dict.fromkeys(t for t in stage_tiers(stages) if t is not None):
+        guide, asks = solution_of(tier)
+        say(f"  Tier {label(tier)} asks: {asks} ({guide})")
     for line in errors:
         say(f"  Problem: {line}")
     for line in expectation_notes(stages):

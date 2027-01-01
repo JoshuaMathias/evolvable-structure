@@ -30,9 +30,19 @@ def test_lists_nobody_checked_are_never_complete_however_short():
     assert looked.unlisted == ("someone with an allergy",) and not looked.complete
 
 
+@pytest.mark.parametrize("given", [{"second_look": "guest"}, {"uses": "cook"}, {"perspectives": "cook"}])
+def test_one_text_is_not_a_list_of_kinds(given):
+    with pytest.raises(ValueError, match="not one text"):
+        esoi.run("measure-perspective-coverage", {"uses": USES, "perspectives": KINDS, "heard": [], **given})
+
+
+def test_a_second_look_that_names_nothing_was_none():
+    assert not coverage(USES, KINDS, everyone(), second_look=[]).complete
+
+
 def test_no_findings_is_not_nothing_new():
     silent = [Voice(k, k, tuple(USES)) for k in KINDS]
-    assert chance_of_new(silent) is None and not coverage(USES, KINDS, silent, new_enough=0.1, second_look=()).complete
+    assert chance_of_new(silent) is None and not coverage(USES, KINDS, silent, new_enough=0.1, second_look=KINDS).complete
 
 
 def test_one_text_is_not_a_list_of_findings():
@@ -41,7 +51,7 @@ def test_one_text_is_not_a_list_of_findings():
 
 
 def test_only_a_missing_voice_sends_one_to_hear_another():
-    found = coverage(USES, KINDS, everyone(argues=Argument("paper", "seen")), second_look=())
+    found = coverage(USES, KINDS, everyone(argues=Argument("paper", "seen")), second_look=KINDS)
     assert not found.complete and found.standing and found.next_kind == ""
 
 
@@ -78,8 +88,8 @@ def test_the_chance_of_something_new_falls_as_findings_repeat():
 
 def test_what_is_new_is_shown_and_decides_only_when_asked_to():
     voices = [Voice(k, k, tuple(USES), (f"only {k}",)) for k in KINDS]
-    assert coverage(USES, KINDS, voices, second_look=()).complete and coverage(USES, KINDS, voices).chance_of_new == 1
-    strict = coverage(USES, KINDS, voices, new_enough=0.1, second_look=())
+    assert coverage(USES, KINDS, voices, second_look=KINDS).complete and coverage(USES, KINDS, voices).chance_of_new == 1
+    strict = coverage(USES, KINDS, voices, new_enough=0.1, second_look=KINDS)
     assert not strict.complete and strict.next_kind == "technical" and "would be new" in strict.why[0]
 
 

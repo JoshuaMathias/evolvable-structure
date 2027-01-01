@@ -547,7 +547,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Run every free check that applies, then read the artifact against its specification as its strongest critic would, and answer each objection with evidence or a change.
 
-**Application question:** Is the work itself high quality?
+**Application question:** Is the implementation itself high quality?
 
 **Out of scope:** Whether the idea was worth building, and whether it works for someone.
 
@@ -610,7 +610,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Purpose:** Ensures no relevant use or point of view is left out without anyone knowing.
 
-**Approach:** Cover both lists, and answer every argument for a better option by comparing it or by evidence. Show beside the result how much the last perspectives still brought that was new.
+**Approach:** Cover both lists, and answer every argument for a better option by comparing it or by evidence. Show beside the result how likely the next perspective is to bring something new.
 
 **Application question:** Is any kind of use or any point of view left out?
 

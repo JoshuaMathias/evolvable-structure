@@ -166,7 +166,7 @@
 > - [measure-artifact-quality](#measure-artifact-quality): Run every free check that applies, then read the artifact against its specification as its strongest critic would, and answer each objection with evidence or a change. No implementation is selected yet.
 > - [measure-primary-use](#measure-primary-use): Take the most typical use, go through the interface alone from start to finish, and judge the result by what the user came for. No implementation is selected yet.
 > - [measure-diverse-perspectives](#measure-diverse-perspectives): List the kinds of use and the kinds of perspective, take at least one case of each kind, and spread the rest evenly over them. No implementation is selected yet.
-> - [measure-comprehensive-perspectives](#measure-comprehensive-perspectives): Cover both lists, and answer every argument for a better option by comparing it or by evidence. Show beside the result how much the last perspectives still brought that was new. No implementation is selected yet.
+> - [measure-comprehensive-perspectives](#measure-comprehensive-perspectives): Cover both lists, and answer every argument for a better option by comparing it or by evidence. Show beside the result how likely the next perspective is to bring something new. No implementation is selected yet.
 > - [measure-scaled-robustness](#measure-scaled-robustness): Keep the shares of the kinds as they are in use, raise the number, and look at the rare failures one by one and not only at the average. No implementation is selected yet.
 > - [measure-reality](#measure-reality): Name beforehand the outcome that would show the ideal was reached, observe it where the solution is used, and compare it with what the earlier tiers foretold. No implementation is selected yet.
 > - [measure-change-quality](change_quality/SPECS.md#measure-change-quality): Find what applies to a change from its files, hand that over before the work, and judge the work by the same finding. Chosen now: [Each Rule, Then Together](change_quality/SPECS.md#measure-change-qualityeach-rule-then-together) (it is the one selected).
@@ -1308,7 +1308,7 @@
 
 ### measure-artifact-quality
 
-<!-- esoi-base: name=882ea491 approach=00bbbcd8 purpose=6a2d103a description=57a0d548 out_of_scope=63bddcbe measures_of_success=324619f4 milestones=95fc6986 limitations=738b1030 knowledge=85127f0a usage_notes=75bb709c application_question=f2872b80 specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=f924ffae perspective=db113508 holder=32e83e92 -->
+<!-- esoi-base: name=882ea491 approach=00bbbcd8 purpose=6a2d103a description=57a0d548 out_of_scope=63bddcbe measures_of_success=324619f4 milestones=95fc6986 limitations=738b1030 knowledge=85127f0a usage_notes=75bb709c application_question=c5189f73 specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=f924ffae perspective=db113508 holder=32e83e92 -->
 
 > No implementation is selected yet.
 
@@ -1339,7 +1339,7 @@
 
 **Usage notes:** ESOI's measures for this: the critical-thinking scale for a judgement, Measure change quality for a change, Measure structure fit for where it belongs, Measure screen quality for a screen, Rate a field against its definition for a specification. Defaults of a stage that applies it: tier 2, every case, at no cost, and each has to pass; from the perspective of a critic. What the stage writes itself wins.
 
-**Application question:** Is the work itself high quality?
+**Application question:** Is the implementation itself high quality?
 
 **Specializes:** measure-by-perspective
 
@@ -1410,7 +1410,7 @@
 
 ### measure-diverse-perspectives
 
-<!-- esoi-base: name=db9580a8 approach=bf5b7713 purpose=e6d9e7d7 description=d09d219f out_of_scope=792be469 measures_of_success=407caae2 milestones=4a59c10a limitations=8d74e2b6 knowledge=5bc2ab1b usage_notes=68a5b287 application_question=aab48179 specializes=585c7005 problem_ids=30084d6c ideal_ids=f6c561ad milestones_sentence=137dac3e perspective=db2a3069 holder=32e83e92 -->
+<!-- esoi-base: name=db9580a8 approach=bf5b7713 purpose=e6d9e7d7 description=ebf3c881 out_of_scope=792be469 measures_of_success=407caae2 milestones=4a59c10a limitations=8d74e2b6 knowledge=5bc2ab1b usage_notes=68a5b287 application_question=aab48179 specializes=585c7005 problem_ids=30084d6c ideal_ids=f6c561ad milestones_sentence=137dac3e perspective=db2a3069 holder=32e83e92 -->
 
 > No implementation is selected yet.
 
@@ -1422,7 +1422,7 @@
 
 **Purpose:** Ensures a solution serves people and situations that differ from those its author had in mind.
 
-**Description:** Tier 4. Thirty cases that differ as much as the users and their situations do, or the edge cases of something that always answers the same way. They are chosen to differ and not at random, so that few cases find most of what goes wrong.
+**Description:** Tier 4. Thirty cases that differ as much as the users and their situations do, or the edge cases of something that always answers the same way. Every kind is there at least once, so none is left out by chance.
 
 **Out of scope:** Every relevant kind, which the next tier covers.
 
@@ -1465,7 +1465,7 @@
 
 ### measure-comprehensive-perspectives
 
-<!-- esoi-base: name=aa6a135d approach=92da75c0 purpose=469efba2 description=b0bb0b91 out_of_scope=932c2881 measures_of_success=2accf5e5 milestones=b2768fbb limitations=a8745292 knowledge=5bc2ab1b usage_notes=25d64379 application_question=5bec82b8 specializes=585c7005 problem_ids=30084d6c ideal_ids=f6c561ad milestones_sentence=9f814bdd perspective=4994ad9e holder=32e83e92 -->
+<!-- esoi-base: name=aa6a135d approach=213dd64d purpose=469efba2 description=b0bb0b91 out_of_scope=932c2881 measures_of_success=2accf5e5 milestones=b2768fbb limitations=a8745292 knowledge=5bc2ab1b usage_notes=25d64379 application_question=5bec82b8 specializes=585c7005 problem_ids=30084d6c ideal_ids=f6c561ad milestones_sentence=9f814bdd perspective=4994ad9e holder=32e83e92 -->
 
 > No implementation is selected yet.
 
@@ -1473,7 +1473,7 @@
 
 **Name:** Measure comprehensive perspectives
 
-**Approach:** Cover both lists, and answer every argument for a better option by comparing it or by evidence. Show beside the result how much the last perspectives still brought that was new.
+**Approach:** Cover both lists, and answer every argument for a better option by comparing it or by evidence. Show beside the result how likely the next perspective is to bring something new.
 
 **Purpose:** Ensures no relevant use or point of view is left out without anyone knowing.
 

@@ -100,6 +100,9 @@ def next_kind(kinds: Sequence[str], voices: Sequence[Voice]) -> str:
 def coverage(uses: Sequence[str], kinds: Sequence[str], voices: Sequence[Voice], new_enough: Optional[float] = None, second_look: Optional[Sequence[str]] = None) -> Coverage:
     """Whether what was heard covers the subject, why not, and whom to hear next. ``second_look``: every kind of use and of perspective named by someone who hadn't seen the lists, by the lists' names where
     they mean the same."""
+    for name, given in (("the kinds of use", uses), ("the kinds of perspective", kinds), ("the second look", second_look)):
+        if isinstance(given, str):
+            raise ValueError(f"{name}: a list is needed, not one text")
     if not uses or not kinds:
         raise ValueError("list the kinds of use and the kinds of perspective first: " + ("no use" if not uses else "no kind of perspective") + " is listed")
     spoken = {use for voice in voices for use in voice.uses}
@@ -118,7 +121,7 @@ def coverage(uses: Sequence[str], kinds: Sequence[str], voices: Sequence[Voice],
     if missing_uses:
         why.append("no voice yet for the use: " + ", ".join(missing_uses))
     hear = bool(why)
-    if second_look is None:
+    if not second_look:
         why.append("nobody else has looked for a kind the lists lack: have someone who hasn't seen them make their own")
     if unlisted:
         why.append("a second look named what the lists lack: " + ", ".join(unlisted))

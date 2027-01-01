@@ -357,14 +357,14 @@ The first is one real case that has to pass, from the perspective of an end user
 | Tier | It asks, in plain words | Solution |
 |---|---|---|
 | 1 | Is it worth trying? | [Measure idea quality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-idea-quality): the alternatives side by side, before anything is built |
-| 2 | Is the work itself high quality? | [Measure artifact quality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-artifact-quality): critical thinking and the free checks |
+| 2 | Is the implementation itself high quality? | [Measure artifact quality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-artifact-quality): critical thinking and the free checks |
 | 3 | Does it work for its primary use case? | [Measure primary use](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-primary-use): tried through the solution's interface |
 | 4 | Does it hold for people and situations that differ? | [Measure diverse perspectives](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-diverse-perspectives) |
 | 5 | Is any kind of use or any point of view left out? | [Measure comprehensive perspectives](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-comprehensive-perspectives) |
 | 6+ | Does it keep holding at a larger scale? | [Measure scaled robustness](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-scaled-robustness) |
 | final | What happens when people really rely on it? | [Measure reality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-reality) |
 
-`esoi cascade` and `esoi next` name the solution beside the next measurement, also for a stage that applies nothing.
+`esoi cascade` names the solution of every tier a metric has, and `esoi next` that of the next measurement, also for a stage that applies nothing.
 
 **When the perspectives are complete** is settled by [Measure perspective coverage](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage). List the kinds of use and the kinds of perspective first, and have someone who hasn't seen the lists make their own. Ask each perspective: would it argue
 that there is a better option than all the existing alternatives, justified by data or evidence that has not been proven wrong? They are complete when the second look finds no kind missing, every kind on both lists was heard, and each such argument is answered,
