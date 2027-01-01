@@ -331,3 +331,11 @@ def test_a_failure_the_scorer_says_does_not_halt_stays_a_failure_and_the_run_goe
     cfg, score = make(tmp_path, "rl_no_halt")
     _, rows, _ = run(cfg, lambda fn, case: {**score(fn, case), "halts": False}, "rl_no_halt")
     assert [r["id"] for r in rows] == ["C1", "C2", "C3"] and not rows[1]["ok"]
+
+
+def test_a_very_long_row_is_read_and_so_is_every_row_after_it(tmp_path, capsys):
+    log = tmp_path / "runs.csv"
+    for case, row in (("A", "{}"), ("B", "x" * 200_000), ("C", "{}")):
+        run_log.append(log, {"run_id": "r1", "kind": "case", "case_id": case, "row": row})
+    assert [(entry["case_id"], len(entry["row"])) for entry in run_log.read(log)] == [("A", 2), ("B", 200_000), ("C", 2)]
+    assert "not a whole row" not in capsys.readouterr().err

@@ -21,6 +21,7 @@ from typing import Callable, Dict, Iterator, List, Mapping, Tuple, TypeVar
 from esoi.terminal_text import failure
 
 SEP = ";"
+csv.field_size_limit(2 ** 31 - 1)     # a row that keeps every file a case read passes Python's 131,072 characters, and the reader then lost that row and all after it
 
 
 def id_of(text: str, words: int = 0) -> str:
