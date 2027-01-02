@@ -27,6 +27,7 @@ from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
+from esoi.structure.intent_registry.tables import snapshot
 from esoi.understanding.readable_specs.readme_view import FILE, NOTE, View, layout_of, one_line, view_of
 from esoi.understanding.readable_specs.readme_intent_page import render_full, render_glance, render_links
 from esoi.understanding.readable_specs.readme_folder_page import arm_pages, render_folder
@@ -55,7 +56,7 @@ def pages(config: Config, registry: Registry, results: Optional[Dict[str, Dict[s
     """``(path, expected text)`` for every intent folder's README (none in the legacy layout, which has no intent folders)."""
     if not config.intent_mode:
         return []
-    with intents.session():   # the specification folders are found once for every page
+    with intents.session(), snapshot():   # the specification folders are found once for every page, and so is which results count
         view = view_of(config, registry, results)
         return ([(i.folder / FILE, render(registry, i, view, layout)) for i in view.intents]
                 + [(folder / FILE, render_folder(registry, view, owner, folder)) for owner, folder in view.beside]

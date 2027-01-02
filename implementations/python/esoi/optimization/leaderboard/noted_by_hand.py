@@ -386,16 +386,26 @@ def question_of(claim: str) -> Tuple[str, str, str]:
     return (key, found[1], found[2].strip().rstrip(".")) if key else ("", "", "")
 
 
+def said_by_solution(config: Any) -> Dict[Tuple[str, str], List[Tuple[str, str, str]]]:
+    """``{(solution id, key of the question): its answers, in the order given}``, read from the knowledge once per snapshot."""
+    from esoi.structure.intent_registry.tables import ids, once_per_snapshot
+    from esoi.understanding.solution_consideration import knowledge
+
+    def read() -> Dict[Tuple[str, str], List[Tuple[str, str, str]]]:
+        out: Dict[Tuple[str, str], List[Tuple[str, str, str]]] = {}
+        for item in knowledge.rows(config):
+            at, lead, said = question_of(item.get("claim") or "")
+            if at and (item.get("status") or "active") == "active":
+                answer = (lead, "" if closed_answers.apart(said)[0].strip().lower() in SKIPPED else said, (item.get("recorded") or "")[:10])
+                for solution_id in dict.fromkeys(ids(item.get("solution_ids", ""))):
+                    out.setdefault((solution_id, at), []).append(answer)
+        return out
+    return once_per_snapshot(("answers by solution", str(config.root)), read)
+
+
 def said_about(config: Any, solution_id: str, key: str) -> List[Tuple[str, str, str]]:
     """Each answer to one question about a solution, in the order given: the words before it, the answer (blank when it was skipped) and its day."""
-    from esoi.structure.intent_registry.tables import ids
-    from esoi.understanding.solution_consideration import knowledge
-    out = []
-    for item in knowledge.rows(config):
-        at, lead, said = question_of(item.get("claim") or "")
-        if at == key and solution_id in ids(item.get("solution_ids", "")) and (item.get("status") or "active") == "active":
-            out.append((lead, "" if closed_answers.apart(said)[0].strip().lower() in SKIPPED else said, (item.get("recorded") or "")[:10]))
-    return out
+    return list(said_by_solution(config).get((solution_id, key), []))
 
 
 def answers(config: Any, solution_id: str) -> Dict[str, str]:
