@@ -246,7 +246,7 @@ compare | needs_config=False | Which of two functions gets more of your own exam
     --cases | required=True metavar=FILE.csv | Your examples, one per line, with what goes in and the right answer in columns
     --expected | required=True metavar=COLUMN | The column with the right answer; an empty cell means that no answer is right. Several columns, such as street,number,postcode, for an answer of several parts
     --input | default= metavar=COLUMNS | The columns to give the function, in order and with commas between them (needed only when the names don't show it)
-    --empty | type=float default=None metavar=WORTH | What an empty answer is worth, from 0 (as bad as a wrong one, which is the default) to 1 (as good as a right one)
+    --empty | type=float default=None metavar=WORTH | What an empty answer is worth, from 0 (as bad as a wrong one, which is the default) to 1 (as good as a right one): 0.5 where a wrong one costs twice as much as an empty one, 0.667 where it costs three times as much
     --together | default= metavar=COLUMN | The column that says which lines belong together, such as the day of an hour or the customer of an order: they are alike, so together they count as one for how sure the result is
     --among-first | type=int default=0 metavar=NUMBER | For functions that give back a list, as a search does: right when the right answer is among so many of the first ones
     --skip-empty | action=store_true | Leave out the lines whose right answer is empty, because nobody knows it. Without this, an empty cell means that no answer is right

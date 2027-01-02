@@ -384,6 +384,18 @@ def test_the_way_in_use_of_a_kept_comparison_is_called_by_its_name(folder):
     assert call(ESOI_SELECT_GOOD_OR_NOT="second").stdout.startswith("yes yes\n"), call(ESOI_SELECT_GOOD_OR_NOT="second")
 
 
+def test_an_average_of_how_far_off_says_which_lines_it_leaves_out(folder):
+    """A way that answers only the easy receipts is not called nearer without a word on those it left empty."""
+    (folder.root / "paid.py").write_text("def every(text): return float(text) + (30 if int(text) % 5 == 0 else 0)\ndef some(text): return None if int(text) % 3 == 0 else float(text) + int(text) % 2\n", encoding="utf-8")
+    (folder.root / "examples.csv").write_text("text,amount\n" + "".join(f"{n},{n}\n" for n in range(1, 31)), encoding="utf-8")
+    ask = lambda *more: folder.esoi("compare", "paid.py:every", "paid.py:some", "--cases", "examples.csv", "--expected", "amount", *more)[1]      # noqa: E731
+    said = ask()
+    assert "only over the lines where all of them give a number: some gives no number on 10 of 30." in said, said
+    assert "Where both give a number, some comes nearer on average" in said and "so that average alone doesn't make it better" in said and "depends on whether near counts" not in said, said
+    assert "--empty 0.667 where it costs three times as much" in said and "counts as a wrong one here" not in ask("--empty", "0.5")
+    assert "use --empty" in str(folder.esoi("compare", "paid.py:every", "paid.py:some", "--cases", "examples.csv", "--expected", "amount", "--worse", "wrong=empty:3"))
+
+
 PARTS = """import re
 from typing import NamedTuple
 def by_pattern(typed):

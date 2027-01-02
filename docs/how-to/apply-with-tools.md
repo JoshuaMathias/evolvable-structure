@@ -175,12 +175,16 @@ ENOUGH = 3      # mm: up to here it is good enough to use
 
 
 def score_case(fn, case):
-    error = abs(float(fn("", case["args"])) - float(case["expect"]))
+    answer = fn("", case["args"])
+    if answer is None or answer == "":
+        return {"ok": False, "score": 0, "note": "no answer"}      # or what an empty answer is worth to you
+    error = abs(float(answer) - float(case["expect"]))
     return {"ok": error <= ENOUGH, "score": max(0, 1 - error / LARGEST), "note": f"{error:.1f} mm off"}
 
 
 def aggregate(rows):
-    return {"average error in mm": round(sum(float(row["note"].split()[0]) for row in rows) / len(rows), 2)}
+    off = [float(row["note"].split()[0]) for row in rows if row["note"].endswith("mm off")]
+    return {"average error in mm": round(sum(off) / len(off), 2) if off else "none", "without a number": len(rows) - len(off)}
 ```
 
 - For `LARGEST`, take the largest error that any of your ways could make, the same for all of them.

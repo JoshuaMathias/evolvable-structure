@@ -133,7 +133,7 @@ class Labels:
             raise SetupError(f"No line of {self.path.name} has a right answer in the column {self.expected}, so with --skip-empty none is left to compare")
         kinds = {alike(case["expect"]) for case in out}
         if unknown := next((one for pair in self.weights for one in pair if one and one not in kinds), ""):
-            raise SetupError(f"--worse names {unknown}, and no line of {self.path.name} has it in the column {self.expected}, which holds {', '.join(sorted(kinds - {''})[:6])}")
+            raise SetupError(f"--worse names {unknown}, and no line of {self.path.name} has it in the column {self.expected}, which holds {', '.join(sorted(kinds - {''})[:6])}. To say that any wrong answer costs more than an empty one, use --empty: 0.667 where it costs three times as much (1 - 1/3)")
         if not any(case["expect"] for case in out):
             raise SetupError(f"The column {self.expected} is empty in every line of {self.path.name}, so there is no right answer to compare with")
         return out
@@ -147,7 +147,7 @@ class Labels:
         for column in [c for c in rows[0] if c and c not in (*taken, *self.given, *self.answers, *(self.parts or (self.expected,)), *NOT_INPUT)]:
             values = [row[column].strip() for row in rows if (row[column] or "").strip()]
             kinds = len(set(values))
-            if len(values) > 0.9 * len(rows) and max(FEW_GROUPS, len(values) / 10) < kinds <= 0.9 * len(values) and not all(NUMBER.fullmatch(one) for one in values):
+            if len(values) > 0.9 * len(rows) and max(FEW_GROUPS, len(values) / 5) < kinds <= 0.9 * len(values) and not all(NUMBER.fullmatch(one) for one in values):
                 return column
         return ""
 

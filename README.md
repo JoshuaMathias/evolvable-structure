@@ -12,7 +12,7 @@ The same specifications (problems, ideals, solutions, implementations, metrics) 
 
 ESOI doesn't check whether what you write down is true: that stays with you.
 
-**Tested so far with people played by AI**, each with a task of their own. **Who got something to go on with:** those who had one choice to make and used the paper pages, such as a journalist with five stories, a nurse in a new country and four others ([an example like the nurse's](docs/how-to/apply-by-hand.md#an-example-from-a-life)). **Whom not:** those who used the program. All six stopped, five after a serious flaw, and AI agents wrote no better programs with it. Eleven more have tried its command `esoi compare` since. Each got the comparison they came for, and nine of them met a serious flaw on the way, each mended in the next release ([what changed](CHANGELOG.md)). The paper pages don't need it.
+**Tested so far with people played by AI**, each with a task of their own. **Who got something to go on with:** those who had one choice to make and used the paper pages, such as a journalist with five stories, a nurse in a new country and four others ([an example like the nurse's](docs/how-to/apply-by-hand.md#an-example-from-a-life)). **Whom not:** those who used the program. All six stopped, five after a serious flaw, and AI agents wrote no better programs with it. Twelve more have tried its command `esoi compare` since. Each got the comparison they came for, and ten of them met a serious flaw on the way, each mended in the next release ([what changed](CHANGELOG.md)). The paper pages don't need it.
 
 **Start where you are:**
 

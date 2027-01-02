@@ -228,6 +228,13 @@ def off_by(ways: Sequence[Way], labels: Labels, cases: List[Dict[str, Any]]) -> 
     return found if any(way.outcomes[at] == WRONG for way in ways for at in told) else {}
 
 
+def no_number(ways: Sequence[Way], cases: List[Dict[str, Any]]) -> str:
+    """On how many of the lines with an expected number each way gives none, which an average of how far off it is can't show; '' where each always gives one."""
+    asked = [at for at, case in enumerate(cases) if case["expect"]]
+    missing = {way.name: sum(way.outcomes[at] == FAILED or not plain_number(way.answers[at]) for at in asked) for way in ways}
+    return " and ".join(f"{name} gives no number on {count} of {len(asked)}" for name, count in missing.items() if count)
+
+
 def plain_number(said: str) -> bool:
     """Whether a text is a number, and not a code such as 007 or nothing."""
     return bool(NUMBER.fullmatch(said)) and any(sign.isdigit() for sign in said)
@@ -271,7 +278,8 @@ def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]
         counts += f" Where {best} does better it is by more: it has {average(first if best == first.name else second, labels):.3f} on average, and the other {average(second if best == first.name else first, labels):.3f}."
     often = f"Were the two equally good on all examples of this kind, {'fewer than 1' if chance < 0.01 else f'about {round(100 * chance)}'} of 100 such files would show at least this difference."
     other = second.name if best == first.name else first.name
-    nearer = f" {other} comes nearer on average ({number(off[other])} off against {number(off[best])}), so which of them is better depends on whether near counts." if off and off[other] < off[best] else ""
+    none = no_number((first, second), cases) if off else ""
+    nearer = f" Where both give a number, {other} comes nearer on average ({number(off[other])} off against {number(off[best])}), but {none}, so that average alone doesn't make it better." if none and off[other] < off[best] else f" {other} comes nearer on average ({number(off[other])} off against {number(off[best])}), so which of them is better depends on whether near counts." if off and off[other] < off[best] else ""
     if sure and nearer:
         return f"{counts} {often} So {best} gives the exact number more often on examples like these.{nearer}"
     if sure:
@@ -338,7 +346,7 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     comparable, off = any(matched(way, cases) for way in ways), off_by(ways, labels, cases)
     if off:
         lines += ["", f"{labels.expected} holds numbers, and right here means exactly that number: one that is near counts as wrong. If it is an amount, where nearer is better, look at how far off they are on average: "
-                  f"{', '.join(f'{name} {number(far)}' for name, far in off.items())}. To decide by that, give each case a score: \"When a case is more than right or wrong\" in docs/how-to/apply-with-tools.md."]
+                  f"{', '.join(f'{name} {number(far)}' for name, far in off.items())}.{f" That is only over the lines where {'it gives a number' if len(ways) == 1 else 'all of them give a number'}: {none}." if (none := no_number(ways, cases)) else ''} To decide by that, give each case a score: \"When a case is more than right or wrong\" in docs/how-to/apply-with-tools.md."]
     if not comparable and not off:
         whose = f"No answer of {ways[0].name}" if len(ways) == 1 else "No answer of any of these functions"
         lines += ["", f"{whose} is the expected one, so this doesn't show how good {'it is' if len(ways) == 1 else 'they are'}. See first whether they are written as {labels.expected} is:"]
@@ -373,6 +381,8 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
         if not labels.worse and len(ways) > 1:
             right, given = next(pair for pair in mixed if pair[1] in expected)
             lines.append(f"  Each of these counts the same here. If one is far worse, say how many times: --worse {quoted(f'{right}={given}:10')}")
+    if len(ways) > 1 and labels.empty is None and not labels.worse and len({way.outcomes.count(EMPTY) for way in ways}) > 1 and any(WRONG in way.outcomes for way in ways):
+        lines += ["", "An empty answer counts as a wrong one here. If a wrong one costs more, say what an empty one is worth: --empty 0.5 where a wrong one costs twice as much, --empty 0.667 where it costs three times as much (1 - 1/3)."]
     if len(ways) > 1 and (alike := sum(all(way.outcomes[at] == WRONG for way in ways) for at in range(len(cases)))):
         lines += ["", f"{'Both' if len(ways) == 2 else 'All'} are wrong on {'the same line' if alike == 1 else f'the same {alike} lines'}."]
     if said := doubts(ways, labels, cases):

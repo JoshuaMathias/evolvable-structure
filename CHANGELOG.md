@@ -4,6 +4,13 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.36.0 (2027-01-01)
+
+- **Mended: `esoi compare` called a function "nearer on average" without saying that the average leaves out the lines where it gave no number.** It now says on how many each gives none, and that such an average alone doesn't make one better.
+- **Mended: the guide's own score for amounts broke off at an empty answer.** It now gives such a case a score and counts it apart.
+- **`compare` says how to count a wrong answer as worse than an empty one** (`--empty`, with what to write for two or three times), also when you tried to say it with `--worse`.
+- **`--together` is no longer suggested for a column of a few kinds,** which says nothing about lines that are alike.
+
 ## 0.35.0 (2027-01-01)
 
 - **Mended: a lead that came from one text sent three times was called a lead**, also when you had named the column that says which lines belong together (`--together`). Where neither is ahead once each group counts once, `esoi compare`, the leaderboard and the project's page now say so and name no winner.
