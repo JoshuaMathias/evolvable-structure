@@ -119,6 +119,7 @@ class Reference:
         self.winner = best if best != self.own and best and (self.own in self.barred or self.score[best] > self.score[self.own]) else ""
         self.certain = bool(self.winner) and (self.own in self.barred or self.sure[self.winner])
         self.wrong = self.own in self.barred or self.certain        # what a command that is to fail on it fails on
+        self.found = self.certain or self.own in self.gate_failed   # what `esoi check` fails on: a minimum that isn't reached yet is a goal, and a case that must pass is none
         self.first, self.fine = best, fine
 
     def split(self, one, other):
@@ -237,7 +238,7 @@ def of_staying(ref, called, differs):
 
     def said(when, wrong, words):
         for command in commands:
-            differs(f"{when}: exit code of {command[0]}", esoi(*command)[0], int(ref.certain if wrong and command[0] == "check" else ref.wrong if wrong else out))
+            differs(f"{when}: exit code of {command[0]}", esoi(*command)[0], int(ref.found if wrong and command[0] == "check" else ref.wrong if wrong else out))
         line = next((x for x in esoi("check", "--findings")[1].splitlines() if x.strip().startswith("S10 ")), "")
         differs(f"{when}: S10 says who and why", words in line and "Ana chose" in line and "The staff can read it" in line, not out and (ref.certain or not wrong))
 
@@ -360,7 +361,7 @@ def of_choice(ref, called, differs):
         prefers = re.search(r"the metric prefers (w\d)", said, re.I)
         differs("cascade: who", prefers.group(1) if prefers else "", ref.winner)
     code, said = esoi("check", "--write-docs")
-    differs("check: exit code", code, int(ref.certain))
+    differs("check: exit code", code, int(ref.found))
     code, said = esoi("check", "--findings")
     differs("check: S10 names it", replaced(ref, "\n".join(line for line in said.splitlines() if "S10 " in line)), ref.winner)
 

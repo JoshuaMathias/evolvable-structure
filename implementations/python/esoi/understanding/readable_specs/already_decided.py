@@ -95,7 +95,7 @@ def of_solution(config: Any, loaded: Any, row: Mapping[str, str], made: Sequence
         out.in_use, by = named, row.get("selected_by") or ""
         out.how = ", still from a choice that was taken back" if noted_standing.TAKEN_BACK in by else ", chosen by its results" if re.match(r"(?:promoted|selected) .*esoi select --promote", by) else ""
     earlier = [one for one in made[:-1] if not (same(one["id"], selected) and one["why"] == out.why)] if out.what else made
-    before = [because(next((title[w] for w in title if same(w, one["id"])), one["id"]), one["why"]) + when(one["on"], one["by"]) for one in earlier[-1:]]
+    before = [because(next((title[w] for w in title if same(w, one["id"])), one["id"]), one["why"]) + when(one["on"], one["by"]) + (f", {one['rests']}" if one.get("rests") else "") for one in earlier[-1:]]
     before += [f"{now.named(way)} was ruled out, {because('', why).lstrip(', ')}{when(on, '')}" for way, (why, on) in retired.items() if way in title and way not in now.ended]
     out.before = "; ".join(before)
     out.also = [(now.named(way), why) for way, why in now.beside.items()]

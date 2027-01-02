@@ -4,6 +4,15 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.29.0 (2027-01-01)
+
+- **`esoi check` fails when the implementation in use fails a case that must pass and nothing else may replace it.** It said ok in just that worst case. To go on with it knowingly, decide it: `esoi override SOLUTION --implementation NAME --why TEXT --by NAME --apply`.
+- **A decision says what it passes over.** `esoi override` names the cases that must pass and that the chosen way fails, and keeps that with the decision. It also says when no commit holds the code that was chosen. `esoi why` shows what the decision before rested on.
+- **A result says when its commit doesn't hold its cases.** Measured on examples that weren't committed yet, a result named a commit in which nobody could find them. It now says so, in the output and in the log. Results recorded earlier stay as they are.
+- **`esoi compare --never-miss ANSWER`:** a right answer that may never be missed, such as the True of a fault. A function that misses one may not be adopted, however many others it gets right, and a kept comparison holds new examples to it without a mark on each line. It also keeps how many of each kind were not right, and the project's page shows them.
+- **A committed `.pyc` file no longer makes a result old.** Python writes such files by itself, and they say nothing about your code.
+- **A mark doesn't change a case.** After you added a `gate` or `heldout` column, `esoi select --promote` said that the cases had changed, and could refuse the switch for it. Such a column is also no longer an input of a labelled case, so its cases run once more.
+
 ## 0.28.0 (2027-01-01)
 
 - **`esoi compare` says what your examples can show at all.** Where a lead isn't shown, it adds how large a lead this many examples would reliably show, and about how many it takes for one of 10 in 100, so that "not shown" isn't read as "equally good".

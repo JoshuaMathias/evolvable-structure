@@ -313,6 +313,7 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
     answered = noted_standing.crossed_since(config, loaded, solution, implementation, every=True)
     against = way_in_use.known_to(config, loaded, solution, implementation) if (now := way_in_use.way_in_use(config, loaded, solution)).open or now.proposed else ""      # and so it does what the results propose instead
     held_by = standing_override(config, solution, before.split(":", 1)[-1])
+    barred = decided.passes_over(config, loaded, found.row, implementation)
     rests, was = decided.rested_on(config, loaded, solution), found.row.get("selected_by") or ""
     moved_on = bool(held_by and rests and rests not in was)      # the results are no longer those that were decided on, so the same choice is a new decision
     if before == implementation and open_here and any(o["by"].casefold() == by.strip().casefold() for o in open_here["others"]):   # who differed now chooses the same way
@@ -339,15 +340,19 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
     lines += [f"  {line}" for line in back]
     if known:
         lines.append(f"  {noted_standing.KNOWING}{'; '.join(known)}")
+    warned = [f"Beware: {implementation} {barred}. So its own metric says that it may not be adopted, whatever its result, and this decision {'puts' if apply else 'would put'} it in use all the same{', and says so' if apply else ''}"] if barred else []
+    if unkept := decided.not_kept(config, loaded, solution, implementation):
+        warned.append(unkept)
+    lines += [f"  {line}" for line in warned]
     if noted := noted_standing.comparison(config, solution, loaded):
         lines.append(f"  The results noted by hand: {noted.verdict.text}")
     if apply:
         through = ", written down by an AI agent" if agent_variable() else ""
         if ended:
             take_up(config, f"{solution}:{implementation}", why, by)
-        rowedit.write_changes(config, found, {"selected": implementation, "selected_by": f"chosen {today()} by {named(by)}{with_whom}{through}: {why.strip()}" + (f"; {rests}" if rests else "") + (f"; {against}" if against else "") + (f"; {noted_standing.KNOWING}{'; '.join(answered)}" if answered else "")}, "person")
+        rowedit.write_changes(config, found, {"selected": implementation, "selected_by": f"chosen {today()} by {named(by)}{with_whom}{through}: {why.strip()}" + (f"; {rests}" if rests else "") + (f"; {against}" if against else "") + (f"; {decided.ALTHOUGH}{barred}" if barred else "") + (f"; {noted_standing.KNOWING}{'; '.join(answered)}" if answered else "")}, "person")
         scope = holder_intent(config, found) or solution
-        record(config, scope, f"owner override on {solution}: selected {implementation}{f' over {before}' if before else ''}: {why.strip()}", by, "override", through)
+        record(config, scope, f"owner override on {solution}: selected {implementation}{f' over {before}' if before else ''}: {why.strip()}{f' [{rests}]' if rests else ''}", by, "override", through)      # the next decision writes another ``selected_by``, and this line stays
         understood.set_day(config, solution, look, by)
         lines.append(f"  Recorded why on {scope}" + (f", as the decision of {by}, written down by an AI agent" if through else ""))
         from esoi.optimization.leaderboard import selection_line
@@ -355,7 +360,7 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
         selection_cascade.forget(config.root)   # so that the line below reads the selection just written
         if written_for_a_person.reads(config):
             title = next((i.get("name") or implementation for i in loaded.implementations if i.get("implementation_id") == f"{solution}:{implementation}"), implementation)
-            return [*written_for_a_person.chosen(solution, title, why, "; ".join(known)), *back, *told], None
+            return [*written_for_a_person.chosen(solution, title, why, "; ".join(known)), *warned, *back, *told], None
         lines.append("  " + selection_line.line(config, solution))   # the one answer every command now gives
         from esoi.optimization.leaderboard.selected_implementation import if_the_count_is_wrong, in_words, selected_implementation
         if before != implementation and (correct := if_the_count_is_wrong(loaded, solution)):

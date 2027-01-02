@@ -69,6 +69,9 @@ EXACT: Dict[str, List[Tuple[str, str]]] = {
 }
 
 
+SAYS_ITS_STEP = "nothing else measured here may replace it"      # such a finding names its own step, and the general one of its rule doesn't fit it
+
+
 def exact_step(line: str) -> str:
     """The step for one finding, with its own ids in it; empty when the rule has only its general step."""
     code, _, said = line.partition(" ")
@@ -80,7 +83,7 @@ def exact_step(line: str) -> str:
 
 
 def fix_codes(bad: List[str]) -> List[str]:
-    return sorted({line.split()[0] for line in bad if re.match(r"^S\d+ ", line)}, key=lambda c: int(c[1:]))
+    return sorted({line.split()[0] for line in bad if re.match(r"^S\d+ ", line) and SAYS_ITS_STEP not in line}, key=lambda c: int(c[1:]))
 
 
 def fix_lines(bad: List[str]) -> List[str]:
@@ -90,7 +93,7 @@ def fix_lines(bad: List[str]) -> List[str]:
     out = []
     for code in codes:
         if code in FIXES:
-            exact = exact_step(next(line for line in bad if line.startswith(code + " ")))
+            exact = exact_step(next(line for line in bad if line.startswith(code + " ") and SAYS_ITS_STEP not in line))
             out.append(f"Fix {code}: {FIXES[code][0]}. Next: {FIXES[code][1]}." + (f"\n  For the first: {exact}" if exact else ""))
     none = [c for c in codes if c not in FIXES]
     return out + ([f"No correcting step is written yet for: {', '.join(none)}"] if none else [])
@@ -98,4 +101,4 @@ def fix_lines(bad: List[str]) -> List[str]:
 
 def fixes_json(bad: List[str]) -> List[dict]:
     """The same fixes as data, with the exact command an AI runs."""
-    return [{"code": c, "why": FIXES[c][0], "next": FIXES[c][1], "command": exact_step(next(line for line in bad if line.startswith(c + " "))) or FIXES[c][2]} for c in fix_codes(bad) if c in FIXES]
+    return [{"code": c, "why": FIXES[c][0], "next": FIXES[c][1], "command": exact_step(next(line for line in bad if line.startswith(c + " ") and SAYS_ITS_STEP not in line)) or FIXES[c][2]} for c in fix_codes(bad) if c in FIXES]

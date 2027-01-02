@@ -75,7 +75,9 @@ def test_every_command_and_page_gives_the_one_answer_and_its_exit_code(shop, nam
             assert "plain is in use although" in said.lower(), (command, said)
     code, said = shop.esoi("check", "--write-docs")
     unsure = case.adopt and not case.sure and not case.in_use_fails
-    assert ("S10 " in said) == (case.adopt and not unsure), said
+    nothing_left = bool(case.gate) and case.in_use_fails and not case.adopt      # the one in use fails what must pass, and so does every other
+    assert ("S10 " in said) == (case.adopt and not unsure or nothing_left), said
+    assert not nothing_left or "nothing else measured here may replace it" in said and "shown to be better" not in said, said
     assert ("S10 greet-a-person: greet is ahead of the selected plain, but not by enough to expect the same on other cases. More cases would settle it" in shop.esoi("check", "--findings")[1]) == unsure
     page = (shop.root / "esoi" / "README.md").read_text(encoding="utf-8")
     for impl in ("plain", "greet"):

@@ -11,6 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import NOT_RIGHT
 from esoi.terminal_text import amount, figure
 from esoi.optimization.leaderboard import noted_standing, ranking, results_log, rival_decisions, stage_standings, switching_policy, way_in_use, ways_side_by_side
 from esoi.optimization.leaderboard.arm_kinds import guesses
@@ -125,6 +126,7 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
                 lines.append(f"| {ranked.index(row) + 1} | {impl_name(registry, sid, row['impl'])} | {result_cell(row)}{', may not be adopted' if row['impl'] in out else ''}{', a guess typed in' if row['impl'].split('@')[0] in typed else ''} | {cost_cell(row)} | "
                              f"{'selected' if row['impl'].split('@')[0] == picked else ''} |")
             lines += [line for impl, why in out.items() for line in ("", f"`{impl}` may not be adopted, whatever its result: {why}.{' It is in use all the same.' if impl.split('@')[0] == picked else ''}")]
+            lines += [line for row in shown(ranked, picked) if (kinds := [part for part in str(row.get("details") or "").split("; ") if part.startswith(NOT_RIGHT)]) for line in ("", f"`{row['impl']}`: {'; '.join(kinds).replace('=', ': ')}.")]
             eligible = {impl: row for impl, row in rows.items() if impl not in out}
             if sure := how_sure(view.config, sid, arms[0][0], eligible):
                 lines += ["", sure]

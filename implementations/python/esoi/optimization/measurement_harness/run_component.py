@@ -222,6 +222,8 @@ def record_run(run: Run, summary: Dict[str, Any], rows: list, parts: list) -> No
     config, component, circs, say = run.config, run.component, run.circs, run.say
     cases = run.cases[:len(rows)]
     record_result(summary, config)
+    if kept := summary.get("cases_not_kept"):
+        run.say(f"Note: {kept}. Commit them together with this result, or nobody can find later what was measured")
     say(f"Recorded in {config.results}, with {Path(config.per_case).name} and {Path(config.runs_log).name} beside it")
     if summary.get("stopped"):   # a stopped run is never evidence: no slice or per-case rows that a paired test or ranking would read
         return

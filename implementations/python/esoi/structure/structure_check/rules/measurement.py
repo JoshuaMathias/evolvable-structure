@@ -12,7 +12,9 @@ import re
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-from esoi.optimization.leaderboard import arm_selection, case_identity, decided, declared_choice, noted_by_hand, ranking, results_log, rival_decisions, switching_policy
+from esoi.structure.structure_check.correcting_steps import SAYS_ITS_STEP
+from esoi.optimization.leaderboard.selected_implementation import standing_override
+from esoi.optimization.leaderboard import gate_cases, arm_selection, case_identity, decided, declared_choice, noted_by_hand, ranking, results_log, rival_decisions, switching_policy
 from esoi.optimization.leaderboard import stage_standings
 from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.leaderboard.interface import incomparable_rivals, stale_rivals
@@ -214,15 +216,30 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
         if beaten and declared_choice.cannot_tell(config, comp, declared.compared.get(sel), declared.compared.get(declared.winner)):
             return []   # nobody can tell here whether these numbers are of this code; S20 says so
         if not beaten:
-            return []
+            return fails_what_must_pass(ctx, r, comp, sel, pooled[sel][-1])
         words = f"{declared_choice.replacement_words(declared, sel, chosen.get(comp))} ({declared.why})"
         return beaten_or_answered(ctx, r, comp, sel, beaten, words, declared_choice.unsure(declared, sel, chosen.get(comp)), [declared.compared.get(sel), declared.compared.get(declared.winner)])
     ahead = [d for d in rival_decisions.replacing(rival_decisions.decisions({i: rs[-1] for i, rs in pooled.items() if rs}, sel, config.evaluation, pooled, per_case, chosen.get(comp)))
              if not declared_choice.cannot_tell(config, comp, pooled[sel][-1], d.other)]
     if not ahead:
-        return []
+        return fails_what_must_pass(ctx, r, comp, sel, pooled[sel][-1])
     said = [d for d in ahead if not d.unsure] or ahead
     return beaten_or_answered(ctx, r, comp, sel, [d.rival for d in ahead], "; ".join(rival_decisions.standing_words(d, sel) for d in said), said[0].unsure, [pooled[sel][-1], *(d.other for d in said)])
+
+
+def fails_what_must_pass(ctx: Context, r: Dict[str, str], comp: str, sel: str, row: Dict[str, str]) -> List[str]:
+    """The finding that the one in use fails a case that must pass while no other is there to replace it: nothing measured here is good enough. Advice where a person chose it knowing that, or where the result is old."""
+    sid, failed = r["solution_id"], gate_cases.why_failed(row)
+    if not failed or ctx.waived("S10", f"{sid}:{sel}"):
+        return []
+    line = f"S10 {sid}: {sel} is in use and {failed}, and {SAYS_ITS_STEP}"
+    if stale_reason(ctx.config, comp, row, True):
+        ctx.advisory.append(f"{line}. Something changed since, so measure it again: `esoi run {comp} --impl {sel} --record`")
+        return []
+    if (held := standing_override(ctx.config, sid, sel)) and decided.ALTHOUGH + failed in (r.get("selected_by") or ""):
+        ctx.advisory.append(f"{line}. {held['by']} chose it knowing that: {held['why']}")
+        return []
+    return [f"{line}. Mend it and measure it again, or say why it stays: {decided.keep_command(sid, sel)}"]
 
 
 def beaten_or_answered(ctx: Context, r: Dict[str, str], comp: str, sel: str, better: List[str], words: str, unsure: bool, rows: List[Dict[str, str]]) -> List[str]:

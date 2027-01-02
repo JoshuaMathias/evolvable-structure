@@ -179,6 +179,83 @@ def test_as_many_examples_as_it_names_show_such_a_lead_eight_times_in_ten():
     assert 0.74 < shown / 400 < 0.86, (many, shown)
 
 
+RULES = """def first(text): return text != "missed"
+def second(text): return True
+"""
+ROWS = "text,bad\nhigh,True\nmissed,True\nfine,False\ngood,False\n"
+
+
+@pytest.fixture
+def rules(folder):
+    (folder.root / "sizes.py").write_text(RULES, encoding="utf-8")
+    (folder.root / "examples.csv").write_text(ROWS, encoding="utf-8")
+    folder.ask = lambda *more: folder.esoi("compare", "sizes.py:first", "sizes.py:second", "--cases", "examples.csv", "--expected", "bad", *more)
+    return folder
+
+
+def test_a_right_answer_that_may_never_be_missed_comes_before_the_count(rules):
+    said = rules.ask()[1]
+    assert "Both kinds count the same here" in said and "--never-miss" in said, said
+    code, said = rules.ask("--never-miss", "True", "--keep", "bad value")
+    assert code == 0 and "first may not be adopted, whatever its result: it is not right at missed" in said and "Only second gets every example right that has to be" in said, said
+    with open(rules.root / "examples.csv", "a", encoding="utf-8") as file:      # a new one needs no mark of its own
+        file.write("also missed,True\n")
+    rules.commit()
+    code, said = rules.esoi("run", "--stale")
+    assert code == 1 and "GATE FAILED: missed, by bad_value/first" in said, said
+    rules.esoi("check", "--write-docs")
+    assert "`first`: not right where bad is False: 2; not right where bad is True: 1." in (rules.root / "esoi/README.md").read_text(encoding="utf-8")
+    assert rules.ask("--never-miss", "Maybe")[0] == 2
+
+
+def test_a_decision_for_a_way_that_misses_what_must_be_right_says_so_and_check_does_too(rules):
+    rules.ask("--never-miss", "True", "--keep", "bad value")
+    with open(rules.root / "examples.csv", "a", encoding="utf-8") as file:
+        file.write("odd,True\n")
+    (rules.root / "sizes.py").write_text('def first(text): return text not in ("missed", "odd")\ndef second(text): return text != "odd"\n', encoding="utf-8")
+    rules.commit()
+    rules.esoi("run", "--stale", "--all")
+    rules.commit()
+    code, said = rules.esoi("check")      # neither is good enough, which is the worst case and not a quiet one
+    assert code == 1 and "S10 bad-value: first is in use and failed gate cases missed, odd, and nothing else measured here may replace it" in said, said
+    code, said = rules.esoi("override", "bad-value", "--implementation", "second", "--why", "misses fewer", "--by", "Ada", "--apply")
+    assert code == 0 and "Beware: second failed gate case odd" in said, said
+    assert "although it failed gate case odd" in (rules.root / "esoi/solutions.csv").read_text(encoding="utf-8")
+    assert rules.esoi("check")[0] == 0 and "Ada chose it knowing that: misses fewer" in rules.esoi("check", "--findings")[1]
+    (rules.root / "sizes.py").write_text('def first(text): return text != "missed"\ndef second(text): return text + "" != "odd"\n', encoding="utf-8")
+    said = rules.esoi("override", "bad-value", "--implementation", "first", "--why", "simpler", "--by", "Ada", "--apply")[1]
+    assert "nobody can show later what was chosen: commit them too" in said, said
+    said = rules.esoi("why", "bad-value")[1]
+    assert "Before that: Second, because: misses fewer" in said and "decided on these results: " in said and "[decided" not in said, said
+
+
+def test_a_result_says_when_its_commit_does_not_hold_its_cases(rules):
+    rules.ask("--keep", "bad value")
+    rules.commit()
+    with open(rules.root / "examples.csv", "a", encoding="utf-8") as file:
+        file.write("new,True\n")
+    said = rules.esoi("run", "--stale", "--all")[1]
+    assert "the cases have changes that are not in commit" in said and "examples.csv" in said, said
+    assert "the cases have changes that are not in commit" in (rules.root / "evaluation/components/results.csv").read_text(encoding="utf-8").splitlines()[-1]
+    rules.commit()
+    with open(rules.root / "examples.csv", "a", encoding="utf-8") as file:
+        file.write("newer,True\n")
+    rules.commit()
+    assert "not in commit" not in rules.esoi("run", "--stale", "--all")[1]
+
+
+def test_a_mark_on_a_case_does_not_change_the_case(rules):
+    from esoi.optimization.promote_the_winner import changed_cases
+    from esoi.structure.intent_registry import config as config_module
+    rules.ask("--keep", "bad value")
+    lines = ROWS.splitlines()
+    (rules.root / "examples.csv").write_text("\n".join([lines[0] + ",gate", *(line + (",yes" if "True" in line else ",") for line in lines[1:])]) + "\n", encoding="utf-8")
+    rules.commit()
+    rules.esoi("run", "--stale", "--all")
+    said = rules.esoi("select", "--promote", "--dry-run")[1]
+    assert "changed high" not in said and "taken out or changed" not in said, said
+
+
 def test_a_name_python_already_uses_is_refused_before_anything_is_written(folder):
     for name in ("sizes", "json"):
         code, said = folder.compare("--keep", name)
@@ -411,7 +488,7 @@ def test_an_answer_that_varies_and_equal_answers_are_said(ways, folder):
     ("text;size\ntiny;S\nmid;M\n", 0, "2      0      0"), ("text\tsize\ntiny\tS\nmid\tM\n", 0, "2      0      0"), (" text , size \ntiny, S\nmid,M\n", 0, "2      0      0"), ("text|size\ntiny|S\n", 2, "a comma, a semicolon and a tab can be read"),
     ("text,size,size\ntiny,S,M\n", 2, "two columns called size"), ("text,size\ntiny\nmid,M\n", 2, "a line without a cell for size: tiny"), ("text,size\ntiny,\nmid, \n", 2, "is empty in every line"), ("text,size\n", 2, "has no examples"), ("", 2, "has no column"),
     ("text,size,gate\ntiny,S,X\nmid,M,\n", 2, "examples.csv, example tiny: gate is 'X'. Write yes or no there"), ("text,size,heldout\ntiny,S,TRUE\nmid,M,maybe\n", 2, "example mid: heldout is 'maybe'"),
-    ("text,size,gate\ntiny,M, TRUE \nmid,M,No\n", 0, "it is not right at tiny, marked gate"),
+    ("text,size,gate\ntiny,M, TRUE \nmid,M,No\n", 0, "it is not right at tiny, which has to be right (marked gate"),
     ("text,size\ntiny,S\ntiny,S\nmid,M\n", 0, "1 line there repeats an earlier one (tiny (2)). Every line is counted."), ("text,size\ntiny,S\ntiny,M\nmid,M\n", 0, "tiny is there with two right answers, S and M"),
 ])
 def test_what_a_table_may_look_like(ways, folder, text, code, words):
@@ -479,7 +556,7 @@ def test_a_line_of_empty_cells_a_failed_gate_and_what_a_first_look_needs_are_sai
     (folder.root / "examples.csv").write_text("text,size,gate\na;b,a;b,yes\n,,\n" + "".join(f"t{n},t{n},\n" for n in range(5)) + ",,\n", encoding="utf-8")
     code, said = folder.compare("--input", "text", "--keep", "letters", functions=("sizes.py:bad", "sizes.py:good"))
     assert code == 0 and "2 lines there have only empty cells and are left out: line 3, 9." in said, said
-    assert "bad may not be adopted, whatever its result: it is not right at a,b, marked gate in examples.csv." in said      # the sign between the gate cases of a result
+    assert "bad may not be adopted, whatever its result: it is not right at a,b, which has to be right (marked gate in examples.csv)." in said      # the sign between the gate cases of a result
     assert "about 3 of 100 such files" in said and "good is ahead, but not by enough to expect the same on other cases" in said, said      # 6 to 0 is p=0.031, and the leaderboard asks 0.0304 of a first look
     assert "GATE FAILED: a,b" in folder.esoi("leaderboard")[1]
 

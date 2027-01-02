@@ -56,7 +56,7 @@ def changed_files(config: Config, sha: str, until: str = "") -> Optional[List[st
     """Tracked files of the measured code folders and the evaluation folder that differ from the working tree since ``sha``, a
     rename listed under both names; ``None`` when the commit is not known here."""
     found = once_per_snapshot(("changed files", str(config.root), sha, until), lambda: changed_files_of(config, sha, until))
-    return None if found is None else list(found)
+    return None if found is None else [path for path in found if not path.endswith(".pyc")]      # what Python writes by itself is nobody's change
 
 
 def changed_files_of(config: Config, sha: str, until: str) -> Optional[List[str]]:

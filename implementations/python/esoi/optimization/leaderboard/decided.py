@@ -79,6 +79,27 @@ def changed_since(config, registry, solution: Row, on: str, component: str, *pai
     return "the results have changed since: " + ", ".join(" ".join(told(row)[:2]) for row in new) if new else ""
 
 
+ALTHOUGH = "although it "      # what a decision passed over, knowingly
+
+
+def passes_over(config, registry, solution: Row, implementation: str) -> str:
+    """Why the metric doesn't allow the implementation that a person is about to choose (a case that must pass and fails, or a minimum), blank where it does or nothing is measured."""
+    from esoi.optimization.leaderboard.selected_implementation import same
+    found = (may_not_be_used(config, registry, solution, component, impl) for component, impl in measured(config, registry, solution["solution_id"])[1] if same(impl, implementation))
+    return next((why for why in found if why), "")
+
+
+def not_kept(config, registry, solution_id: str, implementation: str) -> str:
+    """What nobody could show later about the code that is chosen, because no commit holds it; blank where one does, or nothing measures it."""
+    from esoi.optimization.leaderboard.selected_implementation import same
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import current_sha
+    arm = next((one for one in measured(config, registry, solution_id)[1] if same(one[1], implementation)), None)
+    sha = current_sha(config, *arm) if arm else ""
+    if sha.startswith("unversioned:"):
+        return f"No commit holds what {implementation} is today, so nobody can show later what was chosen. To keep it: `git init`, then add and commit the files"
+    return f"{implementation} has changes that are not committed, so nobody can show later what was chosen: commit them too" if sha.endswith("-dirty") else ""
+
+
 def may_not_be_used(config, registry, solution: Row, component: str, current: str) -> str:
     """The gate case or the minimum that the one in use fails, blank when it passes."""
     from esoi.optimization.leaderboard import stage_standings

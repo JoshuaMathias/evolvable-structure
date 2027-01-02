@@ -26,6 +26,8 @@ DASHES = re.compile("[\u2010-\u2015\u2212]")
 MEANT = re.compile(r"[^\W_]|(?<=\d)[^\w\s](?=\d)|(?<![^\W\d_])-|-(?!\w)|[+<>=~±≤≥≠$€£¥]")      # what an answer means: letters, digits, what stands between two digits, and signs, but no hyphen that joins words
 WHICH_IS_IT = "If they are separate cases, give each line its own value in a column called id. If one example was copied, take the copies out"
 OTHERWISE = ", which is only written otherwise"
+NOT_RIGHT = "not right where"
+MARKS = ("gate", "heldout")      # columns that say what a case is for, and are never an input unless they are named
 NOT_INPUT = ("id", "gate", "heldout", "stratum")      # columns that say something about the case, unless a function asks for one by name
 
 
@@ -44,6 +46,7 @@ class Labels:
     expected: str
     given: Tuple[str, ...] = ()
     empty: Optional[float] = None
+    never_miss: str = ""      # the right answer that may never be missed: each of its cases must pass
     answers: Tuple[str, ...] = ()      # the columns that hold answers given before, which are compared like a function's
     left_out: List[int] = field(default_factory=list, compare=False)      # the lines with only empty cells, once the cases are read
 
@@ -65,16 +68,19 @@ class Labels:
         for row in rows:
             if short := next((c for c in (self.expected, *self.given) if row[c] is None), ""):
                 raise SetupError(f"{self.path.name} has a line without a cell for {short}: {', '.join(v for v in row.values() if v)}. Leave the cell empty, with its separator, if no answer is right")
-            inputs = {c: row[c] or "" for c in columns if c != self.expected and c not in self.answers}
+            inputs = {c: row[c] or "" for c in columns if c != self.expected and c not in self.answers and (c not in MARKS or c in self.given)}
             expect, asked = as_text(row[self.expected]), self.shown(list(inputs))
             name = row.get("id") or " | ".join(inputs[c] for c in asked) or "(nothing)"
-            marks = {column: column not in self.given and marked(row, column, f"{self.path.name}, example {name}") for column in ("gate", "heldout")}
+            marks = {column: column not in self.given and marked(row, column, f"{self.path.name}, example {name}") for column in MARKS}
+            marks["gate"] = marks["gate"] or bool(self.never_miss) and judge(self.never_miss, expect) == RIGHT
             if marks["gate"]:      # a result lists the gate cases that failed with this sign between them
                 name = name.replace(gate_cases.SEPARATOR, ",")
             seen[name] = seen.get(name, 0) + 1
             same = (row.get("id"), *(inputs[c] for c in asked), expect)
             out.append({"id": name if seen[name] == 1 else f"{name} ({seen[name]})", "args": inputs, "expect": expect, **marks, "repeats": same in met, **({"answers": {c: row[c] or "" for c in self.answers}} if self.answers else {})})
             met.add(same)
+        if self.never_miss and not any(judge(self.never_miss, case["expect"]) == RIGHT for case in out):
+            raise SetupError(f"No line of {self.path.name} has {self.never_miss} in the column {self.expected}, so there is nothing that --never-miss could hold to")
         if not any(case["expect"] for case in out):
             raise SetupError(f"The column {self.expected} is empty in every line of {self.path.name}, so there is no right answer to compare with")
         return out
@@ -226,9 +232,9 @@ def almost(answer: str, expect: str) -> bool:
     return bool(one) and one == other
 
 
-def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] = None, given: Tuple[str, ...] = ()) -> Tuple[Callable, Callable, Callable, Callable]:
+def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] = None, given: Tuple[str, ...] = (), never_miss: str = "") -> Tuple[Callable, Callable, Callable, Callable]:
     """``load_cases, score_case, adapt, aggregate`` for the ``score.py`` of a component, whose ``__file__`` is ``score_file`` and from whose folder ``cases`` is found."""
-    labels = Labels(Path(os.path.normpath(Path(score_file).parent / cases)), expected, given, empty)
+    labels = Labels(Path(os.path.normpath(Path(score_file).parent / cases)), expected, given, empty, never_miss)
 
     def load_cases() -> List[Dict[str, Any]]:
         from esoi.optimization.measurement_harness.run_errors import SetupError
@@ -265,6 +271,12 @@ def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] 
         said = [str(row.get("note") or "").partition(":")[0] for row in rows]
         failed = sum(one.startswith("raised ") for one in said)
         otherwise = sum(str(row.get("note") or "").endswith(OTHERWISE) for row in rows)
-        return {**{outcome: said.count(outcome) for outcome in (RIGHT, WRONG, EMPTY)}, **({FAILED: failed} if failed else {}), **({"wrong only as it is written": otherwise} if otherwise else {})}
+        return {**{outcome: said.count(outcome) for outcome in (RIGHT, WRONG, EMPTY)}, **({FAILED: failed} if failed else {}), **({"wrong only as it is written": otherwise} if otherwise else {}), **by_kind(rows)}
+
+    def by_kind(rows: List[Dict[str, Any]]) -> Dict[str, int]:
+        """How many were not right of each right answer, where there are only a few: a missed fault and a false alarm are one failed case each, and not the same."""
+        asked = {case["id"]: case["expect"] for case in labels.cases()}
+        kinds = sorted({said for said in asked.values() if said})
+        return {f"{NOT_RIGHT} {labels.expected} is {kind}": sum(asked.get(str(row.get("id"))) == kind and not row["ok"] for row in rows) for kind in kinds} if 1 < len(kinds) <= 3 else {}
 
     return load_cases, score_case, adapt, aggregate

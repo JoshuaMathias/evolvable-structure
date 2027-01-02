@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import datetime
 import io
+import subprocess
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -30,6 +31,9 @@ def record_result(summary: Dict[str, Any], config: Config, date: Optional[str] =
     row = dict(summary, date=date or datetime.date.today().isoformat(),
                cost_usd=summary.get("cost_of_part", run_cost(config, summary, model)),
                git_sha=current_sha(config, summary.get("component", ""), summary.get("impl", "")), model=model, cases_sha=cases_now(config, comp))
+    if not row["git_sha"].startswith("unversioned:") and (files := uncommitted_cases(config, comp)):
+        summary["cases_not_kept"] = f"{NOT_IN_COMMIT} {row['git_sha']}: {', '.join(files)}"
+        row["details"] = "; ".join(part for part in (str(row.get("details") or ""), summary["cases_not_kept"]) if part)
     target = Path(path) if path else config.results_path
     wanted = bool(external_code_paths(config))
     if wanted:
@@ -40,6 +44,26 @@ def record_result(summary: Dict[str, Any], config: Config, date: Optional[str] =
         row[applied_way.COLUMN] = applied_way.noted(config, comp, row)
     append_row(target, row, wanted, [c for c in ("code_fingerprint", "scorer_fingerprint", applied_way.COLUMN, "builds_on", "shares", "stopped", "score_basis", "slowest_case") + gate_cases.COLUMNS if row.get(c)])
     return row
+
+
+NOT_IN_COMMIT = "the cases have changes that are not in commit"
+
+
+def uncommitted_cases(config: Config, component: str) -> List[str]:
+    """The files that the cases of a component are read from and that no commit holds as they are, so that a result never names a commit in which its cases can't be found without saying so."""
+    from esoi.optimization.leaderboard.case_identity import cases_files
+    from esoi.optimization.measurement_harness.case_loading import load_cases
+    from esoi.optimization.measurement_harness.seen_inputs import watching
+    with watching() as seen:
+        load_cases(component, config)
+    root = config.root.resolve()
+    read = {p.resolve() for p in [*map(Path, seen.read), *cases_files(component, config.evaluation)] if p.suffix not in (".py", ".pyc") and p.is_file()}
+    asked = sorted(p.relative_to(root).as_posix() for p in read if p.is_relative_to(root) and "__pycache__" not in p.parts)
+    if not asked:
+        return []
+    changed = subprocess.run(["git", "status", "--porcelain", "-z", "--no-renames", "--", *asked], cwd=root, capture_output=True, text=True).stdout.split("\0")
+    top = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=root, capture_output=True, text=True).stdout.strip() or root).resolve()
+    return sorted({(top / line[3:]).relative_to(root).as_posix() for line in changed if line and (top / line[3:]).is_relative_to(root)})
 
 
 def append_row(target: Path, row: Dict[str, Any], with_code_shas: bool, extra: List[str] = ()) -> None:

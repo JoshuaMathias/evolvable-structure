@@ -185,6 +185,8 @@ def run_arm(arm: StaleArm, why: str, policy: RerunPolicy, say: Callable[[str], N
     policy.ran[(comp, impl)] = summary
     before = f", {result_words(arm.row)} before" if arm.row and result_words(arm.row) != result_words(summary) else ""
     say(f"{comp}/{impl}: run" + (f" ({' '.join(flags)})" if flags else "") + (" and recorded" if record else ", not recorded (its code has changes that are not committed)") + f": {result_words(summary)}{before}")
+    if kept := summary.get("cases_not_kept"):
+        say(f"  {kept}. Commit them together with the result")
     return "ran"
 
 

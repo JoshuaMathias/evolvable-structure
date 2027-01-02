@@ -177,7 +177,7 @@ def doubts(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
             at = way.outcomes.index(FAILED)
             lines.append(f"{way.name} raises an error at {failed} of {len(cases)}, which are not counted as wrong but as errors. The first, at {brief(cases[at]['id'])}: {way.answers[at]}")
         if stopped := [case["id"] for case, outcome in zip(cases, way.outcomes) if case["gate"] and outcome != RIGHT]:
-            lines.append(f"{way.name} may not be adopted, whatever its result: it is not right at {brief(stopped[0])}{f' and {len(stopped) - 1} more' if stopped[1:] else ''}, marked gate in {labels.path.name}.")
+            lines.append(f"{way.name} may not be adopted, whatever its result: it is not right at {brief(stopped[0])}{f' and {len(stopped) - 1} more' if stopped[1:] else ''}, which has to be right ({f'--never-miss {quoted(labels.never_miss)}' if labels.never_miss else f'marked gate in {labels.path.name}'}).")
         near = [at for at, outcome in enumerate(way.outcomes) if outcome == WRONG and almost(way.answers[at], cases[at]["expect"])]
         if near:
             lines.append(f"{way.name} gives {amount(len(near), 'answer')} that {'is' if len(near) == 1 else 'are'} counted as wrong and only written otherwise, such as {brief(way.answers[near[0]])} for {brief(cases[near[0]]['expect'])}.")
@@ -316,6 +316,8 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     expected = sorted({case["expect"] for case in cases if case["expect"]})
     if 1 < len(expected) <= FEW and any(said for _, said in wrong):      # a wrong yes and a wrong no can cost very different things
         lines += ["", *table([[f"wrong where {labels.expected} is", *map(brief, expected)], *([way.name, *(str(said.count(one)) for one in expected)] for way, said in wrong)], range(1, FEW + 1))]
+        if len(ways) > 1 and not labels.never_miss and not any(case["gate"] for case in cases) and len({tuple(said.count(one) for one in expected) for _, said in wrong}) > 1:
+            lines.append(f"  Both kinds count the same here. If one is far worse, say which right answer may never be missed, such as --never-miss {quoted(expected[-1])}")
     if len(ways) > 1 and (alike := sum(all(way.outcomes[at] == WRONG for way in ways) for at in range(len(cases)))):
         lines += ["", f"{'Both' if len(ways) == 2 else 'All'} are wrong on {'the same line' if alike == 1 else f'the same {alike} lines'}."]
     if said := doubts(ways, labels, cases):
@@ -328,6 +330,10 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     if comparable:
         for other, lead, single in zip(ways[1:], leads(ways, labels), leads([once(way, cases) for way in ways], labels)):
             lines += ["", how_sure(ways[0], other, labels, cases, lead, single, len(ways), off_by((ways[0], other), labels, cases))]
+        held = [way for way in ways if all(outcome == RIGHT for case, outcome in zip(cases, way.outcomes) if case["gate"])]
+        if len(ways) > 1 and len(held) < len(ways):
+            lines += ["", f"{'Only ' if len(held) == 1 else ''}{' and '.join(way.name for way in held)} {'gets' if len(held) == 1 else 'get'} every example right that has to be, and that comes before the count." if held else
+                      "None of them gets every example right that has to be, so none may be adopted as it is."]
         for way in ways:
             if not off and not matched(way, cases) and not never_alike(way, cases):
                 lines += ["", f"{way.name} never gives an expected answer. See whether it writes them as {labels.expected} does: {example_of(way, cases, labels)}."]
@@ -363,7 +369,7 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
     names = [newsolution.slug(w.name.replace(".py:", " ")) for w in ways]
     if len(set(names)) < len(ways):
         raise SetupError("Two of the functions would get one name here, so they can't be kept as two ways: rename one")
-    options = (f", empty={labels.empty:g}" if labels.empty is not None else "") + (f", given={labels.given!r}" if labels.given else "")
+    options = (f", empty={labels.empty:g}" if labels.empty is not None else "") + (f", given={labels.given!r}" if labels.given else "") + (f", never_miss={json.dumps(labels.never_miss, ensure_ascii=False)}" if labels.never_miss else "")
     folder.mkdir(parents=True)
     score = folder / "score.py"
     score.write_text(SCORE.format(title=newsolution.declarations.title(sid), cases=json.dumps(Path(os.path.relpath(labels.path.resolve(), folder.resolve())).as_posix(), ensure_ascii=False), expected=json.dumps(labels.expected, ensure_ascii=False), options=options,
@@ -420,12 +426,12 @@ def place_of(way: Way, config) -> str:
     return f"{file.relative_to(config.root.resolve()).as_posix()}:{function}" if file.is_relative_to(config.root.resolve()) else ""
 
 
-def run_cli(functions: List[str], cases: str, expected: str, given: str = "", empty: Optional[float] = None, name: str = "", say: Callable[[str], None] = print) -> int:
+def run_cli(functions: List[str], cases: str, expected: str, given: str = "", empty: Optional[float] = None, name: str = "", say: Callable[[str], None] = print, never_miss: str = "") -> int:
     """``esoi compare FILE.py:FUNCTION ... --cases FILE.csv --expected COLUMN``. 0 when the comparison was made, whatever it says; 2 when it could not be."""
     sys.dont_write_bytecode = True      # not even a __pycache__ is left in the person's folder
     if empty is not None and not 0 <= empty < 1:
         raise SetupError(f"--empty is what an empty answer is worth between a wrong one (0) and a right one (1), not {empty:g}")
-    labels = Labels(Path(cases), expected, tuple(c.strip() for c in given.split(",") if c.strip()), empty)
+    labels = Labels(Path(cases), expected, tuple(c.strip() for c in given.split(",") if c.strip()), empty, never_miss)
     labels = dataclasses.replace(labels, answers=columns_among(functions, labels))
     if name and labels.answers:
         raise SetupError("Answers that stand in the table need no keeping, because comparing them calls nothing: add a line, and run the same command without --keep again")

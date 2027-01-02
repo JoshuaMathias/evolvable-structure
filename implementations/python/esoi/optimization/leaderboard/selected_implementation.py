@@ -24,6 +24,12 @@ def code_names(config, solution_id: str) -> List[str]:
         return []
 
 
+def without_results(why: str) -> str:
+    """The reason of a recorded choice as it was given, without the results it was decided on, which stand behind it in brackets."""
+    from esoi.optimization.leaderboard.decided import NONE_YET, ON
+    return re.sub(rf" \[(?:{re.escape(ON)}[^\]]*|{re.escape(NONE_YET)})\]$", "", why.strip())
+
+
 def choices_made(items: List[Any]) -> Dict[str, List[Dict[str, str]]]:
     """``{solution: [{id, by, why, on, lifted}, ...]}``: every recorded override, the oldest first."""
     from esoi.understanding.solution_consideration import knowledge
@@ -36,7 +42,7 @@ def choices_made(items: List[Any]) -> Dict[str, List[Dict[str, str]]]:
             for one in found.get(lifted.group(1), [])[-1:]:
                 one["lifted"] = "yes"
         elif named := re.match(r"owner override on (\S+): .*?selected (\S+?)(?: over (?:the metric choice|\S+?))?: (.*)", body):
-            found.setdefault(named.group(1), []).append({"id": named.group(2), "by": str(item.get("perspective", "")).strip(), "why": named.group(3).strip(), "on": str(item.get("recorded", "")), "lifted": ""})
+            found.setdefault(named.group(1), []).append({"id": named.group(2), "by": str(item.get("perspective", "")).strip(), "why": without_results(named.group(3)), "rests": named.group(3).strip()[len(without_results(named.group(3))):].strip(" []"), "on": str(item.get("recorded", "")), "lifted": ""})
     return found
 
 
@@ -69,7 +75,7 @@ def differing(config, items: Optional[List[Any]] = None) -> Dict[str, Dict[str, 
             others.pop(lifted.group(1), None)
         elif found:
             what, sid, chosen, why = found.groups()
-            said = {"id": chosen, "by": by, "why": why.strip()}
+            said = {"id": chosen, "by": by, "why": without_results(why)}
             if what == DIFFERS:
                 others.setdefault(sid, {})[by.casefold()] = said
                 continue
