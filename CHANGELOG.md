@@ -4,6 +4,16 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.32.0 (2027-01-01)
+
+- **Mended: an alarm about a drop could go quiet while the code was still worse.** Measuring the worse code a second time hid it from `esoi leaderboard --strict --no-drop`, and so did losing a little at a time. A drop is now shown until it is made good, or until somebody decides to stay with that result (`esoi override`).
+- **`esoi run --stale` ends with 1 when the one in use dropped by more than chance explains.** It printed "26/40, 40/40 before" and ended with 0. A smaller drop is named, with the command that fails on it. If a job of yours runs this command alone, it can now fail where it passed before.
+- **Mended: a project of one file failed its own check.** `esoi new metric` wrote a path that matches nothing into `components.csv`. It now writes the files that `code_paths` names.
+- **`esoi compare` takes an answer of several parts:** `--expected street,number,postcode`, for a function that gives back a dict, an object or a tuple. It also shows how often each part was right.
+- **`--keep` puts the better one in use** when one is shown to be better, and says so. It used to take the one named first, without saying why.
+- **Mended: a result could be called changed in a shallow clone** when the compiled files that Python writes (`.pyc`) were committed. They no longer count as code.
+- **Mended: an empty file of cases** was recorded as a result by `esoi run`, and `esoi leaderboard` then broke off with an error. Now nothing is measured, and it says why.
+
 ## 0.31.0 (2027-01-01)
 
 - **Mended: a result was called current although its cases had changed.** Where `score.py` reads the cases itself with a `load_cases()`, and the `cases.json` of a new project still lay beside it, ESOI watched that example. It now watches what is read. Such results count as old once: `esoi run --stale` measures them again.

@@ -221,6 +221,25 @@ def gates_in_use(policy: RerunPolicy, latest: Dict[str, Dict[str, Dict[str, str]
     return len(broken)
 
 
+def drops_in_use(config: Config, policy: RerunPolicy, registry: Any, say: Callable[[str], None]) -> int:
+    """How many selected arms that ran now score lower than they did on the same cases by more than chance, each said; a smaller drop is said too, with what fails on it."""
+    from esoi.optimization.leaderboard import arm_selection, decided, results_log, score_drop
+    from esoi.optimization.leaderboard.scorer_history import with_scorers
+    if not policy.ran:
+        return 0
+    history, per_case, count = with_scorers(config, results_log.all_results(config.results_path)), results_log.per_case_rows(config), 0
+    for solution in registry.solutions:
+        comp, impl = arm_selection.selected_arm(config, solution, "", registry)
+        found = score_drop.dropped(history.get(comp, {}), impl, per_case) if (comp, impl) in policy.ran else None
+        if found is None or score_drop.accepted(config, solution, found):
+            continue
+        count += found.beyond_chance
+        say(f"{'DROPPED' if found.beyond_chance else 'Lower'}: {comp}/{impl}, which is in use. {found.text()}. " + (
+            f"Exit code 1. To stay with it as it is now: {decided.keep_command(solution['solution_id'], impl)}" if found.beyond_chance else
+            "This command lets it pass. `esoi leaderboard --no-drop` ends with 1 on any drop, and a case marked `gate` has to pass every time"))
+    return count
+
+
 def waiting_label(why: str) -> str:
     """How a stale row that is not re-run is described: the changed code, or the stale reason."""
     prefix = "the measured code changed since"
@@ -291,4 +310,5 @@ def rerun_stale(config: Config, say: Callable[[str], None] = print, record: bool
         ran = ran or outcome == "ran"
     say_left_over(left, skipped, policy, say)
     broken = 0 if plan else gates_in_use(policy, latest, [(a.comp, a.impl) for a, _, _ in judged if a.is_selected], say)
-    return 1 if failed or broken else 0
+    fell = 0 if plan or not record else drops_in_use(config, policy, registry, say)
+    return 1 if failed or broken or fell else 0

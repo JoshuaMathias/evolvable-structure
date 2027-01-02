@@ -59,7 +59,7 @@ from esoi.optimization.measurement_harness.record_slices import record_slices
 from esoi.optimization.measurement_harness.run_arguments import Target, build_parser, failed_case_names
 from esoi.optimization.measurement_harness.run_cases import Tools, run_cases
 from esoi.optimization.measurement_harness.resource_metering.interface import case_costs, run_cost
-from esoi.optimization.measurement_harness.run_errors import RunError
+from esoi.optimization.measurement_harness.run_errors import NoCases, RunError
 from esoi.optimization.when_metrics_are_run.interface import SIMULATED_MODEL, declared_live, declares_simulated, impl_path, run_guards, run_log, tier_plan
 from esoi.optimization.measurement_harness import foundation_parts
 from esoi.runtime.implementation_selection import variants
@@ -281,6 +281,8 @@ def open_run(component: str, argv: List[str], config: Config, say: Callable[[str
     args = build_parser(component).parse_args(argv)
     written_reasons(args)    # a mistyped flag is said before anything is decided or read
     cases = load_cases(component, config)
+    if not cases:
+        raise NoCases(f"{component} has no cases: what they are read from is empty. Nothing was measured")
     try:
         circs = circumstances.for_component(config, component)   # an unreadable circumstance fails here, before any model call
         circumstances.check_fields(circs, cases)

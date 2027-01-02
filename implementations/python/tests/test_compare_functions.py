@@ -355,6 +355,46 @@ def test_cases_that_belong_together_count_as_one_for_how_sure_it_is(folder):
     assert ask("--together", "week")[0] == 2
 
 
+PARTS = """import re
+from typing import NamedTuple
+def by_pattern(typed):
+    found = re.match(r"(.+) (\\d+\\w?)$", typed)
+    return {"street": found[1], "number": found[2]} if found else None
+class Split(NamedTuple):
+    street: str
+    number: str
+def by_words(typed):
+    words = typed.split()
+    number = next(word for word in words if word[0].isdigit())
+    return Split(" ".join(word for word in words if word != number), number.rstrip("c"))
+def as_pair(typed):
+    return tuple(by_words(typed))
+"""
+
+
+def test_an_answer_of_several_columns_is_compared_part_by_part(folder):
+    (folder.root / "sizes.py").write_text(PARTS, encoding="utf-8")
+    (folder.root / "examples.csv").write_text("typed,street,number\n" + "".join(f"{n}a Mill Lane,Mill Lane,{n}a\n" for n in range(9)) + "Mill Lane 4c,Mill Lane,4c\n", encoding="utf-8")
+    ask = lambda first, *more, expected="street,number": folder.esoi("compare", first, "sizes.py:by_words", "--cases", "examples.csv", "--expected", expected, *more)      # noqa: E731
+    code, said = ask("sizes.py:by_pattern")
+    lines = [line.split() for line in said.splitlines()]
+    assert code == 0 and ["by_pattern", "1", "0", "9"] in lines and ["by_words", "9", "1", "0"] in lines and ["right", "in", "street", "number"] in lines and ["by_words", "10", "9"] in lines and "Mill Lane | 4c" in said, said
+    assert "give the same answer to every one" in ask("sizes.py:as_pair")[1]
+    assert ask("sizes.py:by_pattern", expected="street,house")[0] == 2
+    code, said = ask("sizes.py:by_pattern", "--keep", "split an address")
+    assert code == 0 and "with by_words as the one in use, because it is better" in said and "if that is by_pattern, change it there" in said, said
+    assert "number wrong" in (folder.root / "evaluation/components/runs.csv").read_text(encoding="utf-8")
+    folder.commit()
+    (folder.root / "sizes.py").write_text(PARTS.replace('rstrip("c")', 'rstrip("abc")'), encoding="utf-8")
+    folder.commit()
+    code, said = folder.esoi("run", "--stale", "--all")
+    assert code == 1 and "DROPPED: split_an_address/by-words" in said and "from 9/10 to 0/10" in said, said
+
+
+def test_who_is_kept_as_the_one_in_use_when_none_is_shown_better(folder):
+    assert "with by_word as the one in use, because it was named first" in folder.compare("--keep", "size from text")[1]
+
+
 def test_a_name_python_already_uses_is_refused_before_anything_is_written(folder):
     for name in ("sizes", "json"):
         code, said = folder.compare("--keep", name)
@@ -623,9 +663,17 @@ def one_sided(folder, extra=""):
     (folder.root / "examples.csv").write_text("text,size\n" + "".join(f"t{n},t{n}\n" for n in range(9)) + extra, encoding="utf-8")
 
 
+def kept_with_the_worse_in_use(folder):
+    """A project where the worse of two ways runs, as after a better one was added to it."""
+    code, said = folder.compare("--keep", "letters", functions=("select.py:bad", "select.py:good"))
+    assert code == 0 and "with good as the one in use, because it is better" in said, said
+    assert folder.esoi("specs", "set", "letters", "selected", "bad", "--by", "person")[0] == 0
+    folder.esoi("readmes")
+
+
 def test_the_page_shows_the_comparison_at_once_and_what_was_adopted_without_a_further_command(folder):
     one_sided(folder)
-    assert folder.compare("--keep", "letters", functions=("select.py:bad", "select.py:good"))[0] == 0      # and a file called as a module of Python is no obstacle
+    kept_with_the_worse_in_use(folder)      # and a file called as a module of Python is no obstacle
 
     def page():
         return (folder.root / "esoi" / "README.md").read_text(encoding="utf-8")
@@ -640,7 +688,7 @@ def test_the_page_shows_the_comparison_at_once_and_what_was_adopted_without_a_fu
 def test_before_a_commit_the_check_and_the_promotion_say_the_same(folder):
     one_sided(folder)
     folder.commit()
-    assert folder.compare("--keep", "letters", functions=("select.py:bad", "select.py:good"))[0] == 0
+    kept_with_the_worse_in_use(folder)
     code, said = folder.esoi("check", "--findings")
     assert code == 0 and "S10 letters: good beats the selected bad. A result does not count yet (" in said and "Commit the code, then `esoi run --stale`, then `esoi select --promote`" in said, said
     assert "Not promoted: a result does not count (" in folder.esoi("select", "--promote")[1]
@@ -672,7 +720,7 @@ def test_an_error_at_one_example_leaves_the_others_their_score(folder):
 def test_a_decision_with_a_name_and_a_reason_answers_the_finding_until_the_results_change(folder):
     one_sided(folder)
     folder.commit()
-    folder.compare("--keep", "letters", functions=("select.py:bad", "select.py:good"))
+    kept_with_the_worse_in_use(folder)
     folder.commit()
     folder.esoi("run", "--stale")
     said_by_all = [("check",), ("leaderboard", "--strict"), ("select", "--promote", "--dry-run")]

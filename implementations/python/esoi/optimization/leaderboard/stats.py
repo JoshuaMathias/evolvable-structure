@@ -49,6 +49,8 @@ CONFIDENCE = 1 - ALPHA   # the level of every interval in the library (95 percen
 
 def interval_shown(passed: int, cases: int) -> str:
     """``0.38 to 0.96``, with as many decimals as it takes to show an interval that holds its own rate."""
+    if not cases:      # a result that an earlier version recorded with nothing to measure
+        return "anything"
     low, high = wilson_interval(passed, cases)
     places = next((n for n in range(2, 7) if round(low, n) < round(high, n) and round(low, n) <= passed / cases <= round(high, n)), 7)
     return f"{low:.{places}f} to {high:.{places}f}"

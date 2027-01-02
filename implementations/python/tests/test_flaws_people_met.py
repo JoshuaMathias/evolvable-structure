@@ -1,6 +1,9 @@
 """What people met who tried ESOI for a task of their own, tried again as they did it. Each test is the `recheck` of the finding it is named after (`evaluation/components/would_they_use_it/rounds/`)."""
 import datetime
+import os
 import shlex
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -272,3 +275,29 @@ def test_nadira_f_every_count_is_said_to_be_read_the_same_way(sell):
     sell("attest earn-per-hour 'Market stall' --result 3/12 --higher-is-better --each-separate")
     said = sell("attest earn-per-hour 'Orders for parties' --result 5/40 --each-separate")
     assert "5/40 is 40 separate answers, as noted, and 1 other result in the same way" in said, said
+
+
+def test_a_project_of_one_file_passes_its_own_check_and_an_empty_case_file_is_no_result(tmp_path):
+    def esoi(*args):
+        done = subprocess.run([sys.executable, "-m", "esoi", *args], cwd=tmp_path, capture_output=True, text=True, env={**os.environ, "CLAUDECODE": ""})
+        return done.returncode, done.stdout + done.stderr
+    (tmp_path / "split.py").write_text('from esoi import implementation, solution\n\n\n@solution("split-it")\ndef split(typed: str) -> str:\n    """Split a text."""\n\n\n'
+                                       '@implementation("split-it", name="by-words")\ndef by_words(typed):\n    return typed.split()[0]\n', encoding="utf-8")
+    subprocess.run(["git", "init", "-q", "."], cwd=tmp_path, check=True)
+    assert esoi("init")[0] == 0
+    (tmp_path / "esoi.toml").write_text('code_paths = ["split.py"]\n' + (tmp_path / "esoi.toml").read_text(encoding="utf-8"), encoding="utf-8")
+    esoi("intent", "add", "right-door", "--vision", "Every parcel goes to the right door", "--by", "ai", "--apply")
+    esoi("specs", "sync")
+    assert esoi("new", "metric", "split-it", "Share split right", "--apply")[0] == 0
+    subprocess.run(["git", "add", "-A"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "-c", "user.name=a", "-c", "user.email=a@b.c", "commit", "-qm", "x"], cwd=tmp_path, check=True)
+    assert "package,core,split.py" in (tmp_path / "esoi/components.csv").read_text(encoding="utf-8")
+    code, said = esoi("check")
+    assert code == 0, said
+    esoi("run", "--stale", "--all")
+    with open(tmp_path / "evaluation/components/split_it/score.py", "a", encoding="utf-8") as file:
+        file.write("\n\ndef load_cases():\n    return []\n")
+    code, said = esoi("run", "--stale", "--all")
+    assert code == 1 and "has no cases" in said and "Traceback" not in said, said
+    code, said = esoi("leaderboard")
+    assert code == 0 and "Traceback" not in said, said

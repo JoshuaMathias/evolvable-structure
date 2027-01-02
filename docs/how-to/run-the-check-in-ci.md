@@ -79,4 +79,4 @@ esoi affects --tests --since origin/main | xargs -r python -m pytest -q    # the
 - `fetch-depth: 0` gives `esoi hygiene --history` the full history it needs. Without it, a recorded result whose commit is missing can only be compared by the fingerprint it stores; an older result
   without one is reported as not comparable, and `esoi leaderboard --strict` fails on it.
 - `esoi leaderboard --strict` also shows when the selected implementation scores lower than before on the same cases, and fails when chance doesn't explain the drop (a two-sided exact test, 5%). For a metric that gives the same number
-  every time, add `--no-drop`: then any drop fails. A metric that a model judges moves by itself, so leave `--no-drop` out there.
+  every time, add `--no-drop`: then any drop fails, until it is made good or somebody decides to stay with it (`esoi override`). `esoi run --stale --all` by itself also fails on a drop that chance doesn't explain, and names a smaller one. A metric that a model judges moves by itself, so leave `--no-drop` out there.

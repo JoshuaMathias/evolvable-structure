@@ -12,7 +12,7 @@ The same specifications (problems, ideals, solutions, implementations, metrics) 
 
 ESOI doesn't check whether what you write down is true: that stays with you.
 
-**Tested so far with people played by AI**, each with a task of their own. **Who got something to go on with:** those who had one choice to make and used the paper pages, such as a journalist with five stories, a nurse in a new country and four others ([an example like the nurse's](docs/how-to/apply-by-hand.md#an-example-from-a-life)). **Whom not:** those who used the program. All six stopped, five after a serious flaw, and AI agents wrote no better programs with it. Six more have tried its command `esoi compare` since. Each got the comparison they came for, and five of them met a serious flaw on the way, each mended in the next release ([what changed](CHANGELOG.md)). The paper pages don't need it.
+**Tested so far with people played by AI**, each with a task of their own. **Who got something to go on with:** those who had one choice to make and used the paper pages, such as a journalist with five stories, a nurse in a new country and four others ([an example like the nurse's](docs/how-to/apply-by-hand.md#an-example-from-a-life)). **Whom not:** those who used the program. All six stopped, five after a serious flaw, and AI agents wrote no better programs with it. Eight more have tried its command `esoi compare` since. Each got the comparison they came for, and six of them met a serious flaw on the way, each mended in the next release ([what changed](CHANGELOG.md)). The paper pages don't need it.
 
 **Start where you are:**
 
@@ -59,7 +59,7 @@ pip install esoi
 esoi compare wards.py:by_rules wards.py:by_closest --cases labelled.csv --expected ward
 ```
 
-`wards.py` and `labelled.csv` are your own files, `ward` the column with the right answer. Each function gets text, as the table has it, and gives back a text, a number, or true or false; that is right or wrong. For other inputs, or an amount such as a length, start a project. `--keep NAME` adds the comparison to a project, to run again when you add an example. Each function is called once for each example; answers that cost money go into the table instead, and [their columns are compared](docs/how-to/apply-with-tools.md), which calls nothing.
+`wards.py` and `labelled.csv` are your own files, `ward` the column with the right answer. Each function gets text, as the table has it, and gives back a text, a number, or true or false; that is right or wrong. An answer of several parts has a column for each: `--expected street,number,postcode`. For other inputs, or an amount such as a length, start a project. `--keep NAME` adds the comparison to a project, to run again when you add an example. Each function is called once for each example; answers that cost money go into the table instead, and [their columns are compared](docs/how-to/apply-with-tools.md), which calls nothing.
 
 Start a project with a small example to run and change, in a new folder:
 

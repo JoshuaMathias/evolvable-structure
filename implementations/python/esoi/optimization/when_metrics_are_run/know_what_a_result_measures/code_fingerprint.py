@@ -36,7 +36,7 @@ def tracked(config: Config) -> List[str]:
         found = git_lines(config.root, "ls-files", "-z", "--", *measured_paths(config))
         if ownership_index.data_patterns(config):
             found += [p for p in git_lines(config.root, "ls-files", "-z") if ownership_index.data_of(config, p)]
-        return sorted(set(found))
+        return sorted({p for p in found if not p.endswith(".pyc")})      # what Python keeps of a file it imported is no code, also where somebody committed it
     return once_per_snapshot(("tracked files", str(config.root)), listed)
 
 

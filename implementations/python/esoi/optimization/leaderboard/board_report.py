@@ -21,6 +21,7 @@ from esoi.runtime.implementation_selection.variants import base_of
 from esoi.optimization.leaderboard import gate_cases, noted_by_hand, noted_standing
 from esoi.optimization.leaderboard.arm_kinds import arm_kind, guesses, invariant_reason
 from esoi.optimization.leaderboard.held_out_parts import held_out_gap
+from esoi.optimization.leaderboard.decided import keep_command
 from esoi.optimization.leaderboard.declared_choice import declared_decision, rating_offer, replacement_words, unsure
 from esoi.optimization.leaderboard.arm_selection import selected_impls
 from esoi.optimization.leaderboard.case_identity import describe_cases, unverified
@@ -29,7 +30,7 @@ from esoi.optimization.leaderboard.results_log import OUTDATED, Row, Rows, lates
 from esoi.optimization.leaderboard.selection_line import preference
 from esoi.optimization.leaderboard.rival_decisions import decisions, interval_label, replacing, standing_words, where_they_differ
 from esoi.optimization.leaderboard.rival_pairing import incomparable_rivals, rival_pairs, scored_apart, stale_rivals
-from esoi.optimization.leaderboard.score_drop import dropped
+from esoi.optimization.leaderboard.score_drop import accepted, dropped
 from esoi.optimization.leaderboard.scorer_history import by_another_scorer, noted, with_scorers
 from esoi.optimization.leaderboard.settings_in_use import balance_unused
 from esoi.optimization.leaderboard.stage_standings import counted_results
@@ -194,7 +195,7 @@ def say_component(report: Report, comp: Component) -> int:
         say(f"  {order}")
     if not comp.cannot_tell and (offer := rating_offer(config, report.registry, comp.name, comp.history, sel, stale)):
         say(f"  {offer[0].upper()}{offer[1:]}")
-    flagged = say_drop(report, comp) + say_own_age(report, comp) + say_scorers(report, comp) + say_shared(report, comp)
+    flagged = say_drop(report, comp, (official or {}).get("solution", "")) + say_own_age(report, comp) + say_scorers(report, comp) + say_shared(report, comp)
     asked = report.asked.get((official or {}).get("solution", ""))
     waits = asked is not None and (asked.status in ("held", "blocked") or asked.settled)
     flagged += say_flags(report, comp, declared, waits, official) + int(waits and asked.status == "blocked" and not asked.unsure)
@@ -203,14 +204,18 @@ def say_component(report: Report, comp: Component) -> int:
     return flagged + int(report.strict and label == "FAILED")
 
 
-def say_drop(report: Report, comp: Component) -> int:
+def say_drop(report: Report, comp: Component, solution_id: str = "") -> int:
     """Print that the selected arm scores lower than it did on the same cases. It counts against a strict run only when chance doesn't explain it, since a metric that a model judges or that
     varies by itself moves between two runs of the same code; with ``no_drop`` any drop counts."""
     found = dropped(comp.history, comp.sel or "", comp.per_case)
     if found is None:
         return 0
+    solution = next((r for r in report.registry.solutions if r.get("solution_id") == solution_id), None) if report.registry else None
+    if solution and (who := accepted(report.config, solution, found)):
+        report.say(f"  ~ {found.text()}; {who}")
+        return 0
     counted = report.strict and (report.no_drop or found.beyond_chance)
-    report.say(f"  ~ {found.text()}" + ("; --strict lets it pass, --no-drop doesn't" if report.strict and not counted else ""))
+    report.say(f"  ~ {found.text()}" + (f". To stay with it as it is now: {keep_command(solution['solution_id'], comp.sel)}" if counted and solution else "; --strict lets it pass, --no-drop doesn't" if report.strict and not counted else ""))
     return int(counted)
 
 

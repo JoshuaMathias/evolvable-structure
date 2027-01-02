@@ -46,6 +46,7 @@ class Way(NamedTuple):
     varies: str = ""
     told: Dict[str, Tuple[bool, Any, Any, float]] = {}      # each answer as it was given (``labelled_cases.ALREADY``)
     spends: str = ""      # what it did that may cost money
+    parts: Tuple[int, ...] = ()      # of an answer of several parts, how often each was right
 
 
 def function_named(spec: str) -> Callable:
@@ -113,12 +114,15 @@ def tried(name: str, target: str, fn: Callable, labels: Labels, cases: List[Dict
     way, told, spends, in_table = Way(name, target, [], [], []), {}, "", target in labels.answers
     if not in_table:
         labels.arguments(fn, cases[0]["args"])   # a parameter that no column fits is said once, not as an error of every case
+    parts: List[List[bool]] = []
     for case in cases:
         began, failed, answer = time.perf_counter(), False, None
         with watching() as seen:
             try:
                 answer = fn(case) if in_table else labels.call(fn, case["args"])
-                said = (as_text(answer), labels.judge(answer, case["expect"]), kind_of(answer))
+                said = (as_text(labels.read(answer)), labels.judge(answer, case["expect"]), kind_of(labels.read(answer)))
+                if labels.parts:
+                    parts.append(labels.right_parts(answer, case["expect"]))
             except Exception as error:   # whatever the person's function raises is its result for this case
                 failed, answer, said = True, error, (f"{type(error).__name__}: {error}", FAILED, "")
         told[asked_as(case["args"])] = (failed, answer, seen, time.perf_counter() - began)
@@ -131,7 +135,7 @@ def tried(name: str, target: str, fn: Callable, labels: Labels, cases: List[Dict
         why = "" if in_table else varying(inspect.unwrap(fn))
     except Exception:   # code that can't be read says nothing here
         why = ""
-    return Way(name, target, way.answers, way.outcomes, way.kinds, why if why.startswith(("random numbers", "the clock")) else "", told, spends or (why if spends_money(why, False) else ""))
+    return Way(name, target, way.answers, way.outcomes, way.kinds, why if why.startswith(("random numbers", "the clock")) else "", told, spends or (why if spends_money(why, False) else ""), tuple(sum(right) for right in zip(*parts)))
 
 
 def brief(text: str, most: int = 60) -> str:
@@ -329,6 +333,8 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     lines += ["", f"{means}.", *table(counts, range(1, 6))]
     if scored:
         lines.append(f"  The score is the average: a right answer is worth 1, an empty one {labels.empty:g}, a wrong one or an error 0.")
+    if labels.parts:
+        lines += ["", *table([["right in", *labels.parts], *([way.name, *map(str, way.parts)] for way in ways if way.parts)], range(1, len(labels.parts) + 1))]
     wrong = [(way, [case["expect"] for case, outcome in zip(cases, way.outcomes) if outcome == WRONG]) for way in ways]
     expected = sorted({case["expect"] for case in cases if case["expect"]})
     if 1 < len(expected) <= FEW and any(said for _, said in wrong):      # a wrong yes and a wrong no can cost very different things
@@ -357,8 +363,16 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     return lines
 
 
-def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None]) -> int:
-    """Write the comparison into the ESOI project of this folder (started when there is none), measure each way, and say how to run it again. The first way is the one in use."""
+def with_the_best_first(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List[Way]:
+    """The ways in their order, with the one in front that is shown to be better than the first, which is then the one in use. It never fails a case that has to be right, and costs money only where the first does too."""
+    shown = [other for other, (best, sure, _) in zip(ways[1:], leads(ways, labels, cases)) if sure and best == other.name and (ways[0].spends or not other.spends)
+             and all(outcome == RIGHT for case, outcome in zip(cases, other.outcomes) if case["gate"])]
+    best = max(shown, key=lambda way: average(way, labels), default=ways[0])
+    return [best, *(way for way in ways if way is not best)]
+
+
+def keep(name: str, ways: List[Way], labels: Labels, cases: List[Dict[str, Any]], say: Callable[[str], None]) -> int:
+    """Write the comparison into the ESOI project of this folder (started when there is none), measure each way, and say how to run it again. The one in use is the first, unless another is shown to be better."""
     from esoi.optimization.measurement_harness.run_command import run_cli
     from esoi.standards.the_standard.scaffold import init_bare
     from esoi.structure.intent_registry import config as config_module
@@ -383,6 +397,7 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
     outside = [w.target for w in ways if not place_of(w, config)]
     if outside:
         raise SetupError(f"{', '.join(outside)} is outside this project ({config.root}), so it can't be kept here")
+    first, ways = ways[0], with_the_best_first(ways, labels, cases)
     names = [newsolution.slug(w.name.replace(".py:", " ")) for w in ways]
     if len(set(names)) < len(ways):
         raise SetupError("Two of the functions would get one name here, so they can't be kept as two ways: rename one")
@@ -419,7 +434,8 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
         if done > 1:
             raise SetupError(f"{sid} is written, and {way.name} could not be measured: {said[-1] if said else 'no reason given'}")
     readme.write(config, registry_module.load(config), lambda line: None)      # the project's page shows the comparison at once
-    say(f"\nKept as {sid}, with {ways[0].name} as the one in use. Written: {', '.join(sorted(rel for rel, stamp in own_files(config).items() if before.get(rel) != stamp))}"
+    why = f", because it is better. Your own code goes on calling what it calls: if that is {first.name}, change it there" if ways[0] is not first else ", because it was named first" if len(ways) > 1 else ""
+    say(f"\nKept as {sid}, with {ways[0].name} as the one in use{why}. Written: {', '.join(sorted(rel for rel, stamp in own_files(config).items() if before.get(rel) != stamp))}"
         "; and .esoi_cache/, which only this machine needs and git ignores")
     say(f"Add examples to {labels.path.name} whenever you like, then {'measure what is new' if paid else 'measure all of it again'} and see which is ahead:\n  esoi run --stale{''.join(f' --include {arm}' for arm in paid)}\n  esoi leaderboard")
     if paid:
@@ -452,6 +468,8 @@ def run_cli(functions: List[str], cases: str, expected: str, given: str = "", em
         raise SetupError(f"--among-first takes how many of the first answers count, such as 3, not {among_first}")
     labels = Labels(Path(cases), expected, tuple(c.strip() for c in given.split(",") if c.strip()), empty, never_miss, among_first, together)
     labels = dataclasses.replace(labels, answers=columns_among(functions, labels))
+    if labels.answers and labels.path.is_file() and labels.parts:
+        raise SetupError(f"{' and '.join(labels.answers)} can't be compared with {expected}: a column holds one part of an answer. Compare the functions themselves, or one part at a time")
     if name and labels.answers:
         raise SetupError("Answers that stand in the table need no keeping, because comparing them calls nothing: add a line, and run the same command without --keep again")
     held = labels.cases()
@@ -460,7 +478,7 @@ def run_cli(functions: List[str], cases: str, expected: str, given: str = "", em
     if name:
         if again := repeated(held):
             raise SetupError(f"Not kept yet: {again}, and a comparison that is kept counts each case as one of its own. {WHICH_IS_IT}")
-        return keep(name, ways, labels, say)
+        return keep(name, ways, labels, held, say)
     if costly := [way for way in ways if way.spends]:
         say(f"\n{' and '.join(way.name for way in costly)} used {' and '.join(dict.fromkeys(way.spends for way in costly))}, once for each example. If an answer costs money, write each function's answers into a column of their own in "
             f"{labels.path.name}: `esoi compare COLUMN COLUMN --cases {labels.path.name} --expected {quoted(expected)}` compares them as often as you like and calls nothing.")

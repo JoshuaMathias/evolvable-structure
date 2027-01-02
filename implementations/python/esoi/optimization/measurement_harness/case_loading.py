@@ -76,7 +76,10 @@ def sample_args(config: Config, component: str, row: Optional[Dict[str, str]]) -
         count = int(float(row.get("cases") or 0))
     except ValueError:
         return []
-    return ["--sample", str(count)] if 0 < count < len(load_cases(component, config)) else []
+    try:
+        return ["--sample", str(count)] if 0 < count < len(load_cases(component, config)) else []
+    except SetupError:      # the run itself says what is wrong with them, and goes on with the other components
+        return []
 
 
 def load_cases(component: str, config: Config) -> List[dict]:

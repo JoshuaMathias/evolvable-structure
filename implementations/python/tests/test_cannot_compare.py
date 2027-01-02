@@ -204,6 +204,11 @@ def test_a_drop_is_told_from_what_to_what_and_since_when_and_fails_only_beyond_c
     assert score_drop.dropped({"a": [result(16, "s1"), result(3, "s2")]}, "a").beyond_chance
     assert score_drop.dropped({"a": [result(12, "s1"), result(11, "s2"), result(11, "s2")]}, "a").before["git_sha"] == "s1"      # measuring it twice doesn't hide it
     assert score_drop.dropped({"a": [result(11, "s1"), result(12, "s2")]}, "a") is None
+    for later in ((11, 11), (10, 11), (9, 10, 11)):      # measured again, or made good only in part: still lower than it was
+        assert score_drop.dropped({"a": [result(12, "s1"), *(result(n, f"t{at}") for at, n in enumerate(later))]}, "a").before["git_sha"] == "s1"
+    assert score_drop.dropped({"a": [result(12, "s1"), result(9, "s2"), result(12, "s3")]}, "a") is None      # made good
+    slowly = score_drop.dropped({"a": [result(40 - 2 * n, f"s{n}", cases=40) for n in range(9)]}, "a")      # no step is beyond chance, and all of them together are
+    assert slowly.before["git_sha"] == "s0" and slowly.beyond_chance
     assert score_drop.dropped({"a": [result(12, "s1", cases_sha="y"), result(11, "s2")]}, "a") is None                         # other cases: no drop
     scored = score_drop.dropped({"a": [result(12, "s1", balanced="0.8"), result(12, "s2", balanced="0.7")]}, "a")
     assert "from 0.8 to 0.7" in scored.text() and "no test is possible" in scored.text() and not scored.beyond_chance
@@ -227,6 +232,13 @@ def test_the_leaderboard_shows_the_drop_and_only_no_drop_fails_on_one_within_cha
         return board_report.board(cfg, registry.load(cfg), say=lines.append, **asked), "\n".join(lines)
     assert "WIN" in board()[1] and "live dropped from 12/16 to 11/16" in board()[1]
     assert (board()[0], board(strict=True)[0], board(no_drop=True)[0]) == (0, 0, 1)
+    from esoi.optimization.leaderboard import decided
+    solution = next(r for r in registry.load(cfg).solutions if r.get("selected") == "live" or "live" in (r.get("implementations") or ""))
+    found = score_drop.dropped({"live": rows}, "live") or score_drop.Drop(rows[-1], live, None)
+    knew = {**solution, "selected_by": "override: fine; " + decided.ON + "live 11/16" + (f" on cases {found.now['cases_sha']}" if found.now.get("cases_sha") else "")}
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr("esoi.optimization.leaderboard.selected_implementation.standing_override", lambda *asked: {"id": "live", "by": "Ada", "why": "fine", "on": ""})
+        assert score_drop.accepted(cfg, knew, found).startswith("Ada chose") and not score_drop.accepted(cfg, {**knew, "selected_by": ""}, found)
 
 
 def test_a_dropped_decimal_comma_is_wrong_and_another_way_to_write_it_is_not():

@@ -1,8 +1,8 @@
 """Whether the selected implementation scores lower than it did before on the same cases, which a verdict against its rivals doesn't show: it can lose ground and still lead."""
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Dict, List, Optional
+from dataclasses import dataclass, replace
+from typing import Any, Dict, List, Optional
 
 from esoi.optimization.leaderboard.case_identity import comparable, unverified
 from esoi.optimization.leaderboard.ranking import estimate, pass_rate, uses_balanced
@@ -42,14 +42,28 @@ class Drop:
 
 
 def dropped(history: Dict[str, List[Row]], impl: str, per_case: Optional[List[Row]] = None) -> Optional[Drop]:
-    """The drop of the implementation's latest whole run below its last one on the same cases, or below the last one of another commit, so that measuring the same code twice doesn't hide it."""
+    """The drop of the implementation's latest whole run below an earlier one on the same cases, for as long as it isn't made good: measuring the worse code again, or losing a little at a time, doesn't
+    hide it. Against the newest one that was higher; where chance explains that, against the highest, which then has to stand out among as many looks as there are earlier results."""
     rows = [r for r in history.get(impl, []) if not is_partial(r)]
     if len(rows) < 2 or unverified(rows[-1]):
         return None
     now = rows[-1]
     earlier = [r for r in rows[:-1] if comparable(r, now) and bool(str(r.get("balanced") or "").strip()) == bool(str(now.get("balanced") or "").strip())]
-    other = [r for r in earlier if r.get("git_sha") != now.get("git_sha")]
-    for before in (*earlier[-1:], *other[-1:]):
-        if estimate(before) > estimate(now):
-            return Drop(now, before, pair_tests([(now, before)], per_case, None, Policy())[0])
-    return None
+    higher = [r for r in earlier if estimate(r) > estimate(now)]
+    if not higher:
+        return None
+    newest = Drop(now, higher[-1], pair_tests([(now, higher[-1])], per_case, None, Policy())[0])
+    top = max(reversed(higher), key=estimate)
+    if newest.beyond_chance or top is higher[-1]:
+        return newest
+    test = pair_tests([(now, top)], per_case, None, Policy())[0]
+    highest = Drop(now, top, test and replace(test, p=min(1.0, test.p * len(earlier))))
+    return highest if highest.beyond_chance else newest
+
+
+def accepted(config: Any, solution: Row, drop: Drop) -> str:
+    """Who stayed with the implementation knowing this very result (``esoi override``), blank where nobody did."""
+    from esoi.optimization.leaderboard import decided
+    from esoi.optimization.leaderboard.selected_implementation import standing_override
+    held = standing_override(config, solution.get("solution_id", ""), drop.now.get("impl", ""))
+    return f"{held['by'] or 'a person'} chose to stay with it at this result" if held and decided.told(drop.now) in (decided.known_then(solution.get("selected_by") or "") or ()) else ""

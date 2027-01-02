@@ -13,8 +13,9 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 from decimal import Decimal
+from functools import cached_property
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount, word
 
@@ -28,6 +29,7 @@ WHICH_IS_IT = "If they are separate cases, give each line its own value in a col
 OTHERWISE = ", which is only written otherwise"
 LISTS = ("Python's list", "Python's tuple")      # as ``kind_of`` says them
 NOT_RIGHT = "not right where"
+BETWEEN = " | "      # between the parts of an answer of several columns
 MARKS = ("gate", "heldout")      # columns that say what a case is for, and are never an input unless they are named
 NOT_INPUT = ("id", "gate", "heldout", "stratum")      # columns that say something about the case, unless a function asks for one by name
 
@@ -53,6 +55,38 @@ class Labels:
     answers: Tuple[str, ...] = ()      # the columns that hold answers given before, which are compared like a function's
     left_out: List[int] = field(default_factory=list, compare=False)      # the lines with only empty cells, once the cases are read
 
+    @cached_property
+    def parts(self) -> Tuple[str, ...]:
+        """The columns of an answer of several parts, such as ``street,number,postcode``; empty for the usual one column."""
+        found = tuple(c.strip() for c in self.expected.split(",") if c.strip())
+        return found if len(found) > 1 and self.expected not in self.header() else ()
+
+    def header(self) -> List[str]:
+        """The columns as a comma would part them, which is enough to find one whose own name holds a comma."""
+        if not self.path.is_file():
+            return []
+        with open(self.path, newline="", encoding="utf-8-sig", errors="replace") as file:
+            first = file.readline()
+        return [cell.strip() for sign in SEPARATORS for cell in next(csv.reader([first], delimiter=sign), [])]
+
+    def given_parts(self, answer: Any) -> Optional[List[Any]]:
+        """The parts of an answer in the order of the columns: by their names where it has them (a dict, an object), else by their place (a tuple or a list as long); None where it is nothing of that form."""
+        if isinstance(answer, Mapping):
+            return [answer.get(part) for part in self.parts] if any(part in answer for part in self.parts) else None
+        if any(hasattr(answer, part) for part in self.parts):
+            return [getattr(answer, part, None) for part in self.parts]
+        return list(answer) if isinstance(answer, (list, tuple)) and len(answer) == len(self.parts) else None
+
+    def read(self, answer: Any) -> Any:
+        """An answer of several parts as the one text it is shown as; any other as it is."""
+        found = self.given_parts(answer) if self.parts and answer is not None else None
+        return answer if found is None else joined([as_text(part) for part in found])
+
+    def right_parts(self, answer: Any, expect: str) -> List[bool]:
+        """Which parts of an answer are right."""
+        found = self.given_parts(answer) or [None] * len(self.parts)
+        return [judge(one, cell) == RIGHT for one, cell in zip(found, expect.split(BETWEEN) if expect else [""] * len(self.parts))]
+
     def cases(self) -> List[Dict[str, Any]]:
         """The cases of the file, a line each; ``SetupError`` names the line or the column that can't be used. ``repeats`` says that an earlier line is the same."""
         from esoi.optimization.leaderboard import gate_cases
@@ -67,14 +101,18 @@ class Labels:
         columns = [c for c in rows[0] if c]
         if self.together and (self.together not in columns or self.together == self.expected):
             raise SetupError(f"{self.path.name} has no column {self.together!r} that could say which lines belong together; it has {', '.join(columns)}")
-        if self.expected in self.given:
-            raise SetupError(f"The column {self.expected} holds the right answers, so it can't be given to the functions too. To judge an answer by a rule of your own, give each case a score: \"When a case is more than right or wrong\" in docs/how-to/apply-with-tools.md. For a list with the right one among the first: --among-first 3")
+        wanted = self.parts or (self.expected,)
+        if twice := next((c for c in wanted if c in self.given), ""):
+            raise SetupError(f"The column {twice} holds the right answers, so it can't be given to the functions too. To judge an answer by a rule of your own, give each case a score: \"When a case is more than right or wrong\" in docs/how-to/apply-with-tools.md. For a list with the right one among the first: --among-first 3")
         out, seen, met = [], {}, set()
         for row in rows:
-            if short := next((c for c in (self.expected, *self.given) if row[c] is None), ""):
+            if short := next((c for c in (*wanted, *self.given) if row[c] is None), ""):
                 raise SetupError(f"{self.path.name} has a line without a cell for {short}: {', '.join(v for v in row.values() if v)}. Leave the cell empty, with its separator, if no answer is right")
-            inputs = {c: row[c] or "" for c in columns if c != self.expected and c not in self.answers and (c not in (*MARKS, self.together) or c in self.given)}
-            expect, asked = as_text(row[self.expected]), self.shown(list(inputs))
+            inputs = {c: row[c] or "" for c in columns if c not in wanted and c not in self.answers and (c not in (*MARKS, self.together) or c in self.given)}
+            cells = [as_text(row[c]) for c in wanted]
+            if self.parts and any(BETWEEN in cell for cell in cells):
+                raise SetupError(f"{self.path.name} has a cell with {BETWEEN!r} in it: {next(cell for cell in cells if BETWEEN in cell)}. An answer of several parts is shown with this sign between them, so it can't be in one")
+            expect, asked = joined(cells), self.shown(list(inputs))
             name = row.get("id") or " | ".join(inputs[c] for c in asked) or "(nothing)"
             marks = {column: column not in self.given and marked(row, column, f"{self.path.name}, example {name}") for column in MARKS}
             marks["gate"] = marks["gate"] or bool(self.never_miss) and judge(self.never_miss, expect) == RIGHT
@@ -98,10 +136,11 @@ class Labels:
             read = {sign: [cell.strip() for cell in next(csv.reader([header], delimiter=sign), [])] for sign in SEPARATORS}
         except (UnicodeDecodeError, csv.Error):      # the reader of the whole file says what is wrong
             return ","
-        fits = [sign for sign, cells in read.items() if {self.expected, *self.given} <= set(cells)]
+        wanted = self.parts or (self.expected,)
+        fits = [sign for sign, cells in read.items() if {*wanted, *self.given} <= set(cells)]
         sign = max(fits or read, key=lambda one: len(read[one]))
         cells = read[sign]
-        if missing := next((c for c in (self.expected, *self.given) if c not in cells), ""):
+        if missing := next((c for c in (*wanted, *self.given) if c not in cells), ""):
             raise SetupError(f"{self.path.name} has no column {missing!r}; it has {', '.join(cells) or 'no line'} (read with {SEPARATORS[sign]} between the cells; a comma, a semicolon and a tab can be read)")
         if twice := next((c for c in cells if c and cells.count(c) > 1), ""):
             raise SetupError(f"{self.path.name} has two columns called {twice}, so nobody can tell which one is meant: rename one")
@@ -157,6 +196,8 @@ class Labels:
 
     def judge(self, answer: Any, expect: str) -> str:
         """``judge``, where a list of answers, as of a search, is right when one of its first ones is."""
+        if self.parts and (found := self.given_parts(answer)) is not None:
+            return RIGHT if all(self.right_parts(answer, expect)) else WRONG if any(map(as_text, found)) else EMPTY
         if not self.among_first or not isinstance(answer, (list, tuple)):
             return judge(answer, expect)
         if not answer:
@@ -165,6 +206,11 @@ class Labels:
 
     def worth(self, outcome: str) -> float:
         return 1.0 if outcome == RIGHT else (self.empty or 0.0) if outcome == EMPTY else 0.0
+
+
+def joined(cells: Sequence[str]) -> str:
+    """The parts of an answer as one text, and nothing where all of them are empty."""
+    return BETWEEN.join(cells) if any(cells) else ""
 
 
 def repeated(cases: List[Dict[str, Any]]) -> str:
@@ -259,8 +305,11 @@ def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] 
     def score_case(fn: Callable, case: Dict[str, Any]) -> Dict[str, Any]:
         answer = fn("label", case["args"])
         outcome = labels.judge(answer, case["expect"])
-        otherwise = OTHERWISE if outcome == WRONG and almost(as_text(answer), case["expect"]) else ""
-        return {"ok": outcome == RIGHT, "got": as_text(answer), "note": f"{outcome}: expected {case['expect'] or 'nothing'}, got {as_text(answer) or 'nothing'}{otherwise}", **({} if empty is None else {"score": labels.worth(outcome)})}
+        said = as_text(labels.read(answer))
+        otherwise = OTHERWISE if outcome == WRONG and almost(said, case["expect"]) else ""
+        wrong = [part for part, right in zip(labels.parts, labels.right_parts(answer, case["expect"])) if not right] if labels.parts and outcome == WRONG else []
+        otherwise = f" ({', '.join(wrong)} wrong)" * bool(wrong) + otherwise
+        return {"ok": outcome == RIGHT, "got": said, "note": f"{outcome}: expected {case['expect'] or 'nothing'}, got {said or 'nothing'}{otherwise}", **({} if empty is None else {"score": labels.worth(outcome)})}
 
     def adapt(target: Callable, meter: Any) -> Callable:
         def answer(kind: str, inputs: Dict[str, str]) -> Any:

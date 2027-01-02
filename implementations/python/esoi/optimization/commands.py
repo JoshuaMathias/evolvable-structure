@@ -244,7 +244,7 @@ TABLE = """
 compare | needs_config=False | Which of two functions gets more of your own examples right, where they differ, and how sure that is. Each function gets text, as the table has it, and gives back a text, a number, or true or false, which is right or wrong; for other inputs, or an amount such as a length, start a project (`esoi init`). It needs no project itself and writes nothing
     functions | nargs=+ metavar=FILE.py:FUNCTION | The functions to compare, the one you use now first. Each is called once for each example. For answers you have already, such as paid ones, write the name of their column instead: then nothing is called
     --cases | required=True metavar=FILE.csv | Your examples, one per line, with what goes in and the right answer in columns
-    --expected | required=True metavar=COLUMN | The column with the right answer; an empty cell means that no answer is right
+    --expected | required=True metavar=COLUMN | The column with the right answer; an empty cell means that no answer is right. Several columns, such as street,number,postcode, for an answer of several parts
     --input | default= metavar=COLUMNS | The columns to give the function, in order and with commas between them (needed only when the names don't show it)
     --empty | type=float default=None metavar=WORTH | What an empty answer is worth, from 0 (as bad as a wrong one, which is the default) to 1 (as good as a right one)
     --together | default= metavar=COLUMN | The column that says which lines belong together, such as the day of an hour or the customer of an order: they are alike, so together they count as one for how sure the result is
