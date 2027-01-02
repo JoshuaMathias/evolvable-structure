@@ -4,6 +4,13 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.37.0 (2027-01-02)
+
+- **A small sample stands on its last finished run only.** A stage that draws one case at a time counted every case it had ever drawn, so a change of a file that an older case had read kept the stage expired right after it had passed.
+- **New solution: settle what is next in a period** (`settle-what-is-next-in-a-period`). From what you hold, your own model proposes two to four perspectives on what comes first and one focus with its first step and how you will know, says which branches lead, keep steady or rest (with more than fifteen, only the ones asked for), and gives each shorter stretch a purpose. Give a branch its `people` and a part can go to an AI or to one of them, beside your own goal and never as it. A second reading mends what the first draft got wrong. How well a perspective holds is counted from its sources, and anything you did not give is dropped. Feedback redrafts only what you asked about and what follows from it. `next_at_every_level` shows what is next at each level without a model. Nothing to change unless you use it.
+- **Commands that ask about recorded results are much faster in a project with long logs.** The log of runs and the per-case log are read once and kept until the file changes, instead of once per question. In a project with 126 solutions, `esoi specs apply` went from over 8 minutes to 1.5. Nothing to do.
+- **A very long row no longer hides the rows after it.** A case that read thousands of files left a row over 131,072 characters in the log of runs. Reading stopped there, so later runs were missing and a stage that had just passed was called expired.
+
 ## 0.36.0 (2027-01-01)
 
 - **Mended: `esoi compare` called a function "nearer on average" without saying that the average leaves out the lines where it gave no number.** It now says on how many each gives none, and that such an average alone doesn't make one better.

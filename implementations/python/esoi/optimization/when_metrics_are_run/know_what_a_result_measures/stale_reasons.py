@@ -70,7 +70,7 @@ def code_reason(config: Config, component: str, row: Dict[str, str]) -> str:
         from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import unversioned_digest
         if row["git_sha"][len("unversioned:"):] != unversioned_digest(config):
             return "the measured code changed since the run (this folder is not under git, so the run's digest is compared)"
-        read = what_it_read.changed(config, component, row.get("impl", ""), row["git_sha"])
+        read = what_it_read.changed(config, component, row.get("impl", ""), row["git_sha"], sample=row.get("sample") or "")
         return f"a file its cases read changed since the run ({read[0]})" if read else ""
     if row["git_sha"].endswith("-dirty"):
         return "its latest row was recorded on uncommitted code"

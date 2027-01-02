@@ -129,14 +129,14 @@ def committed_digest(root: Path, commit: str, path: str) -> str:
 
 
 def explain(config: Config, component: str, impl: str, sha: str, rule: Optional[str] = None,
-            until: str = "") -> Optional[Dict[str, List[str]]]:
+            until: str = "", sample: str = "") -> Optional[Dict[str, List[str]]]:
     """``{"counts": [...], "ignored": [...], "rule": [rule in force, fallback note]}``, each file as ``path (why)``, for the files
     changed since ``sha``; ``None`` when the commit is unknown."""
     changed = changed_files(config, sha, until)
     if changed is None:
         return None
     scope = scope_for(config, component, impl, rule)
-    base, read = sha.removesuffix("-dirty"), what_it_read.changed(config, component, impl, sha, until)
+    base, read = sha.removesuffix("-dirty"), what_it_read.changed(config, component, impl, sha, until, sample)
     out: Dict[str, List[str]] = {"counts": [], "ignored": [], "rule": [scope.rule, scope.note]}
     for path in [*changed, *(p for p in read if p not in changed)]:
         counts, why = judge(config, scope, path)
