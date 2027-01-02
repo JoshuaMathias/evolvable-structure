@@ -35,6 +35,7 @@ class Seen:
         self.written: Set[str] = set()
         self.chosen: Set[str] = set()    # code that was chosen by a setting or a call, such as the finder in use: the imports of the measured code don't name it
         self.varies = ""
+        self.spends = ""      # what may have cost money: another machine was reached, or a model's command started
         self.inside: List["Seen"] = []   # what was noted apart while this one was watched too (``watching``)
 
     def take(self, other: "Seen") -> None:
@@ -42,6 +43,7 @@ class Seen:
         self.written |= other.written
         self.chosen |= other.chosen
         self.varies = self.varies or other.varies
+        self.spends = self.spends or other.spends
         for one in other.inside:
             self.take(one)
 
@@ -65,8 +67,22 @@ def heard(event: str, args: tuple) -> None:
         (seen.written if writes else seen.read).add(os.path.abspath(name.removeprefix("file:").partition("?")[0]))
     elif event == "esoi.chosen_code":
         seen.chosen.add(args[0])
-    elif event in UNSEEN and not seen.varies:
-        seen.varies = UNSEEN[event]
+    elif event in UNSEEN:
+        seen.varies = seen.varies or UNSEEN[event]
+        seen.spends = seen.spends or costly(event, args)
+
+
+def costly(event: str, args: tuple) -> str:
+    """What may have cost money, in words: a connection to another machine, or the command of a model; blank for this machine and any other program."""
+    if event == "socket.connect":
+        address = args[1] if len(args) > 1 else None
+        host = str(address[0]) if isinstance(address, tuple) and address else ""
+        return "the network" if host and host != "localhost" and not host.startswith("127.") and host not in ("::1", "0.0.0.0") else ""
+    from esoi.optimization.measurement_harness.offline_guard import MODEL_COMMANDS
+    first = args[1] if event == "subprocess.Popen" and len(args) > 1 else args[0] if args else ""
+    first = first if isinstance(first, (str, bytes)) else (list(first) or [""])[0] if isinstance(first, (list, tuple)) else ""
+    command = os.path.basename((os.fsdecode(first).split() or [""])[0])
+    return command if command in MODEL_COMMANDS else ""
 
 
 @contextlib.contextmanager

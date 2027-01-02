@@ -259,7 +259,7 @@ def test_in_a_near_tie_the_higher_result_is_used_at_once_and_everything_agrees(e
 def test_the_leaderboard_counts_the_repeated_runs_that_the_choice_counts(example):
     results(example, ("greet", "2"), ("plain", "5"), ("plain", "5"), ("plain", "0"))          # the latest run of plain is below greet, all its runs together are above
     board = example("leaderboard")
-    assert "(selected: plain) WIN" in board and "! greet" not in board and "plain is chosen, as the best guess" in board
+    assert "(selected: plain) AHEAD, but not by enough" in board and "! greet" not in board and "plain is chosen, as the best guess" in board
     assert "S10" not in example("check", code=None) and "->" not in example("select", "--promote", code=None)
 
 

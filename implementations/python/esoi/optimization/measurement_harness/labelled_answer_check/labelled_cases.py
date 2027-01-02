@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import csv
 import inspect
+import json
 import math
 import os
 import re
@@ -24,7 +25,15 @@ NUMBER = re.compile(r"[+-]?(0|[1-9]\d*)?(\.\d*)?([eE][+-]?\d+)?")      # not one
 DASHES = re.compile("[\u2010-\u2015\u2212]")
 MEANT = re.compile(r"[^\W_]|(?<=\d)[^\w\s](?=\d)|(?<![^\W\d_])-|-(?!\w)|[+<>=~±≤≥≠$€£¥]")      # what an answer means: letters, digits, what stands between two digits, and signs, but no hyphen that joins words
 WHICH_IS_IT = "If they are separate cases, give each line its own value in a column called id. If one example was copied, take the copies out"
+OTHERWISE = ", which is only written otherwise"
 NOT_INPUT = ("id", "gate", "heldout", "stratum")      # columns that say something about the case, unless a function asks for one by name
+
+
+ALREADY: List[Dict[str, Tuple[bool, Any, Any, float]]] = []      # what `esoi compare --keep` was answered a moment ago, by the input: (an error, the answer or the error, what was seen, seconds)
+
+
+def asked_as(inputs: Dict[str, str]) -> str:
+    return json.dumps(inputs, sort_keys=True, ensure_ascii=False)
 
 
 @dataclass(frozen=True)
@@ -35,6 +44,7 @@ class Labels:
     expected: str
     given: Tuple[str, ...] = ()
     empty: Optional[float] = None
+    answers: Tuple[str, ...] = ()      # the columns that hold answers given before, which are compared like a function's
     left_out: List[int] = field(default_factory=list, compare=False)      # the lines with only empty cells, once the cases are read
 
     def cases(self) -> List[Dict[str, Any]]:
@@ -55,15 +65,15 @@ class Labels:
         for row in rows:
             if short := next((c for c in (self.expected, *self.given) if row[c] is None), ""):
                 raise SetupError(f"{self.path.name} has a line without a cell for {short}: {', '.join(v for v in row.values() if v)}. Leave the cell empty, with its separator, if no answer is right")
-            inputs = {c: row[c] or "" for c in columns if c != self.expected}
-            expect, asked = as_text(row[self.expected]), self.shown(columns)
+            inputs = {c: row[c] or "" for c in columns if c != self.expected and c not in self.answers}
+            expect, asked = as_text(row[self.expected]), self.shown(list(inputs))
             name = row.get("id") or " | ".join(inputs[c] for c in asked) or "(nothing)"
             marks = {column: column not in self.given and marked(row, column, f"{self.path.name}, example {name}") for column in ("gate", "heldout")}
             if marks["gate"]:      # a result lists the gate cases that failed with this sign between them
                 name = name.replace(gate_cases.SEPARATOR, ",")
             seen[name] = seen.get(name, 0) + 1
             same = (row.get("id"), *(inputs[c] for c in asked), expect)
-            out.append({"id": name if seen[name] == 1 else f"{name} ({seen[name]})", "args": inputs, "expect": expect, **marks, "repeats": same in met})
+            out.append({"id": name if seen[name] == 1 else f"{name} ({seen[name]})", "args": inputs, "expect": expect, **marks, "repeats": same in met, **({"answers": {c: row[c] or "" for c in self.answers}} if self.answers else {})})
             met.add(same)
         if not any(case["expect"] for case in out):
             raise SetupError(f"The column {self.expected} is empty in every line of {self.path.name}, so there is no right answer to compare with")
@@ -222,14 +232,31 @@ def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] 
     def score_case(fn: Callable, case: Dict[str, Any]) -> Dict[str, Any]:
         answer = fn("label", case["args"])
         outcome = judge(answer, case["expect"])
-        return {"ok": outcome == RIGHT, "got": as_text(answer), "note": f"{outcome}: expected {case['expect'] or 'nothing'}, got {as_text(answer) or 'nothing'}", **({} if empty is None else {"score": labels.worth(outcome)})}
+        otherwise = OTHERWISE if outcome == WRONG and almost(as_text(answer), case["expect"]) else ""
+        return {"ok": outcome == RIGHT, "got": as_text(answer), "note": f"{outcome}: expected {case['expect'] or 'nothing'}, got {as_text(answer) or 'nothing'}{otherwise}", **({} if empty is None else {"score": labels.worth(outcome)})}
 
     def adapt(target: Callable, meter: Any) -> Callable:
-        return lambda kind, inputs: labels.call(target, inputs)
+        def answer(kind: str, inputs: Dict[str, str]) -> Any:
+            held = ALREADY[-1].pop(asked_as(inputs), None) if ALREADY else None
+            if held is None:
+                return labels.call(target, inputs)
+            from esoi.optimization.measurement_harness.seen_inputs import WATCHED
+            failed, said, seen, seconds = held
+            meter.waited += seconds
+            if seen.spends:
+                meter.record()
+            if WATCHED:
+                WATCHED[-1].take(seen)
+            if failed:
+                raise said
+            return said
+        return answer
+    adapt.counts_calls = False      # it hands the meter on to nobody, so what the function calls inside isn't seen
 
     def aggregate(rows: List[Dict[str, Any]]) -> Dict[str, int]:
         said = [str(row.get("note") or "").partition(":")[0] for row in rows]
         failed = sum(one.startswith("raised ") for one in said)
-        return {**{outcome: said.count(outcome) for outcome in (RIGHT, WRONG, EMPTY)}, **({FAILED: failed} if failed else {})}
+        otherwise = sum(str(row.get("note") or "").endswith(OTHERWISE) for row in rows)
+        return {**{outcome: said.count(outcome) for outcome in (RIGHT, WRONG, EMPTY)}, **({FAILED: failed} if failed else {}), **({"wrong only as it is written": otherwise} if otherwise else {})}
 
     return load_cases, score_case, adapt, aggregate

@@ -3,18 +3,23 @@
 It needs no project and writes nothing. ``--keep NAME`` writes the few lines that make the same comparison a part of an ESOI project, where ``esoi run --stale`` repeats it."""
 from __future__ import annotations
 
+import csv
+import dataclasses
 import importlib
 import inspect
 import json
 import math
 import os
+import re
 import sys
+import time
+from decimal import Decimal
 from importlib.machinery import PathFinder
 from pathlib import Path
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 from esoi.optimization.leaderboard import rival_decisions, stats
-from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import EMPTY, FAILED, NUMBER, RIGHT, WHICH_IS_IT, WRONG, Labels, almost, as_text, judge, kind_of, repeated
+from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import ALREADY, EMPTY, FAILED, NUMBER, RIGHT, WHICH_IS_IT, WRONG, Labels, almost, as_text, asked_as, judge, kind_of, repeated
 from esoi.optimization.measurement_harness.run_errors import SetupError
 from esoi.runtime.implementation_selection.code_apart import function_at
 from esoi.terminal_text import amount, quoted
@@ -39,13 +44,15 @@ class Way(NamedTuple):
     outcomes: List[str]
     kinds: List[str]
     varies: str = ""
+    told: Dict[str, Tuple[bool, Any, Any, float]] = {}      # each answer as it was given (``labelled_cases.ALREADY``)
+    spends: str = ""      # what it did that may cost money
 
 
 def function_named(spec: str) -> Callable:
     """The function of ``FILE.py:NAME`` or ``module:NAME``, each file loaded by its path and apart from the others."""
     where, colon, name = spec.rpartition(":")
     if not colon or not where or not name:
-        raise SetupError(f"{spec!r} is not FILE.py:FUNCTION, such as wards.py:by_rules")
+        raise SetupError(f"{spec!r} is neither FILE.py:FUNCTION, such as wards.py:by_rules, nor a column of the file with the examples")
     file = file_of(where)
     if where.endswith(".py") and not file.is_file():
         raise SetupError(f"There is no file {where} here")
@@ -63,6 +70,20 @@ def file_of(where: str) -> Path:
     return Path(where if where.endswith(".py") else where.replace(".", "/") + ".py")
 
 
+def columns_among(specs: Sequence[str], labels: Labels) -> Tuple[str, ...]:
+    """Those that name a column of the file, with answers that were given before, and not a function."""
+    if all(":" in spec for spec in specs) or not labels.path.is_file():
+        return ()
+    with labels.path.open(newline="", encoding="utf-8-sig") as file:
+        there = [cell.strip() for cell in next(csv.reader(file, delimiter=labels.separator()), [])]
+    return tuple(spec for spec in specs if ":" not in spec and spec in there and spec != labels.expected)
+
+
+def column(name: str) -> Callable:
+    """The answers of a column as a function's: a cell with a number counts by its value, like a number that a function gives back."""
+    return lambda case: Decimal(said) if plain_number(said := case["answers"][name].strip()) else said
+
+
 def same_function(one: Callable, other: Callable) -> bool:
     """Whether two names lead to one function, also through an import from a file that both of them use."""
     one, other = (getattr(fn, "__wrapped__", fn) for fn in (one, other))
@@ -72,9 +93,11 @@ def same_function(one: Callable, other: Callable) -> bool:
     return held[0] == held[1] and not one.__closure__ and not other.__closure__      # what a function closes over may differ although its code is the same
 
 
-def chosen(specs: Sequence[str]) -> List[Tuple[str, str, Callable]]:
+def chosen(specs: Sequence[str], columns: Sequence[str] = ()) -> List[Tuple[str, str, Callable]]:
     """``(name, target, function)`` of each way: the function's name, with its file where two functions have one name. ``SetupError`` when two are the same function."""
-    found = [(spec, function_named(spec)) for spec in specs]
+    if twice := next((spec for spec in columns if list(specs).count(spec) > 1), ""):
+        raise SetupError(f"The column {twice} is named twice, so there is nothing to compare")
+    found = [(spec, column(spec) if spec in columns else function_named(spec)) for spec in specs]
     for at, (spec, fn) in enumerate(found):
         if same := next((other for other, one in found[:at] if same_function(one, fn)), ""):
             raise SetupError(f"{same} and {spec} are the same function, so there is nothing to compare")
@@ -85,23 +108,30 @@ def chosen(specs: Sequence[str]) -> List[Tuple[str, str, Callable]]:
 def tried(name: str, target: str, fn: Callable, labels: Labels, cases: List[Dict[str, Any]]) -> Way:
     """The function's answer to every case. An error is an outcome of its own, with its text as the answer; ``SetupError`` when no case gets an answer."""
     from esoi.runtime.implementation_selection.settings import varying
-    way = Way(name, target, [], [], [])
-    labels.arguments(fn, cases[0]["args"])   # a parameter that no column fits is said once, not as an error of every case
+    from esoi.optimization.measurement_harness.kept_answers import spends_money
+    from esoi.optimization.measurement_harness.seen_inputs import watching
+    way, told, spends, in_table = Way(name, target, [], [], []), {}, "", target in labels.answers
+    if not in_table:
+        labels.arguments(fn, cases[0]["args"])   # a parameter that no column fits is said once, not as an error of every case
     for case in cases:
-        try:
-            answer = labels.call(fn, case["args"])
-            said = (as_text(answer), judge(answer, case["expect"]), kind_of(answer))
-        except Exception as error:   # whatever the person's function raises is its result for this case
-            said = (f"{type(error).__name__}: {error}", FAILED, "")
+        began, failed, answer = time.perf_counter(), False, None
+        with watching() as seen:
+            try:
+                answer = fn(case) if in_table else labels.call(fn, case["args"])
+                said = (as_text(answer), judge(answer, case["expect"]), kind_of(answer))
+            except Exception as error:   # whatever the person's function raises is its result for this case
+                failed, answer, said = True, error, (f"{type(error).__name__}: {error}", FAILED, "")
+        told[asked_as(case["args"])] = (failed, answer, seen, time.perf_counter() - began)
+        spends = spends or seen.spends
         for kept, one in zip((way.answers, way.outcomes, way.kinds), said):
             kept.append(one)
     if way.outcomes.count(FAILED) == len(cases):
         raise SetupError(f"{name}{'' if ':' in name else '()'} raises an error at every example, so there is nothing to compare. The first, at {cases[0]['id']}: {way.answers[0]}")
     try:
-        why = varying(inspect.unwrap(fn))
+        why = "" if in_table else varying(inspect.unwrap(fn))
     except Exception:   # code that can't be read says nothing here
         why = ""
-    return Way(name, target, way.answers, way.outcomes, way.kinds, why if why.startswith(("random numbers", "the clock")) else "")
+    return Way(name, target, way.answers, way.outcomes, way.kinds, why if why.startswith(("random numbers", "the clock")) else "", told, spends or (why if spends_money(why, False) else ""))
 
 
 def brief(text: str, most: int = 60) -> str:
@@ -326,15 +356,30 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
         text += f"\n\n[balance.{component}]\nweights = {{ accuracy = 1 }}      # the score decides, so an empty answer counts for {labels.empty:g}"
     if text != settings.read_text(encoding="utf-8").rstrip("\n"):
         settings.write_text(text + "\n", encoding="utf-8")
+    paid = [f"{component}/{called}" for way, called in zip(ways, names) if way.spends]
+    if paid:
+        listed = ", ".join(map(json.dumps, paid))
+        text = settings.read_text(encoding="utf-8")
+        before_it, found, after = text.partition(next(iter(re.findall(r"(?m)^paid_arms\s*=\s*\[", text)), "\0"))
+        settings.write_text(f"{before_it}{found}{listed}, {after}" if found else f"paid_arms = [{listed}]      # may cost money, so `esoi run --stale` runs them only with --include-paid\n{text}", encoding="utf-8")
     config = config_module.load(None)
+    measuring = dataclasses.replace(config, paid_arms=[arm for arm in config.paid_arms if arm not in paid])      # every answer is there already, so this spends nothing
     for way, called in zip(ways, names):
         said: List[str] = []
-        if run_cli([component, "--impl", called, "--record", "--keep-going"], config, said.append) > 1:
+        ALREADY.append(dict(way.told))      # answered a moment ago: asking again would cost the time, and maybe the money, a second time
+        try:
+            done = run_cli([component, "--impl", called, "--record", "--keep-going"], measuring, said.append)
+        finally:
+            ALREADY.pop()
+        if done > 1:
             raise SetupError(f"{sid} is written, and {way.name} could not be measured: {said[-1] if said else 'no reason given'}")
     readme.write(config, registry_module.load(config), lambda line: None)      # the project's page shows the comparison at once
     say(f"\nKept as {sid}, with {ways[0].name} as the one in use. Written: {', '.join(sorted(rel for rel, stamp in own_files(config).items() if before.get(rel) != stamp))}"
         "; and .esoi_cache/, which only this machine needs and git ignores")
-    say(f"Add examples to {labels.path.name} whenever you like, then measure all of it again and see which is ahead:\n  esoi run --stale\n  esoi leaderboard")
+    say(f"Add examples to {labels.path.name} whenever you like, then {'measure what is new' if paid else 'measure all of it again'} and see which is ahead:\n  esoi run --stale{''.join(f' --include {arm}' for arm in paid)}\n  esoi leaderboard")
+    if paid:
+        say(f"{' and '.join(way.name for way in ways if way.spends)} used {' and '.join(dict.fromkeys(way.spends for way in ways if way.spends))}, which may cost money: paid_arms in esoi.toml lists {'it' if len(paid) == 1 else 'them'}, so "
+            f"`esoi run --stale` alone leaves {'it' if len(paid) == 1 else 'them'} out. What was right is not asked again until the code changes. Free? Take {'it' if len(paid) == 1 else 'them'} out of that list.")
     return 0
 
 
@@ -359,12 +404,21 @@ def run_cli(functions: List[str], cases: str, expected: str, given: str = "", em
     if empty is not None and not 0 <= empty < 1:
         raise SetupError(f"--empty is what an empty answer is worth between a wrong one (0) and a right one (1), not {empty:g}")
     labels = Labels(Path(cases), expected, tuple(c.strip() for c in given.split(",") if c.strip()), empty)
+    labels = dataclasses.replace(labels, answers=columns_among(functions, labels))
+    if name and labels.answers:
+        raise SetupError("Answers that stand in the table need no keeping, because comparing them calls nothing: add a line, and run the same command without --keep again")
     held = labels.cases()
-    ways = [tried(*one, labels, held) for one in chosen(functions)]
+    ways = [tried(*one, labels, held) for one in chosen(functions, labels.answers)]
     say("\n".join(report(ways, labels, held)))
     if name:
         if again := repeated(held):
             raise SetupError(f"Not kept yet: {again}, and a comparison that is kept counts each case as one of its own. {WHICH_IS_IT}")
         return keep(name, ways, labels, say)
-    say("\nNothing was written. To keep this and run it again when an example is added: the same command with --keep NAME")
+    if costly := [way for way in ways if way.spends]:
+        say(f"\n{' and '.join(way.name for way in costly)} used {' and '.join(dict.fromkeys(way.spends for way in costly))}, once for each example. If an answer costs money, write each function's answers into a column of their own in "
+            f"{labels.path.name}: `esoi compare COLUMN COLUMN --cases {labels.path.name} --expected {quoted(expected)}` compares them as often as you like and calls nothing.")
+    if labels.answers:
+        say("\nNothing was written, and " + ("nothing was called" if len(labels.answers) == len(ways) else "the columns needed no call") + ". After you add an example, run the same command again")
+        return 0
+    say(f"\nNothing was written. To keep this and run it again when an example is added: the same command, which calls {'the function' if len(ways) == 1 else 'each function'} once more for each example, with --keep NAME")
     return 0

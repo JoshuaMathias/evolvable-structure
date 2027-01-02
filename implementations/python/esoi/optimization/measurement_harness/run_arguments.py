@@ -28,7 +28,7 @@ def build_parser(component: str) -> argparse.ArgumentParser:
                     help="After the scorer changed: score the kept answers again, and run the cases whose answers are not kept, although that may cost money (what costs nothing is done without this flag)")
     ap.add_argument("--sample", type=int, default=None, metavar="N",
                     help="Run N cases spread over the strata (same cases every time; N=3 is a prefix of N=10)")
-    ap.add_argument("--max-calls", type=int, default=None, help="Abort when model calls exceed this")
+    ap.add_argument("--max-calls", type=int, default=None, help="Stop before more model calls than this. An implementation that doesn't count its calls counts as one call each time it is used")
     ap.add_argument("--cassette", default=None, metavar="DIR",
                     help="Record every wrapped model call in DIR and replay a call it already holds without calling the model (default: [harness] cassette, else off)")
     ap.add_argument("--cassette-only", action="store_true",

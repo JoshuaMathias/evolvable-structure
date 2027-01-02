@@ -93,7 +93,7 @@ change, or a suspected regression. Do not run it because it is Tuesday. Work up 
 2. **Stage the sample:** a handful of cases (3), then a larger spread (10), then more (30), moving on only when the last stage
    passed. If 3 don't pass, 30 won't: solve what the 3 showed and take 3 again. Choose the cases as a small stratified sample, so every kind of case is represented, rather than the first few
    in the file. The same sample every time, so a smaller run is a prefix of a larger one.
-3. **Set a call budget** the run cannot exceed; the run stops when it reaches it.
+3. **Set a call budget** (`--max-calls`): the run stops before it makes more calls. ESOI counts the calls of an implementation that uses the meter it is handed (`build(meter)`). A plain function counts nothing, so each time it is used counts as one call: one that calls a model three times for an answer needs a third of the budget you have in mind.
 4. **Run the full set** only if a decision still depends on it after the staged runs.
 
 ### Do not run what cannot inform a decision

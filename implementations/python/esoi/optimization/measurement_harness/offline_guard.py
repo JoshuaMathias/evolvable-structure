@@ -29,7 +29,8 @@ class OfflineGuard:
     reach out, while a local service on 127.0.0.1 or ``::1`` still answers. A client written in C that opens its own sockets is
     not seen."""
 
-    def __init__(self, meter: "CallMeter"):
+    def __init__(self, meter: "CallMeter", no_network: bool = False):
+        self.no_network = no_network      # also without ESOI_OFFLINE: the run was given a budget of no calls
         self.meter = meter
         self.real: Any = None
         self.before: Optional[str] = None
@@ -50,7 +51,7 @@ class OfflineGuard:
 
         self.real, self.before = real, os.environ.get(OFFLINE_ENV)
         subprocess.Popen = Guarded   # type: ignore[misc]
-        if self.before == "1":
+        if self.before == "1" or self.no_network:
             self.block_network()
         os.environ[OFFLINE_ENV] = "1"
 
@@ -69,7 +70,7 @@ class OfflineGuard:
             if host == "localhost" or host.startswith("127.") or host in ("::1", "0.0.0.0", ""):
                 return
             meter.attempted += 1
-            raise OfflineViolation(f"offline run refused a network connection to {host}: ESOI_OFFLINE=1 is set")
+            raise OfflineViolation(f"offline run refused a network connection to {host}: " + ("--max-calls 0 allows no call" if self.no_network else "ESOI_OFFLINE=1 is set"))
 
         def connect(self_socket: Any, address: Any) -> Any:
             refuse(address)

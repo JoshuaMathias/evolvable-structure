@@ -193,7 +193,9 @@ def cost_words(arms: List[StaleArm]) -> str:
     known, paid = [s for a in arms if (s := seconds_of(a)) != float("inf")], [a for a in arms if paid_reason(a.config, a.comp, a.impl, a.row)]
     dollars = sum(float((a.row or {}).get("cost_usd") or 0) for a in paid)
     took = f"about {sum(known):.0f} seconds" if known else "an unknown time"
-    return took + (f" and ${dollars:.2f}, with --include-paid for {amount(len(paid), 'result')} that may spend money" if paid else ", and no money")
+    unknown = any(str((a.row or {}).get("cost_usd") or "").strip() == "" for a in paid)
+    price = f"an unknown cost{f' beside ${dollars:.2f}' if dollars else ''}" if unknown else f"${dollars:.2f}"
+    return took + (f" and {price}, with --include-paid for {amount(len(paid), 'result')} that may spend money" if paid else ", and no money")
 
 
 def say_left_over(left: List[StaleArm], skipped: List[str], policy: RerunPolicy, say: Callable[[str], None]) -> None:

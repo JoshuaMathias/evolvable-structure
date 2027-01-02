@@ -294,6 +294,9 @@ def of_compare(ref, said, differs):
             differs("compare: how often by chance", any(f", {n} of 100" in line for n in times), True)
 
 
+SAME = {"AHEAD": "WIN", "BEHIND": "LOSS"}      # the same verdict where the lead isn't sure
+
+
 def of_leaderboard(ref, differs):
     code, said = esoi("leaderboard", "--strict")
     differs("leaderboard: exit code of --strict", code, int(ref.wrong))
@@ -311,7 +314,8 @@ def of_leaderboard(ref, differs):
         wanted = "GATE FAILED" if ref.own in ref.gate_failed else "BELOW MINIMUM"
     else:
         wanted = ""
-    differs("leaderboard: verdict", label.startswith(wanted) if wanted else label.split(" ")[0] in ("WIN", "TIE"), True)
+    word = label.split(" ")[0].rstrip(",")
+    differs("leaderboard: verdict", label.startswith(wanted) if wanted not in ("", "LOSS") else SAME.get(word, word) in ([wanted] if wanted else ["WIN", "TIE"]), True)
     second = next((line for line in said.partition("By solution")[2].splitlines() if re.match(r"  [A-Z].* kept", line)), "").partition(" kept")[0].strip()
     differs("leaderboard: one verdict", label, second)
     differs("leaderboard: who is to replace what is in use", replaced(ref, said, "! "), ref.winner)
@@ -558,8 +562,8 @@ def of_runs(runs, differs):
     level = [w for w in ahead if best and ahead[w] and runs.mean(w, choose) == runs.mean(best, choose)]
     sure = {w: chance[w] < FIRST_LOOK and sum(runs.lead(w, c) for c in parts[0]) > 0 for w in level}
     said = esoi("leaderboard")[1]
-    label = next((x for x in said.splitlines() if x.startswith(f"Component {runs.called} ")), "").partition(") ")[2].split(" ")[0].rstrip(":")
-    differs("runs, leaderboard: verdict", label, "UNMEASURED" if not told else "LOSS" if best else "WIN" if all(behind.values()) else "TIE")
+    label = next((x for x in said.splitlines() if x.startswith(f"Component {runs.called} ")), "").partition(") ")[2].split(" ")[0].rstrip(":,")
+    differs("runs, leaderboard: verdict", SAME.get(label, label), "UNMEASURED" if not told else "LOSS" if best else "WIN" if all(behind.values()) else "TIE")
     differs("runs, leaderboard: why there is no verdict", "is held out" in said, not told)
     for way, p in chance.items():
         for shown in re.findall(rf"(?:w0 is (?:better than|ahead of) {way}|{way} is (?:better than|ahead of) w0)\b[^)]*?, p=([\d.e-]+)", said):

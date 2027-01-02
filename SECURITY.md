@@ -18,12 +18,13 @@ What the other commands run:
 | `esoi compare` | the files of the functions you name, what they import and what the project sets up; with `--keep`, also what `esoi run` runs |
 | `esoi run`, also `run --stale --plan` | the component's `score.py`, its implementations, what they import and what the project sets up |
 | `esoi labels` | the component's `score.py`, which gives its cases |
-| `esoi attest` | a `case_sources.py` in an evaluation component, to see which cases a result was recorded on |
-| `esoi lock` (also `--status` and `--diff`), `requirements`, `install`, `follow` and `consumer check` | the package itself, or the package you name; `lock` also a `case_sources.py` |
+| `esoi attest` | a `case_sources.py` in an evaluation component, or its `score.py` where that reads the cases itself (`load_cases`), to see which cases a result was recorded on |
+| `esoi readmes` | a `case_sources.py` in an evaluation component, or its `score.py` where that reads the cases itself (`load_cases`), to see which results still count |
+| `esoi lock` (also `--status` and `--diff`), `requirements`, `install`, `follow` and `consumer check` | the package itself, or the package you name; `lock` also a `case_sources.py`, or its `score.py` where that reads the cases itself (`load_cases`) |
 | `esoi next`, after a run failed | the other implementations of that solution, to see which could take over |
 | `esoi run-flow`, also a dry run and `--diagram` | the intent's `flow.py`; with `--apply`, the solutions it calls |
 | `esoi remote`, also `status` | the adapter that `[remote]` in `esoi.toml` names |
-| `esoi check`, `rules`, `next`, `select`, `leaderboard`, `cascade`, `stale`, `spec`, `specs`, `consider`, `override`, `override-finding`, `tracker` | what the project sets up, without asking you: `plugins`, `selection` and the `[tier_one]` `verifier` in `esoi.toml`, and a `case_sources.py` in an evaluation component |
+| `esoi check`, `rules`, `next`, `select`, `leaderboard`, `cascade`, `stale`, `spec`, `specs`, `consider`, `override`, `override-finding`, `tracker` | what the project sets up, without asking you: `plugins`, `selection` and the `[tier_one]` `verifier` in `esoi.toml`, and a `case_sources.py` in an evaluation component, or its `score.py` where that reads the cases itself (`load_cases`) |
 | `esoi check` and `next`, when `esoi.toml` enables rule S37 | the package, every solution's example and the README's example |
 
 The last row runs in a child process that blocks Python's network connections and other programs, and gets no environment variable that looks like

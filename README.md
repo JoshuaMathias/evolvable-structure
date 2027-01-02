@@ -59,7 +59,7 @@ pip install esoi
 esoi compare wards.py:by_rules wards.py:by_closest --cases labelled.csv --expected ward
 ```
 
-`wards.py` and `labelled.csv` are your own files, `ward` the column with the right answer. Each function gets text, as the table has it, and gives back a text, a number, or true or false; that is right or wrong. For other inputs, or an amount such as a length, start a project. `--keep NAME` adds the comparison to a project, to run again when you add an example.
+`wards.py` and `labelled.csv` are your own files, `ward` the column with the right answer. Each function gets text, as the table has it, and gives back a text, a number, or true or false; that is right or wrong. For other inputs, or an amount such as a length, start a project. `--keep NAME` adds the comparison to a project, to run again when you add an example. Each function is called once for each example; answers that cost money go into the table instead, and [their columns are compared](docs/how-to/apply-with-tools.md), which calls nothing.
 
 Start a project with a small example to run and change, in a new folder:
 

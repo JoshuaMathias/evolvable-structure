@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import inspect
 import json
 import time
 from dataclasses import dataclass, replace
@@ -45,7 +46,7 @@ from esoi.optimization.leaderboard.case_identity import cases_now
 from esoi.optimization.measurement_harness import balance, kept_answers
 from esoi.optimization.measurement_harness.resource_metering.interface import cassette as cassettes
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import builds_on, stale_reason
-from esoi.optimization.measurement_harness.arm_loading import load_impl, spelled
+from esoi.optimization.measurement_harness.arm_loading import counts_calls, each_use_counts, load_impl, spelled
 from esoi.optimization.measurement_harness.resource_metering.interface import CallMeter
 from esoi.optimization.measurement_harness.case_choice import SPEND_STOP, Choice, Request, choose, what_it_costs
 from esoi.optimization.measurement_harness.case_loading import load_cases
@@ -88,7 +89,8 @@ def details_text(headline: Any, limit: int = 300) -> str:
 def make_meter(config: Config, component: str, impl: str, args: argparse.Namespace) -> Tuple[CallMeter, Optional[OfflineGuard]]:
     """The call meter of a run, with its offline guard (None when the arm is declared live) and its cassette, if any."""
     meter = CallMeter(args.max_calls)
-    guard = None if declared_live(config, component, impl, args.max_calls) else OfflineGuard(meter)
+    none_allowed = args.max_calls == 0 and not counts_calls(config, component, impl)      # nobody can count what it calls, so what could be a call is refused
+    guard = None if declared_live(config, component, impl, args.max_calls) and not none_allowed else OfflineGuard(meter, none_allowed)
     meter.offline = guard is not None
     chosen = cassette_folder(config, args.cassette)
     if args.cassette_only and not chosen:
@@ -390,6 +392,9 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     notes += tier_order_notes(config, component, impl, choice.cases, load_cases(component, config), choice.sample, args, say)
     meter, guard = make_meter(config, component, impl, args)
     fn = load_impl(impl, component, config)(meter)
+    if guard is None and inspect.isroutine(fn) and not counts_calls(config, component, impl):
+        fn = each_use_counts(fn, meter)
+        say(f"{impl} doesn't count the model calls it makes, so each time it is used counts as one, however many it makes inside, and what it costs isn't known")
     score = importlib.import_module(f"{component}.score")
     builds = foundations_to_compose(config, component, choice, say)
     with intents.one_state(config):    # only reads: asking whether each recorded version still holds

@@ -218,6 +218,7 @@ def first_selection(subject: Subject, proposal: Proposal, leader: Row, ranked: L
     rest = {row["impl"]: row for row in ranked}
     found = rival_decisions.decisions(rest, leader["impl"], subject.config.evaluation, subject.arms, subject.per_case, switching_policy.policy_for(subject.config, sid)) if len(rest) > 1 else []
     sure = bool(found) and all(d.outcome == "incumbent" and d.significant for d in found)
+    proposal.unsure = bool(found) and not sure
     proposal.selected_by = (f"selected {today} by esoi select --promote, the first choice here, on the solution's metric: {proposal.winner} "
                             f"{ranking.result_words(leader)} at {where} (cases_sha {leader.get('cases_sha', '')}, "
                             f"run {leader.get('date', '')} at {leader.get('git_sha', '')}); {others}" + (f"; {'sure' if sure else 'a best guess'}: " + "; ".join(d.text for d in found) if found else ""))

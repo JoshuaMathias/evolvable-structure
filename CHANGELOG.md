@@ -4,6 +4,14 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.27.0 (2027-01-01)
+
+- **A call budget holds for a plain function too.** `esoi run --max-calls 2` let a function that doesn't use ESOI's meter make every call, and reported none and $0. Each use of such a function now counts as one call, before it is made, and its cost is said to be unknown. With `--max-calls 0`, it can't reach another machine. Nothing to change, unless a function makes several calls for one answer: give it a smaller budget.
+- **`esoi compare` takes answers you already have:** name two columns in place of two functions, and nothing is called. With functions, it says when one reached another machine, which may cost money.
+- **`esoi compare --keep` calls each function once for each example**, where it did so twice, and lists one that may cost money under `paid_arms`, so that `esoi run --stale` leaves it out until you name it, and then asks only for what is new. For a comparison kept earlier, add that line yourself: `paid_arms = ["COMPONENT/NAME"]`.
+- **`SECURITY.md` says what two releases left out:** since 0.26.0 `esoi readmes` runs a `case_sources.py`, and since 0.26.1 every command that asks which results still count runs a `score.py` that reads its own cases.
+- **A lead that may be chance is no longer called a win.** The leaderboard says AHEAD or BEHIND, with how sure it is, and WIN or LOSS only for a lead that was shown. A script that looks for WIN in that text needs the new words too. A kept comparison also goes on counting answers that are wrong only as they are written.
+
 ## 0.26.1 (2027-01-01)
 
 - **A lead that wasn't tested no longer reads like one that is too small.** Where `score.py` reads its cases itself, ESOI didn't know which cases a result was measured on, left the test out, and said "not by enough to expect the same on other cases". It now tells such cases apart by what `load_cases()` gives back, and tests the lead. Where no test can be made, it says "whether that holds on other cases is not tested", and why. Earlier results still count; record such a comparison once more to have it tested: `esoi run COMPONENT --impl NAME --record` for each.

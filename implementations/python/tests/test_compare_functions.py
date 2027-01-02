@@ -87,6 +87,59 @@ def test_numbers_that_are_near_are_shown_and_a_few_exact_hits_dont_make_a_way_th
     assert "holds numbers" not in folder.compare()[1]
 
 
+PAID = """import sys
+def ask(name, answer):
+    with open("calls.log", "a") as log:
+        log.write(name + "\\n")
+    sys.audit("socket.connect", None, ("203.0.113.7", 443))      # as a client of a paid model does
+    return answer
+def by_word(text): return ask("by_word", {"small": "S", "tiny": "S", "medium": "M"}.get(text))
+def by_letter(text): return ask("by_letter", text[:1].upper())
+"""
+
+
+def test_functions_that_cost_money_are_asked_once_and_kept_apart_from_the_free_ones(folder):
+    (folder.root / "sizes.py").write_text(PAID, encoding="utf-8")
+    (folder.root / "examples.csv").write_text("text,size\nsmall,S\nmedium,M\nlarge,L\n", encoding="utf-8")
+    calls = lambda: len((folder.root / "calls.log").read_text().split())      # noqa: E731
+    code, said = folder.compare()
+    assert code == 0 and calls() == 6 and "by_word and by_letter used the network" in said and "COLUMN" in said and "once more for each example" in said, said
+    code, said = folder.compare("--keep", "size from text")
+    assert code == 0 and calls() == 12, said      # once for what is shown and kept, and not twice
+    assert "may cost money" in said and "--stale --include size_from_text/by-word" in said and 'paid_arms = ["size_from_text/by-word", "size_from_text/by-letter"]' in (folder.root / "esoi.toml").read_text()
+    assert folder.esoi("run", "--stale")[0] == 0 and calls() == 12
+    with open(folder.root / "examples.csv", "a", encoding="utf-8") as file:
+        file.write("tiny,S\n")
+    folder.esoi("run", "--stale")
+    assert calls() == 12
+    said = folder.esoi("run", "--stale", "--include", "size_from_text/by-word", "--include", "size_from_text/by-letter")[1]
+    assert calls() == 14, said      # the new example for both, and nothing else
+
+
+def test_a_budget_holds_for_a_function_that_counts_nothing_itself(folder):
+    (folder.root / "sizes.py").write_text(PAID, encoding="utf-8")
+    assert folder.compare("--keep", "size from text")[0] == 0
+    calls = lambda: len((folder.root / "calls.log").read_text().split())      # noqa: E731
+    before = calls()
+    code, said = folder.esoi("run", "size_from_text", "--impl", "by-word", "--fresh", "--keep-going", "to see all", "--force", "run-past-unsolved-failures: to see the budget", "--max-calls", "2")
+    assert calls() - before == 2 and code != 0 and "budget 2" in said and "counts as one" in said, said
+    code, said = folder.esoi("run", "size_from_text", "--impl", "by-word", "--fresh", "--keep-going", "to see all", "--force", "run-past-unsolved-failures: to see what is said")
+    assert calls() - before == 9 and "7 model calls" in said and "cost unknown" in said and "cost $0" not in said, said
+
+
+def test_answers_that_are_there_already_are_compared_without_a_call(folder):
+    (folder.root / "examples.csv").write_text("text,size,first,second\nsmall,S,S,S\nmedium,M,M,m\nlarge,L,L,\n", encoding="utf-8")
+    code, said = folder.compare(functions=("first", "second"))
+    lines = [line.split() for line in said.splitlines()]
+    assert code == 0 and ["first", "3", "0", "0"] in lines and ["second", "1", "1", "1"] in lines and "only written otherwise" in said and "nothing was called" in said, said
+    assert sorted(p.name for p in folder.root.iterdir()) == ["examples.csv", "sizes.py"]
+    code, said = folder.compare("--keep", "sizes", functions=("first", "second"))
+    assert code == 2 and "need no keeping" in said and not (folder.root / "esoi").exists()
+    code, said = folder.compare(functions=("sizes.py:by_word", "second"))      # one way that is called beside answers that are there
+    assert code == 0 and ["by_word", "3", "0", "0"] in [line.split() for line in said.splitlines()], said
+    assert folder.compare(functions=("first", "third"))[0] == 2 and folder.compare(functions=("first", "first"))[0] == 2
+
+
 def test_a_name_python_already_uses_is_refused_before_anything_is_written(folder):
     for name in ("sizes", "json"):
         code, said = folder.compare("--keep", name)
@@ -120,7 +173,7 @@ def test_an_error_in_a_function_is_counted_as_one_and_is_shown(folder):
 @pytest.mark.parametrize("functions, more, words", [
     (("sizes.py:by_word", "sizes.py:nothing"), (), "sizes.py has no function nothing"),
     (("nowhere.py:by_word",), (), "no file nowhere.py"),
-    (("by_word",), (), "is not FILE.py:FUNCTION"),
+    (("by_word",), (), "is neither FILE.py:FUNCTION"),
     (("sizes.py:by_word",), ("--expected", "colour"), "has no column 'colour'; it has text, size"),
     (("sizes.py:by_word",), ("--cases", "nowhere.csv"), "no file nowhere.csv"),
     (("sizes.py:by_two",), (), "say which columns to give it"),

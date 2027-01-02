@@ -165,7 +165,7 @@ def test_every_command_leads_with_what_a_call_runs_now(shop):
     first = "Selected implementation of greet-a-person: plain (a call runs plain now;"
     for command in (["select", "greet-a-person"], ["leaderboard"]):
         said = shop.esoi(*command)[1]
-        assert any(line.strip().startswith(first) for line in said.splitlines()) and said.lower().count("the metric prefers greet: `esoi select --promote greet-a-person`") == 1, said
+        assert any(line.strip().startswith(first) for line in said.splitlines()) and said.lower().count("the metric prefers greet, by a lead that may be chance: `esoi select --promote greet-a-person`") == 1, said
     assert "(selected: plain)" in shop.esoi("leaderboard")[1]
     shop.select("shout")   # nothing declares it: a real call fails, and the answer says so
     assert "a call fails now" in shop.esoi("spec", "show", "greet-a-person")[1]

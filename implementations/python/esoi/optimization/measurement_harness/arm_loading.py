@@ -1,10 +1,12 @@
 """Load an implementation (an arm) of a component: its wrapper, a module:function, or the one the code declares."""
 from __future__ import annotations
 
+import ast
 import functools
 import importlib
 import inspect
 import pkgutil
+import textwrap
 from typing import Any, Callable, Dict, List, Optional
 
 from esoi.optimization.measurement_harness.resource_metering.interface import CallMeter
@@ -55,6 +57,39 @@ def declared_build(config: Config, component: str, name: str) -> Optional[Callab
             return score.adapt(bound, meter)
         return lambda kind, args: bound(**args)
     return build
+
+
+def counts_calls(config: Config, component: str, impl: str) -> bool:
+    """Whether an arm is handed the meter and uses it, so that its model calls can be counted: the ``build(meter)`` of its file, or the ``adapt(implementation, meter)`` of its scorer. Without either it is a
+    plain function, and what it calls inside isn't seen."""
+    spec = variants.split(impl)[0]
+    if ":" in spec:
+        return uses(load_impl(spec, component, config), 0)
+    if spec in arm_files(config, component):
+        return uses(getattr(importlib.import_module(f"{component}.impls.{spec}"), "build", None), 0)
+    return uses(getattr(importlib.import_module(f"{component}.score"), "adapt", None), 1)
+
+
+def uses(fn: Any, at: int) -> bool:
+    """Whether a function does anything with the parameter it gets at this place. True for one whose code can't be read."""
+    if fn is None or getattr(fn, "counts_calls", None) is False:
+        return False
+    try:
+        name = list(inspect.signature(fn).parameters)[at]
+        tree = ast.parse(textwrap.dedent(inspect.getsource(inspect.unwrap(fn))))
+    except IndexError:
+        return False
+    except (TypeError, ValueError, OSError, SyntaxError):
+        return True
+    return any(isinstance(node, ast.Name) and node.id == name for node in ast.walk(tree))
+
+
+def each_use_counts(fn: Callable, meter: CallMeter) -> Callable:
+    """``fn``, with each use of it counted as one call before it is made, so that a budget holds for what can't count itself."""
+    def counted(*args: Any, **options: Any) -> Any:
+        meter.record()
+        return fn(*args, **options)
+    return counted
 
 
 def arm_targets(config: Config, component: str, impl: str) -> List[Any]:

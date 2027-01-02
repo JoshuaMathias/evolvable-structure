@@ -47,6 +47,7 @@ class CallMeter:
         self.max_calls = max_calls
         self.tokens_in = self.tokens_out = 0
         self.cost_usd = 0.0   # what a provider reports per call (informational on a subscription login)
+        self.waited = 0.0     # seconds that answers took which were given before this run (``labelled_cases.ALREADY``)
         self.attempted = 0    # model commands an offline run tried to start and the guard refused (see OfflineGuard)
         self.model: Optional[str] = None   # set by an implementation that pins a model, for the record
         self.cassette: Optional[cassettes.Cassette] = None   # opt-in record and replay of calls (esoi.optimization.measurement_harness.resource_metering.cassette); None: off

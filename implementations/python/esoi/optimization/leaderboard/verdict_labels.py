@@ -88,7 +88,7 @@ def in_words(label: str, detail: str) -> str:
     if label == "FAILED":
         return "GATE FAILED" if "gate case" in detail else "BELOW MINIMUM"
     said = next((words for words in (NOT_ENOUGH, NOT_TESTED) if words in detail), "")
-    return label + {"WIN": f" (ahead, {said})", "LOSS": f" (behind, {said})"}.get(label, "") if said else label
+    return {"WIN": f"AHEAD, {said}", "LOSS": f"BEHIND, {said}"}.get(label, label) if said else label
 
 
 def solution_verdicts(config: Config, solutions: List[Row], results: Optional[Dict[str, Rows]] = None,

@@ -68,7 +68,7 @@ def test_every_command_and_page_gives_the_one_answer_and_its_exit_code(shop, nam
         assert code == expected, (command, said)
         if command[0] == "run":
             continue
-        switches = "greet: `esoi select --promote greet-a-person` selects it" in said or "greet beats the selected plain" in said or "greet is to replace the selected plain" in said or "greet is ahead of the selected plain, but not by enough to expect the same on other cases\n  solutions.csv" in said
+        switches = "prefers greet: `esoi select --promote greet-a-person` selects it" in said or "prefers greet, by a lead that may be chance: `esoi select --promote greet-a-person` selects it" in said or "greet beats the selected plain" in said or "greet is to replace the selected plain" in said or "greet is ahead of the selected plain, but not by enough to expect the same on other cases\n  solutions.csv" in said
         assert switches == case.adopt, (command, said)
         assert case.sure or "beats" not in said and "better than" not in said, (command, said)      # no word is surer than the comparison
         if case.in_use_fails and not case.adopt:

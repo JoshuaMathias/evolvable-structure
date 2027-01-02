@@ -322,7 +322,7 @@ def say_solutions(config: Config, registry: Registry, results: Dict, history: Di
     """Print the verdict of each solution, by name and id; what the comparison of a component in ``told`` has already said is not said again."""
     if not registry.solutions:   # no program measures anything here: what people noted is already said above
         return
-    say("\nBy solution, as Name (id); commands take the id (WIN = ahead of every rival; TIE = no rival is shown better, so it stays; LOSS = another is ahead of it; "
+    say("\nBy solution, as Name (id); commands take the id (WIN = ahead of every rival; LOSS = another is ahead of it; AHEAD and BEHIND = the same, and not sure; TIE = no rival is shown better, so it stays; "
         "GATE FAILED or BELOW MINIMUM = it may not be used by its own metric, and no other may take its place; UNMEASURED = no rival was compared)")
     called = {r.get("solution_id", ""): " ".join((r.get("name") or "").split()) for r in registry.every_solution()}
     from esoi.optimization.leaderboard import selection_line

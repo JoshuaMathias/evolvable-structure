@@ -31,7 +31,7 @@ def preference(p) -> str:
         return ""
     if p.status not in ("promote", "propose"):
         return f"{p.winner} is ahead, and is not promoted: {p.reason}"
-    return f"the metric prefers {p.winner}{p.level}: " + (f"{p.reason}; a person decides: `{p.decide}`" if p.decide else f"`esoi select --promote {p.solution_id}{' --apply' if p.status == 'propose' else ''}` selects {p.winner if p.level else 'it'}")
+    return f"the metric prefers {p.winner}{p.level}{', by a lead that may be chance' if p.unsure else ''}: " + (f"{p.reason}; a person decides: `{p.decide}`" if p.decide else f"`esoi select --promote {p.solution_id}{' --apply' if p.status == 'propose' else ''}` selects {p.winner if p.level else 'it'}")
 
 
 def preferences(config, loaded: Optional[Any] = None, solution_id: str = "") -> Dict[str, str]:
