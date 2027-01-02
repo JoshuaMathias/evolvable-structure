@@ -274,7 +274,7 @@
 
 ### settle-what-is-next-in-a-period
 
-<!-- esoi-base: name=ba1f97c1 approach=796c9b36 purpose=31dd1857 description=b2fa0e79 out_of_scope=a2b39bd4 measures_of_success=b63dd484 milestones=ea8ea7aa limitations=1ba61e28 inputs=dadad761 outputs=ad880698 effects=dc937b59 usage_notes=2985162f application_question=387c64ad problem_ids=2554315e ideal_ids=298a5e95 metric_ids=29c2fc8c interface_name=a2c66176 implementations=c5059073 selected=c5059073 authoritative_metric_id=29c2fc8c milestones_sentence=0281a96e -->
+<!-- esoi-base: name=ba1f97c1 approach=796c9b36 purpose=31dd1857 description=7702cc66 out_of_scope=a2b39bd4 measures_of_success=b63dd484 milestones=ea8ea7aa limitations=a5807052 inputs=03d4d076 outputs=ad880698 effects=dc937b59 usage_notes=2985162f application_question=387c64ad problem_ids=2554315e ideal_ids=298a5e95 metric_ids=29c2fc8c interface_name=a2c66176 implementations=c5059073 selected=c5059073 authoritative_metric_id=29c2fc8c milestones_sentence=0281a96e -->
 
 > Chosen now: [One Call Checked Against What Was Given](#settle-what-is-next-in-a-periodone-call-checked-against-what-was-given) (it is the one selected).
 
@@ -284,7 +284,7 @@
 
 **Purpose:** Let anyone look at any length of time and leave knowing what comes first in it.
 
-**Description:** Everything held in a period is put before one question: what is next. Two to four perspectives each name their own focus, what it rests on and the best reason against it, and one is recommended with a first step that has a near date. Every branch (a quest, a project, an area) then gets a role: it leads, keeps going with one goal, or rests, and resting is an answer. Each shorter stretch one level down gets a purpose, as a solution is given its purpose before the rest of it is specified. The person may say in their own words what to change, as often as they like, and nothing is written until they confirm. Settling a year and settling a week are the same act with another label, so what is next is known at every level from the longest to the day.
+**Description:** Everything held in a period is put before one question: what is next. Two to four perspectives each name their own focus, what it rests on and the best reason against it, and one is recommended with a first step that has a near date. Every branch (a quest, a project, an area) then gets a role: it leads, keeps going with one goal, or rests, and resting is an answer. With many branches only those asked for get one, and the others rest. What an AI or another person does in a branch stands beside the person's own part and is never listed as their goal. Each shorter stretch one level down gets a purpose, as a solution is given its purpose before the rest of it is specified. The person may say in their own words what to change, as often as they like, and nothing is written until they confirm. Settling a year and settling a week are the same act with another label, so what is next is known at every level from the longest to the day.
 
 **Out of scope:** Dividing a measured milestone into goals. What is done inside a shorter stretch. Writing anything without a confirmation.
 
@@ -294,10 +294,10 @@
 - thirty-lives-settled
   - **Sentence:** Tier 4: for 27 of 30 unlike lives, across every level of period, the focus, every branch and every part are settled from what is known, with nothing invented.
 
-**Limitations:** It knows only what was recorded or said, so a life with few notes gets perspectives that hold loosely, and they say so.
+**Limitations:** It knows only what was recorded or said, so a life with few notes gets perspectives that hold loosely, and they say so. A redraft of a full period can still keep one thing more than the new focus leaves room for.
 
 **Inputs:**
-- scope (the period, its branches, its shorter stretches, what is known and what the person wrote)
+- scope (the period, its branches and who else works on them, its shorter stretches, what is known and what the person wrote)
 - before and feedback (the last draft and what to change in it, when there is one)
 
 **Outputs:**
@@ -385,15 +385,15 @@
 
 ### settle-what-is-next-in-a-period:one-call-checked-against-what-was-given
 
-<!-- esoi-base: name=223cfc9a description=f37932d2 advantages=9d15d4b4 disadvantages=cc1c5a27 artifacts=f1a7d73d solution_id=19a68186 uses_solution_ids=06474cab -->
+<!-- esoi-base: name=223cfc9a description=537be3d3 advantages=9d15d4b4 disadvantages=2eceb421 artifacts=f1a7d73d solution_id=19a68186 uses_solution_ids=06474cab -->
 
 **Name:** One Call Checked Against What Was Given
 
-**Description:** One model call settles focus, branches and parts against each other. Code then drops every branch, part and source that was not given, lets one branch lead, keeps the first step near, and lists what was forgotten.
+**Description:** One model call settles focus, branches and parts against each other, and a second reads the draft against what was given and mends only what does not hold. Code drops every branch, part, person and source that was not given, lets one branch lead, keeps the first step near, and lists what was forgotten. A redraft changes what was asked and what follows from it, and says what changed.
 
 **Advantages:** The parts of the plan agree with each other, and a made up source cannot reach the person.
 
-**Disadvantages:** A very large life makes one long reply, and how well a perspective holds is read from the number and kinds of its sources, not from their quality.
+**Disadvantages:** Two calls take longer than one. A very large life makes one long reply, and how well a perspective holds is read from the number and kinds of its sources, not from their quality.
 
 **Artifacts:**
 - [implementations/python/esoi/optimization/plan_in_periods/settle_period.py::OneCallCheckedAgainstWhatWasGiven](settle_period.py)

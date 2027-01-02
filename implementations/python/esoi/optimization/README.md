@@ -410,7 +410,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Optimize intent](../README.md)
 - **Entry call:** `esoi.run("settle-what-is-next-in-a-period", ...)`
-- **Selected implementation:** **[One Call Checked Against What Was Given](plan_in_periods/SPECS.md#settle-what-is-next-in-a-periodone-call-checked-against-what-was-given):** One model call settles focus, branches and parts against each other. Code then drops every branch, part and source that was not given, lets one branch lead, keeps the first step near, and lists what was forgotten.
+- **Selected implementation:** **[One Call Checked Against What Was Given](plan_in_periods/SPECS.md#settle-what-is-next-in-a-periodone-call-checked-against-what-was-given):** One model call settles focus, branches and parts against each other, and a second reads the draft against what was given and mends only what does not hold. Code drops every branch, part, person and source that was not given, lets one branch lead, keeps the first step near, and lists what was forgotten. A redraft changes what was asked and what follows from it, and says what changed.
 - **Latest result:** not measured yet
 - **Metric:** **[Check answers against labels](plan_in_periods/SPECS.md#metric-for-settle-what-is-next-in-a-period):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
   - **Formula:** [(labelled-answer-check, 1)]
