@@ -105,6 +105,8 @@ learn more, add cases.
 judgements carry less than thirty independent people would, and p is too small. A cascade stage marked `by=ai` or `by=both` with a `lead=significant` requirement says so in its
 verdict; for any other metric judged by an AI, read p with that in mind and check the judges against people.
 
+Where cases belong together, such as the hours of one day, give each a `together` (in `esoi compare`, `--together COLUMN`): the leads of a group are added up, and each group is one in the test.
+
 One procedure decides everywhere: a cascade stage that asks for `lead=significant:0.05` uses the same test, with the same corrections, as `esoi leaderboard`.
 
 Every pass rate is shown with its 95% Wilson interval, and every verdict with the difference between the two arms, which shows how little a small sample says.

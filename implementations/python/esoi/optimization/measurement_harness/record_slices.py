@@ -26,7 +26,7 @@ def record_slices(config: Config, component: str, circs: List[Circumstance], sum
     write_per_case(config, [dict(key, case_id=str(c["id"]), heldout="yes" if c.get("heldout") else "", ok="1" if r["ok"] else "0",
                                  calls=r["calls"], tokens_in=r["tokens_in"], tokens_out=r["tokens_out"], seconds=r["seconds"], cost_usd="" if costs[i] is None else costs[i],
                                  circumstances=";".join(case_circumstances(circs, c)),
-                                 score=scores[i] if scores else "", gate="yes" if gate_cases.is_gate(c) else "") for i, (c, r) in enumerate(zip(cases, rows))])
+                                 score=scores[i] if scores else "", gate="yes" if gate_cases.is_gate(c) else "", together=str(c.get("together") or "")) for i, (c, r) in enumerate(zip(cases, rows))])
     if not circs:
         return []   # no circumstances: no derived slice rows, but the per-case outcomes still support the paired test
     written = []

@@ -154,26 +154,52 @@ different positions, because the same game played twice is one game.
 
 ## When a case is more than right or wrong
 
-A forecast that is off by 2 mm is better than one that is off by 8, and "passed" doesn't show it. Give each case a score between 0 and 1, where 1 is best, in the `score.py` of the component:
+A forecast that is off by 2 mm is better than one that is off by 8, and "passed" doesn't show it. First let `esoi compare` keep the comparison, which writes everything that has to be there. With a table
+`depths.csv`, the right answer in its column `came`, and two functions in `forecast.py`:
 
-```python
-def score_case(fn, case):
-    error = abs(fn(case["kind"], case["args"]) - case["expect"])          # in mm
-    return {"ok": error <= 10, "score": max(0, 1 - error / 10)}           # exact is 1, and 10 mm or more is 0
+```bash
+esoi compare forecast.py:last_week forecast.py:four_weeks --cases depths.csv --expected came --keep "forecast the depth"
 ```
 
-`score` is how well it did, and `ok` is whether it is acceptable at all: with no limit to what is acceptable, every case passes, and only the score says anything. In place of the 10, take the largest error any of your ways could make, the same for all of them: one that is further off than that counts no worse. To read the average in your own unit too, add `"note": f"{error} mm off"` for each case and an `aggregate(rows)` that gives back figures with names, such as `{"average_error_mm": 2.1}`: it gets the results of all cases, and its figures stand beside the result. They decide nothing.
+Then give each case a score between 0 and 1, where 1 is best. Add this at the end of the `score.py` in `evaluation/components/forecast_the_depth/`, where it takes the place of right or wrong:
 
-Your cases can stay in the file where they are: read them in a `load_cases()` in `score.py` that gives back a list, each with an `id`.
+```python
+LARGEST = 10      # mm: further off than that counts no worse
 
-Then say in `esoi.toml` that the scores decide:
+
+def score_case(fn, case):
+    error = abs(float(fn("", case["args"])) - float(case["expect"]))
+    return {"ok": True, "score": max(0, 1 - error / LARGEST), "note": f"{error:.1f} mm off"}
+
+
+def aggregate(rows):
+    return {"average error in mm": round(sum(float(row["note"].split()[0]) for row in rows) / len(rows), 2)}
+```
+
+- For `LARGEST`, take the largest error that any of your ways could make, the same for all of them.
+- Where **too little is worse than too much**, or the other way round, let the error say so: `error = missing * 300 + extra * 30`.
+- `ok` is whether it is acceptable at all. With no limit, every case passes, and only the score says anything.
+- What `aggregate` gives back stands beside the result and decides nothing.
+
+Say in `esoi.toml` that the scores decide, measure, and look:
 
 ```toml
 [balance.forecast_the_depth]
 weights = { accuracy = 1 }
 ```
 
-`esoi run forecast_the_depth --impl NAME --record` records the average score, and `esoi leaderboard` compares the implementations case by case on it ([how sure that is](../explanation/choosing-by-metric.md)). To let cost and time count too, give them a weight and a budget ([one number](write-a-cascade-that-stays-one-number.md)).
+```bash
+esoi run --stale --all
+esoi leaderboard
+```
+
+`esoi leaderboard` compares them case by case on the score ([how sure that is](../explanation/choosing-by-metric.md)). After you add a line to the table, run both again. To try another way, add a line with
+`register(...)` to `score.py`, as the ones there. To let cost and time count too, give them a weight and a budget ([one number](write-a-cascade-that-stays-one-number.md)).
+
+**Cases that belong together**, such as the hours of one day or the orders of one customer, are alike, and counted one by one they make a lead look surer than it is. Name the column that says so,
+`--together day`, and for how sure the result is, each day counts once. In a `load_cases()` of your own, give each case a `together`.
+
+Cases of any other form, or from another place, come from a `load_cases()` in `score.py` that gives back a list, each with an `id`. Delete a `cases.json` that only held an example.
 
 ## When to run what
 

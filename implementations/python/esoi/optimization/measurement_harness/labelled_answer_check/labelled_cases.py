@@ -49,6 +49,7 @@ class Labels:
     empty: Optional[float] = None
     never_miss: str = ""      # the right answer that may never be missed: each of its cases must pass
     among_first: int = 0      # of an answer that is a list, how many of the first ones may hold the right one; 0: a list is an answer like any other
+    together: str = ""      # the column that says which cases belong together, such as the day of an hour
     answers: Tuple[str, ...] = ()      # the columns that hold answers given before, which are compared like a function's
     left_out: List[int] = field(default_factory=list, compare=False)      # the lines with only empty cells, once the cases are read
 
@@ -64,13 +65,15 @@ class Labels:
         if not rows:
             raise SetupError(f"{self.path.name} has no examples")
         columns = [c for c in rows[0] if c]
+        if self.together and (self.together not in columns or self.together == self.expected):
+            raise SetupError(f"{self.path.name} has no column {self.together!r} that could say which lines belong together; it has {', '.join(columns)}")
         if self.expected in self.given:
             raise SetupError(f"The column {self.expected} holds the right answers, so it can't be given to the functions too. To judge an answer by a rule of your own, give each case a score: \"When a case is more than right or wrong\" in docs/how-to/apply-with-tools.md. For a list with the right one among the first: --among-first 3")
         out, seen, met = [], {}, set()
         for row in rows:
             if short := next((c for c in (self.expected, *self.given) if row[c] is None), ""):
                 raise SetupError(f"{self.path.name} has a line without a cell for {short}: {', '.join(v for v in row.values() if v)}. Leave the cell empty, with its separator, if no answer is right")
-            inputs = {c: row[c] or "" for c in columns if c != self.expected and c not in self.answers and (c not in MARKS or c in self.given)}
+            inputs = {c: row[c] or "" for c in columns if c != self.expected and c not in self.answers and (c not in (*MARKS, self.together) or c in self.given)}
             expect, asked = as_text(row[self.expected]), self.shown(list(inputs))
             name = row.get("id") or " | ".join(inputs[c] for c in asked) or "(nothing)"
             marks = {column: column not in self.given and marked(row, column, f"{self.path.name}, example {name}") for column in MARKS}
@@ -79,7 +82,7 @@ class Labels:
                 name = name.replace(gate_cases.SEPARATOR, ",")
             seen[name] = seen.get(name, 0) + 1
             same = (row.get("id"), *(inputs[c] for c in asked), expect)
-            out.append({"id": name if seen[name] == 1 else f"{name} ({seen[name]})", "args": inputs, "expect": expect, **marks, "repeats": same in met, **({"answers": {c: row[c] or "" for c in self.answers}} if self.answers else {})})
+            out.append({"id": name if seen[name] == 1 else f"{name} ({seen[name]})", "args": inputs, "expect": expect, **marks, "repeats": same in met, **({"together": row[self.together]} if self.together and row[self.together] else {}), **({"answers": {c: row[c] or "" for c in self.answers}} if self.answers else {})})
             met.add(same)
         if self.never_miss and not any(judge(self.never_miss, case["expect"]) == RIGHT for case in out):
             raise SetupError(f"No line of {self.path.name} has {self.never_miss} in the column {self.expected}, so there is nothing that --never-miss could hold to")
@@ -242,9 +245,9 @@ def almost(answer: str, expect: str) -> bool:
     return bool(one) and one == other
 
 
-def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] = None, given: Tuple[str, ...] = (), never_miss: str = "", among_first: int = 0) -> Tuple[Callable, Callable, Callable, Callable]:
+def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] = None, given: Tuple[str, ...] = (), never_miss: str = "", among_first: int = 0, together: str = "") -> Tuple[Callable, Callable, Callable, Callable]:
     """``load_cases, score_case, adapt, aggregate`` for the ``score.py`` of a component, whose ``__file__`` is ``score_file`` and from whose folder ``cases`` is found."""
-    labels = Labels(Path(os.path.normpath(Path(score_file).parent / cases)), expected, given, empty, never_miss, among_first)
+    labels = Labels(Path(os.path.normpath(Path(score_file).parent / cases)), expected, given, empty, never_miss, among_first, together)
 
     def load_cases() -> List[Dict[str, Any]]:
         from esoi.optimization.measurement_harness.run_errors import SetupError

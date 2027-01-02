@@ -148,6 +148,15 @@ def power_of_signs(cases: int, differ: float, lean: float, alpha: float) -> floa
     return math.fsum(often * math.fsum(binomial(k, (1 + lean) / 2)[leads_needed(k, alpha):]) for k, often in enumerate(binomial(cases, differ)) if often > 1e-7)
 
 
+def by_group(leads: Mapping[str, int], groups: Mapping[str, str]) -> List[int]:
+    """The leads of the cases that belong together added up, so that a day with eight hours is one chance to be lucky and not eight; a case of no group stands for itself."""
+    sums: Dict[Tuple[bool, str], int] = {}
+    for case, lead in leads.items():
+        key = (True, groups[case]) if groups.get(case) else (False, case)
+        sums[key] = sums.get(key, 0) + lead
+    return list(sums.values())
+
+
 def sign_test_greater(wins: int, losses: int) -> float:
     """Exact one-sided p-value that the arm with ``wins`` cases ahead is better than the one with ``losses`` cases ahead:
     the chance of at least ``wins`` heads in ``wins + losses`` fair coin flips. Cases that tie are left out by the caller; with

@@ -123,6 +123,7 @@ class Inputs:
         self.code = [(self.root / p).resolve() for p in [*(p for p in own_code_paths(config) if not p.startswith(":(")), config.evaluation_dir]]
         self.passing = [*installed(), Path(tempfile.gettempdir()).resolve(), Path(__file__).resolve().parents[2], (self.root / ".git")]
         self.logs = {(self.root / p).resolve() for p in config.written_by_runs}
+        self.beside = [p for name in config.python_path if not (p := (self.root / name).resolve()).is_relative_to(self.root) and p != Path(__file__).resolve().parents[3]]      # code kept beside the project, which its own commits don't show
         self.static: Optional[str] = None
         self.placed: Dict[str, Optional[Path]] = {}      # the file of each module met, or None for one that is not of the project: asked at every case, and there are hundreds
 
@@ -143,7 +144,7 @@ class Inputs:
         names = {name for module in [*sys.modules.values(), *project_modules()] if isinstance(name := getattr(module, "__file__", None), str)}
         for name in names - self.placed.keys():
             path = Path(name).resolve()
-            mine = path.suffix == ".py" and path.is_relative_to(self.root) and "site-packages" not in path.parts and not any(
+            mine = path.suffix == ".py" and "site-packages" not in path.parts and (path.is_relative_to(self.root) or any(path.is_relative_to(p) for p in self.beside)) and not any(
                 path.is_relative_to(p) for p in [*self.code, *(p for p in self.passing if p != self.root and p.is_relative_to(self.root))])
             self.placed[name] = path if mine else None
         return [path for name in names if (path := self.placed[name]) is not None]

@@ -82,8 +82,10 @@ def failed_or(label: str, detail: str, own: Optional[Row], declared=None) -> Tup
 
 def outcome_label(found: list) -> Tuple[str, str]:
     """``(label, detail)`` from the decisions against each rival: LOSS if one should replace the selected arm, WIN if it beat all, else TIE."""
-    text = "; ".join(d.text for d in sorted(found, key=lambda d: d.rival))
-    if replacing(found):
+    first = {id(d): 0 if d.significant else 1 for d in replacing(found)}      # who is to replace it leads the line, and before all others who is shown to be better
+    found = sorted(found, key=lambda d: (first.get(id(d), 2), d.rival))
+    text = "; ".join(d.text for d in found)
+    if first:
         return "LOSS", text
     if all(d.basis == NO_VERDICT for d in found):
         return "UNMEASURED", text
@@ -94,7 +96,8 @@ def in_words(label: str, detail: str) -> str:
     """The label as it is printed, no surer than the comparison is."""
     if label == "FAILED":
         return "GATE FAILED" if "gate case" in detail else "BELOW MINIMUM"
-    said = next((words for words in (NOT_ENOUGH, NOT_TESTED) if words in detail), "")
+    about = detail.partition("; ")[0] if label == "LOSS" else detail      # one that is shown better is enough for a loss, and a win needs every one
+    said = next((words for words in (NOT_ENOUGH, NOT_TESTED) if words in about), "")
     return {"WIN": f"AHEAD, {said}", "LOSS": f"BEHIND, {said}"}.get(label, label) if said else label
 
 

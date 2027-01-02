@@ -19,7 +19,7 @@ def run_compare(config, args: argparse.Namespace) -> int:
     from esoi.optimization.measurement_harness.labelled_answer_check.compare_functions import run_cli
     from esoi.optimization.measurement_harness.run_errors import RunError
     try:
-        return run_cli(args.functions, args.cases, args.expected, args.input, args.empty, args.keep, never_miss=args.never_miss, among_first=args.among_first)
+        return run_cli(args.functions, args.cases, args.expected, args.input, args.empty, args.keep, never_miss=args.never_miss, among_first=args.among_first, together=args.together)
     except (RunError, ValueError, OSError) as error:
         print(failure(f"{error}"), file=sys.stderr)
         return 2
@@ -247,6 +247,7 @@ compare | needs_config=False | Which of two functions gets more of your own exam
     --expected | required=True metavar=COLUMN | The column with the right answer; an empty cell means that no answer is right
     --input | default= metavar=COLUMNS | The columns to give the function, in order and with commas between them (needed only when the names don't show it)
     --empty | type=float default=None metavar=WORTH | What an empty answer is worth, from 0 (as bad as a wrong one, which is the default) to 1 (as good as a right one)
+    --together | default= metavar=COLUMN | The column that says which lines belong together, such as the day of an hour or the customer of an order: they are alike, so together they count as one for how sure the result is
     --among-first | type=int default=0 metavar=NUMBER | For functions that give back a list, as a search does: right when the right answer is among so many of the first ones
     --never-miss | default= metavar=ANSWER | A right answer that no function may miss, such as the True of a fault: one that misses it anywhere may not be adopted, however many others it gets right
     --keep | default= metavar=NAME | Keep the comparison under this name in the ESOI project here (one is started if there is none), so that `esoi run --stale` repeats it

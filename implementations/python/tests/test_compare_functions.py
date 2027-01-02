@@ -172,7 +172,7 @@ def test_what_so_many_examples_are_said_to_show_they_show_eight_times_in_ten(cas
     from esoi.optimization.leaderboard import stats
     from esoi.optimization.measurement_harness.labelled_answer_check import compare_functions
     from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import RIGHT, WRONG
-    draw, labels = random.Random(1), type("Labels", (), {"worth": staticmethod(lambda outcome: float(outcome == RIGHT))})
+    draw, labels = random.Random(1), type("Labels", (), {"worth": staticmethod(lambda outcome: float(outcome == RIGHT)), "together": ""})
     pairs = [(RIGHT, WRONG) if at % 2 else (WRONG, RIGHT) for at in range(differ)] + [(RIGHT, RIGHT)] * (cases - differ)
     said = compare_functions.can_show(*(compare_functions.Way(name, name, [], [pair[at] for pair in pairs], []) for at, name in enumerate(("one", "two"))), labels)
 
@@ -284,6 +284,75 @@ def test_a_mark_on_a_case_does_not_change_the_case(rules):
     rules.esoi("run", "--stale", "--all")
     said = rules.esoi("select", "--promote", "--dry-run")[1]
     assert "changed high" not in said and "taken out or changed" not in said, said
+
+
+def test_the_guide_to_scores_works_as_it_stands_and_notices_a_new_line(folder):
+    guide = (Path(__file__).parents[3] / "docs/how-to/apply-with-tools.md").read_text(encoding="utf-8").split("## When a case is more than right or wrong")[1].split("\n## ")[0]
+    code = lambda kind: re.findall(rf"```{kind}\n(.*?)```", guide, re.S)      # noqa: E731
+    (folder.root / "forecast.py").write_text("def last_week(depth): return float(depth) + 1\ndef four_weeks(depth): return float(depth) + 6\n", encoding="utf-8")
+    (folder.root / "depths.csv").write_text("depth,came\n" + "".join(f"{n},{n}\n" for n in range(3, 11)), encoding="utf-8")
+    assert folder.esoi(*shlex.split(code("bash")[0].strip())[1:])[0] == 0
+    with open(folder.root / "evaluation/components/forecast_the_depth/score.py", "a", encoding="utf-8") as file:
+        file.write("\n\n" + code("python")[0])
+    with open(folder.root / "esoi.toml", "a", encoding="utf-8") as file:
+        file.write("\n" + code("toml")[0])
+    folder.commit()
+    first, second = ([*shlex.split(line)[1:]] for line in code("bash")[1].strip().splitlines())
+    folder.esoi(*first)
+    board = folder.esoi(*second)[1]
+    assert "score 0.9 (8/8 passed)" in board and "score 0.4 (8/8 passed)" in board and "average error in mm=6.0" in board, board
+    with open(folder.root / "depths.csv", "a", encoding="utf-8") as file:
+        file.write("20,20\n")
+    assert "recorded on other cases" in folder.esoi("run", "--stale", "--plan")[1]
+
+
+def test_an_example_left_beside_cases_from_elsewhere_hides_no_change_of_them(folder):
+    assert folder.compare("--keep", "size from text")[0] == 0
+    place = folder.root / "evaluation/components/size_from_text"
+    (place / "score.py").write_text((place / "score.py").read_text(encoding="utf-8").replace("CASES = ", "TABLE = ").replace("__file__, CASES", "__file__, TABLE").replace("load_cases, score_case", "read, score_case")
+                                    + "\n\ndef load_cases():\n    return read()\n", encoding="utf-8")
+    (place / "cases.json").write_text("[]", encoding="utf-8")
+    folder.commit()
+    folder.esoi("run", "--stale", "--all")
+    with open(folder.root / "examples.csv", "a", encoding="utf-8") as file:
+        file.write("petite,S\n")
+    assert "recorded on other cases" in folder.esoi("run", "--stale", "--plan")[1]
+
+
+def test_code_beside_the_project_that_changes_makes_its_results_old(folder):
+    (folder.root / "examples.csv").write_text("text,size\nsmall,S\nlarge,L\n", encoding="utf-8")
+    assert folder.compare("--keep", "size from text")[0] == 0
+    beside = folder.root.parent / f"{folder.root.name}-beside"
+    beside.mkdir()
+    (beside / "their_rules.py").write_text("def rule(text): return text[:1].upper()\n", encoding="utf-8")
+    (folder.root / "sizes.py").write_text("from their_rules import rule\ndef by_word(text): return rule(text)\ndef by_letter(text): return rule(text)\n", encoding="utf-8")
+    settings = folder.root / "esoi.toml"
+    settings.write_text(f'python_path = ["../{beside.name}"]\n' + settings.read_text(encoding="utf-8"), encoding="utf-8")
+    folder.commit()
+    folder.esoi("run", "--stale", "--all")
+    assert folder.esoi("run", "--stale", "--plan")[1].count("current") == 2
+    (beside / "their_rules.py").write_text("def rule(text): return 'S'\n", encoding="utf-8")
+    said = folder.esoi("run", "--stale", "--plan")[1]
+    assert said.count("stale") >= 2 and "their_rules.py" in said, said
+
+
+def test_cases_that_belong_together_count_as_one_for_how_sure_it_is(folder):
+    """Ten hours of one day that all favour one way are one day, and say nothing yet; ten days do."""
+    (folder.root / "sizes.py").write_text("def first(text): return 'no'\ndef second(text): return 'yes'\n", encoding="utf-8")
+    ask = lambda *more: folder.esoi("compare", "sizes.py:first", "sizes.py:second", "--cases", "examples.csv", "--expected", "good", *more)      # noqa: E731
+    write = lambda day: (folder.root / "examples.csv").write_text("text,day,good\n" + "".join(f"{n},{day(n)},yes\n" for n in range(10)), encoding="utf-8")      # noqa: E731
+    write(lambda n: "Monday")
+    assert "So second is better" in ask("--input", "text")[1]
+    said = ask("--together", "day")[1]
+    assert "1 group." in said and "about 100 of 100 such files" in said and "not by enough" in said and "reliably show" not in said, said
+    write(lambda n: f"day {n}")
+    assert "So second is better" in ask("--together", "day", "--keep", "good or not")[1]
+    write(lambda n: "Monday" if n < 9 else "")      # the last stands for itself
+    folder.commit()
+    folder.esoi("run", "--stale", "--all")
+    board = folder.esoi("leaderboard")[1]
+    assert "p=0.5, 2 of 2 groups of cases that belong together (10 cases) disagree" in board, board
+    assert ask("--together", "week")[0] == 2
 
 
 def test_a_name_python_already_uses_is_refused_before_anything_is_written(folder):

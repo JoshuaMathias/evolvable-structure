@@ -191,11 +191,12 @@ def doubts(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     return lines
 
 
-def leads(ways: List[Way], labels: Labels) -> List[Tuple[str, bool, float]]:
+def leads(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List[Tuple[str, bool, float]]:
     """For the first way beside each other one: which is ahead ('' for neither), whether that is sure by the test every comparison of ESOI uses, and the test's p. Sure is what holds after Holm's correction
     for all of them, by what the leaderboard asks of a first look, so that a comparison that is kept says the same there."""
     kept = [[round(labels.worth(one) * rival_decisions.SCORE_UNITS) for one in way.outcomes] for way in ways]
-    chances = [stats.sign_flip(tuple(a - b for a, b in zip(kept[0], other)))[0] for other in kept[1:]]
+    groups = {str(at): case["together"] for at, case in enumerate(cases) if case.get("together")}
+    chances = [stats.sign_flip(tuple(stats.by_group({str(at): a - b for at, (a, b) in enumerate(zip(kept[0], other))}, groups)))[0] for other in kept[1:]]
     ahead = [average(ways[0], labels) - average(other, labels) for other in ways[1:]]
     return [((ways[0].name if lead > 0 else other.name) if lead else "", bool(lead) and corrected < stats.spending_alpha(stats.ALPHA, 1), chance)
             for other, lead, chance, corrected in zip(ways[1:], ahead, chances, stats.holm(chances))]
@@ -262,6 +263,8 @@ def can_show(first: Way, second: Way, labels: Labels) -> str:
     as often as here, or as often as such a lead needs, because nobody leads by more than the share on which they differ."""
     gaps = [abs(labels.worth(a) - labels.worth(b)) for a, b in zip(first.outcomes, second.outcomes)]
     apart = [gap for gap in gaps if gap]
+    if labels.together:      # how alike the cases of a group are isn't known, and it decides how many more it takes
+        return "That doesn't make them equally good."
     size, often, alpha = math.fsum(apart) / len(apart), len(apart) / len(gaps), stats.spending_alpha(stats.ALPHA, 1)      # what one difference counts, and on how many lines there is one
     def shows(cases: int, lead: float) -> bool:
         return stats.power_of_signs(cases, max(often, lead / size), min(1.0, lead / size / max(often, lead / size)), alpha) >= 0.8
@@ -297,6 +300,9 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     lines = [f"{amount(len(cases), 'example')} in {labels.path.name}" + (f". In {without} the {labels.expected} is empty: there, an empty answer is the right one" if without else "")]
     if said := repeated(cases):
         lines.append(f"{said}. Every line is counted.")
+    if groups := {case["together"] for case in cases if case.get("together")}:
+        alone = sum(not case.get("together") for case in cases)
+        lines.append(f"Lines with the same {labels.together} belong together and count as one for how sure it is: {amount(len(groups), 'group')}" + (f", and {amount(alone, 'line')} without one" if alone else "") + ".")
     if left := labels.left_out:
         lines.append(f"{amount(len(left), 'line')} there {'has' if len(left) == 1 else 'have'} only empty cells and {'is' if len(left) == 1 else 'are'} left out: line {brief(', '.join(map(str, left)))}.")
     asked: Dict[Any, str] = {}
@@ -339,7 +345,7 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
         lines += table([["", labels.expected, *(w.name for w in ways)]] + [[brief(cases[at]["id"]), brief(cases[at]["expect"]) or "(empty)", *(
             f"{brief(w.answers[at]) or '(empty)'}{', right' if w.outcomes[at] == RIGHT else ''}" for w in ways)] for at in differ])
     if comparable:
-        for other, lead, single in zip(ways[1:], leads(ways, labels), leads([once(way, cases) for way in ways], labels)):
+        for other, lead, single in zip(ways[1:], leads(ways, labels, cases), leads([once(way, cases) for way in ways], labels, [case for case in cases if not case["repeats"]])):
             lines += ["", how_sure(ways[0], other, labels, cases, lead, single, len(ways), off_by((ways[0], other), labels, cases))]
         held = [way for way in ways if all(outcome == RIGHT for case, outcome in zip(cases, way.outcomes) if case["gate"])]
         if len(ways) > 1 and len(held) < len(ways):
@@ -380,7 +386,7 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
     names = [newsolution.slug(w.name.replace(".py:", " ")) for w in ways]
     if len(set(names)) < len(ways):
         raise SetupError("Two of the functions would get one name here, so they can't be kept as two ways: rename one")
-    options = (f", empty={labels.empty:g}" if labels.empty is not None else "") + (f", given={labels.given!r}" if labels.given else "") + (f", never_miss={json.dumps(labels.never_miss, ensure_ascii=False)}" if labels.never_miss else "") + (f", among_first={labels.among_first}" if labels.among_first else "")
+    options = (f", empty={labels.empty:g}" if labels.empty is not None else "") + (f", given={labels.given!r}" if labels.given else "") + (f", never_miss={json.dumps(labels.never_miss, ensure_ascii=False)}" if labels.never_miss else "") + (f", among_first={labels.among_first}" if labels.among_first else "") + (f", together={json.dumps(labels.together, ensure_ascii=False)}" if labels.together else "")
     folder.mkdir(parents=True)
     score = folder / "score.py"
     score.write_text(SCORE.format(title=newsolution.declarations.title(sid), cases=json.dumps(Path(os.path.relpath(labels.path.resolve(), folder.resolve())).as_posix(), ensure_ascii=False), expected=json.dumps(labels.expected, ensure_ascii=False), options=options,
@@ -437,14 +443,14 @@ def place_of(way: Way, config) -> str:
     return f"{file.relative_to(config.root.resolve()).as_posix()}:{function}" if file.is_relative_to(config.root.resolve()) else ""
 
 
-def run_cli(functions: List[str], cases: str, expected: str, given: str = "", empty: Optional[float] = None, name: str = "", say: Callable[[str], None] = print, never_miss: str = "", among_first: int = 0) -> int:
+def run_cli(functions: List[str], cases: str, expected: str, given: str = "", empty: Optional[float] = None, name: str = "", say: Callable[[str], None] = print, never_miss: str = "", among_first: int = 0, together: str = "") -> int:
     """``esoi compare FILE.py:FUNCTION ... --cases FILE.csv --expected COLUMN``. 0 when the comparison was made, whatever it says; 2 when it could not be."""
     sys.dont_write_bytecode = True      # not even a __pycache__ is left in the person's folder
     if empty is not None and not 0 <= empty < 1:
         raise SetupError(f"--empty is what an empty answer is worth between a wrong one (0) and a right one (1), not {empty:g}")
     if among_first < 0:
         raise SetupError(f"--among-first takes how many of the first answers count, such as 3, not {among_first}")
-    labels = Labels(Path(cases), expected, tuple(c.strip() for c in given.split(",") if c.strip()), empty, never_miss, among_first)
+    labels = Labels(Path(cases), expected, tuple(c.strip() for c in given.split(",") if c.strip()), empty, never_miss, among_first, together)
     labels = dataclasses.replace(labels, answers=columns_among(functions, labels))
     if name and labels.answers:
         raise SetupError("Answers that stand in the table need no keeping, because comparing them calls nothing: add a line, and run the same command without --keep again")

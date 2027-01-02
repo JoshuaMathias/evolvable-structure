@@ -363,6 +363,14 @@ def test_results_that_are_there_are_tested_also_when_the_selected_one_has_none()
     assert label == "UNMEASURED" and "a" in detail and "p=" in detail and "no test was possible" not in detail, detail
 
 
+def test_the_verdict_begins_with_the_rival_that_is_shown_to_be_better():
+    from types import SimpleNamespace as Made
+    found = [Made(rival="aside", outcome="incumbent", switch=False, significant=False, basis="significance", text=f"own is ahead of aside, {rival_decisions.NOT_ENOUGH}", own={}, other={"impl": "aside"}, chosen_on=None),
+             Made(rival="zest", outcome="rival", switch=True, significant=True, basis="significance", text="zest is better than own", own={}, other=row("zest", 9), chosen_on=None)]
+    label, detail = verdict_labels.outcome_label(found)
+    assert label == "LOSS" and detail.startswith("zest is better than own; ") and verdict_labels.in_words(label, detail) == "LOSS"
+
+
 def test_best_guess_selects_the_best_point_estimate_or_nothing_on_an_exact_tie():
     assert rival_decisions.best_guess(rows(row("a", 5), row("b", 7), row("c", 6)))[0] == "b"
     arm, why = rival_decisions.best_guess(rows(row("a", 6), row("b", 6)))

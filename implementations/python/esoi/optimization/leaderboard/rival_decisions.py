@@ -372,18 +372,24 @@ def grown(history: Optional[Dict[str, List[Row]]], own: Row, rival: Row) -> bool
     return bool((fewer[0] & fewer[1]) - {own.get("cases_sha"), "", None})
 
 
+def belonging(per_case: Optional[List[Row]], own: Row) -> Dict[str, str]:
+    """``{case id: what it belongs to}``, such as the day of an hour, for the cases of a result that say so (``together``). Empty for most."""
+    return {row["case_id"]: row["together"] for row in per_case or [] if row.get("together") and row.get("component") == own.get("component") and row.get("cases_sha") == own.get("cases_sha")}
+
+
 def exact_test_of(per_case: Optional[List[Row]], own: Row, rival: Row, policy: Policy) -> Optional[PairTest]:
     """The exact test of one pair before any correction: paired when the outcomes of the same cases are kept for both, else Fisher on the pass counts (which
     says it is unpaired), else ``None``."""
     found = case_leads(per_case, own, rival)
     if found is not None:
-        leads, test = tuple(found[0].values()), found[1]
+        groups = belonging(per_case, own)
+        leads, test = (tuple(stats.by_group(found[0], groups)), "exact sign-flip test on the cases that belong together, each group as one") if groups else (tuple(found[0].values()), found[1])
         differ, toward, shared = sum(map(bool, leads)), sum(leads), len(leads)
         two, exact = stats.sign_flip(leads)   # two-sided: a direction picked from the data is not tested one-sided
         runs, ahead = newest_only(per_case, own, rival), f"{(rival if toward > 0 else own)['impl']} did better" if toward else "neither did better"
         newest = f"; p compares only the newest {'run' if runs == 1 else f'{runs} runs'} of each, in which {ahead}, and the scores count every run" if runs else ""
         return PairTest(two, policy.alpha, (toward > 0) - (toward < 0), differ, shared, test.replace("exact", "two-sided exact") if exact else test.replace("exact", "two-sided") + f" ({stats.FLIPS:,} random flips)",
-                        f"{differ} of {shared} cases disagree{newest}{scores_unused(per_case, own, rival)}", True, scores_unused(per_case, own, rival))
+                        f"{differ} of {shared} {f'groups of cases that belong together ({len(found[0])} cases)' if groups else 'cases'} disagree{newest}{scores_unused(per_case, own, rival)}", True, scores_unused(per_case, own, rival))
     agg = aggregate_counts(own, rival)
     if agg is None:
         return None

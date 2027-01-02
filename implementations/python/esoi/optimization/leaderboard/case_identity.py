@@ -64,7 +64,29 @@ READ = "read-"      # starts the digest of cases that a scorer reads itself, fro
 def cases_now(config, component: str) -> str:
     """The ``cases_sha`` of a component's cases as they are: of their files (``cases_digest``), else of the cases its ``load_cases`` reads, wherever it has them from. Blank where nobody can tell which they are."""
     from esoi.structure.intent_registry.tables import once_per_snapshot
-    return cases_digest(component, config.evaluation) or once_per_snapshot(("cases read", str(config.root), component), lambda: read_digest(config, component))
+    return (not once_per_snapshot(("cases beside", str(config.root), component), lambda: only_beside(config, component)) and cases_digest(component, config.evaluation)) or once_per_snapshot(("cases read", str(config.root), component), lambda: read_digest(config, component))
+
+
+def only_beside(config, component: str) -> bool:
+    """Whether the ``cases.json`` or ``cases.csv`` of a component is only lying there, as the example of a new project does, while its scorer's own ``load_cases`` reads the cases from elsewhere: a digest of it
+    would call a result current whatever became of the cases."""
+    folder = config.evaluation / component
+    score, beside = folder / "score.py", [path for path in (folder / "cases.json", folder / "cases.csv") if path.is_file()]
+    text = score.read_text(encoding="utf-8") if beside and score.is_file() else ""
+    if not re.search(r"^def load_cases\(", text, re.M) or any(path.name in text for path in beside) or any((folder / "datasets").glob("*.json")) or project_code.withhold(f"load_cases of {component}"):
+        return False
+    from esoi.optimization.measurement_harness.case_loading import written_cases
+    from esoi.optimization.measurement_harness.seen_inputs import watching
+    path = list(sys.path)
+    try:
+        with watching() as seen:
+            written_cases(component, config)
+    except Exception:   # the run itself says what is wrong with them
+        return False
+    finally:
+        sys.path[:] = path
+    read = {Path(name).resolve() for name in seen.read}
+    return bool(read) and not any(one.resolve() in read for one in beside)
 
 
 def read_digest(config, component: str) -> str:

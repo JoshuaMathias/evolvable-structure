@@ -4,6 +4,14 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.31.0 (2027-01-01)
+
+- **Mended: a result was called current although its cases had changed.** Where `score.py` reads the cases itself with a `load_cases()`, and the `cases.json` of a new project still lay beside it, ESOI watched that example. It now watches what is read. Such results count as old once: `esoi run --stale` measures them again.
+- **Mended: changed code outside the project went unnoticed** when it was reached through `python_path`. A result now notes that code when it is measured, so this holds from the next measurement on.
+- **Cases that belong together count as one for how sure a result is:** `esoi compare --together day`, or a `together` in each case. The hours of one day are alike, and counted one by one they make a lead look surer than it is.
+- **The leaderboard's verdict begins with the rival that is shown to be better**, where it began with the first by name and could read as if nothing were settled.
+- **[The guide to scores](docs/how-to/apply-with-tools.md#when-a-case-is-more-than-right-or-wrong) starts at the beginning:** `esoi compare --keep` writes the project, and a few lines turn right or wrong into a score. It also shows how to count too little as worse than too much.
+
 ## 0.30.0 (2027-01-01)
 
 - **Mended: `esoi compare` was wrong about what so few examples can show.** Since 0.28.0 it adds how large a lead your examples would reliably show, and how many it takes for one of 10 in 100. Where the two functions seldom differ, both figures were too small: 36 examples with 2 differences were said to show a lead of 12 in 100, and it takes 25. It now counts the chance out, and the tests check it with the same test that names a winner. If you relied on such a sentence, run the command again. Who is ahead and how sure that is were right.
