@@ -187,13 +187,19 @@ def by_people(view: Optional[View]) -> bool:
     return view is not None and view.config is not None and not view.config.has_code
 
 
+def kept_here(view: View, solution_id: str) -> bool:
+    """Whether the solution is a comparison kept with ``esoi compare --keep``, whose functions a call by its id reaches."""
+    from esoi.structure.intent_registry.specify_from_code import declarations
+    return view.config is not None and any(sid == solution_id for sid, _ in declarations.kept_targets(view.config))
+
+
 def entry_call(view: View, config_package: str, solution_id: str, row: Optional[Dict[str, str]] = None) -> str:
     """The one-line call of a solution (``package.run("id", example)`` for Python code that declares it, or the call written in the
     solution's ``usage_notes`` in any language), or the plain statement that none is declared."""
     decl = view.declared.get(solution_id)
     if decl is None or not getattr(decl, "entry", "") and not getattr(decl, "kind", ""):
         recorded = recorded_call(row)
-        return f"`{recorded}`".replace("|", "/") if recorded else "No entry declared"
+        return f"`{recorded}`".replace("|", "/") if recorded else f'`esoi.resolve("{solution_id}")(...)`, which calls the one in use' if kept_here(view, solution_id) else "No entry declared"
     package = config_package or "package"
     if getattr(decl, "has_example", False) and decl.example is not None:
         shown = repr(decl.example)

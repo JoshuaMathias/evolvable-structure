@@ -4,6 +4,13 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.35.0 (2027-01-01)
+
+- **Mended: a lead that came from one text sent three times was called a lead**, also when you had named the column that says which lines belong together (`--together`). Where neither is ahead once each group counts once, `esoi compare`, the leaderboard and the project's page now say so and name no winner.
+- **What you kept with `esoi compare --keep` can be called by its name:** `esoi.resolve("name")` gives the function in use, whichever it is then. Before, it failed. `--keep` prints the lines to copy, and `esoi.run`, which reaches ESOI's own solutions, now points there.
+- **`compare` says it when several lines share a value, such as one customer,** and names `--together`, which the front page now names too.
+- **The leaderboard says how many lines are in no group,** since a cell left empty by mistake counts as new evidence.
+
 ## 0.34.0 (2027-01-01)
 
 - **Mended: `esoi compare --worse` said that both mistakes count the same** right below the scores in which they didn't. The scores were right, and the sentence was wrong. It now stands only where it is true.

@@ -351,8 +351,37 @@ def test_cases_that_belong_together_count_as_one_for_how_sure_it_is(folder):
     folder.commit()
     folder.esoi("run", "--stale", "--all")
     board = folder.esoi("leaderboard")[1]
-    assert "p=0.5, 2 of 2 groups of cases that belong together (10 cases) disagree" in board, board
+    assert "p=0.5, 2 of 2 groups of cases that belong together (10 cases, 1 of them in no group and counted as one each) disagree" in board, board
     assert ask("--together", "week")[0] == 2
+
+
+def test_a_lead_that_comes_from_one_text_sent_three_times_is_no_lead(folder):
+    """Three customers sent one text, which one way gets right, and the other way is right on one other text: one text each, so neither is ahead, wherever it is said."""
+    (folder.root / "kinds.py").write_text("def one(message): return 'w' if 'can' in message else 'y'\ndef two(message): return 'x' if 'can' in message else 'q' if message == 'lid' else 'y'\n", encoding="utf-8")
+    rows = ["t1,the can broke,x", "t1,the can broke. Hello,x", "t1,the can broke. Bye,x", "t2,lid,y", *(f"s{n // 2},word {n},y" for n in range(16)), ",last,y"]
+    (folder.root / "examples.csv").write_text("text,message,kind\n" + "\n".join(rows) + "\n", encoding="utf-8")
+    ask = lambda *more: folder.esoi("compare", "kinds.py:one", "kinds.py:two", "--cases", "examples.csv", "--expected", "kind", *more)[1]      # noqa: E731
+    assert 'with --together "text" they count as one' in ask() and "two is ahead" in ask()
+    said = ask("--together", "text", "--keep", "kind of message")
+    assert "when each text counts once, they are level: one does better on 1, two on 1. So these examples don't say which is better." in said, said
+    assert "two is ahead" not in said and "Several lines have the same" not in said, said
+    board = folder.esoi("leaderboard")[1]
+    assert "TIE: two is ahead when every case counts, and when those that belong together count once, neither is ahead, so one stays" in board and "1 to 1" in board, board
+    assert "1 of them in no group and counted as one each" in board, board
+    assert "How sure: not at all yet. `two` is ahead of `one` when every case counts, and isn't when" in (folder.root / "esoi" / "README.md").read_text(encoding="utf-8")
+
+
+def test_the_way_in_use_of_a_kept_comparison_is_called_by_its_name(folder):
+    """``esoi.resolve`` gives the function in use, and follows when another is adopted; ``esoi.run``, which reaches ESOI's own solutions, says so."""
+    (folder.root / "signs.py").write_text("def first(text): return 'no'\ndef second(text): return 'yes'\n", encoding="utf-8")
+    (folder.root / "examples.csv").write_text("text,good\n" + "".join(f"{n},no\n" for n in range(3)), encoding="utf-8")
+    said = folder.esoi("compare", "signs.py:first", "signs.py:second", "--cases", "examples.csv", "--expected", "good", "--keep", "good or not")[1]
+    assert 'good_or_not = resolve("good-or-not")' in said, said
+    (folder.root / "use.py").write_text("import esoi\nprint(esoi.resolve('good-or-not')('a'), esoi.resolve('good-or-not', using='second')('a'))\n"
+                                        "try:\n    esoi.run('good-or-not', 'a')\nexcept Exception as error:\n    print(error)\n", encoding="utf-8")
+    call = lambda **more: subprocess.run([sys.executable, "use.py"], cwd=folder.root, capture_output=True, text=True, env={**os.environ, **more})      # noqa: E731
+    assert call().stdout.startswith("no yes\n") and "esoi.resolve('good-or-not')(...)" in call().stdout, call()
+    assert call(ESOI_SELECT_GOOD_OR_NOT="second").stdout.startswith("yes yes\n"), call(ESOI_SELECT_GOOD_OR_NOT="second")
 
 
 PARTS = """import re

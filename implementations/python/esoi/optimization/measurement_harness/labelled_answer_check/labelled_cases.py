@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from functools import cached_property
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import Any, Callable, Collection, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount, word
 
@@ -30,6 +30,7 @@ OTHERWISE = ", which is only written otherwise"
 LISTS = ("Python's list", "Python's tuple")      # as ``kind_of`` says them
 NOT_RIGHT = "not right where"
 BETWEEN = " | "      # between the parts of an answer of several columns
+FEW_GROUPS = 5      # so many values or fewer name kinds of cases, such as a school or a country, and not who or what a few cases come from
 MARKS = ("gate", "heldout")      # columns that say what a case is for, and are never an input unless they are named
 NOT_INPUT = ("id", "gate", "heldout", "stratum")      # columns that say something about the case, unless a function asks for one by name
 
@@ -136,6 +137,19 @@ class Labels:
         if not any(case["expect"] for case in out):
             raise SetupError(f"The column {self.expected} is empty in every line of {self.path.name}, so there is no right answer to compare with")
         return out
+
+    def shared_column(self, taken: Collection[str]) -> str:
+        """A column that seems to say which lines belong together, such as the customer of a message: no function takes it (``taken``), and several lines share a value of it, of which there are many. Else ''."""
+        from esoi.optimization.measurement_harness.case_loading import case_rows
+        if self.together:
+            return ""
+        rows = case_rows(self.path, self.path.name, needs_id=False, separator=self.separator(), left_out=[])
+        for column in [c for c in rows[0] if c and c not in (*taken, *self.given, *self.answers, *(self.parts or (self.expected,)), *NOT_INPUT)]:
+            values = [row[column].strip() for row in rows if (row[column] or "").strip()]
+            kinds = len(set(values))
+            if len(values) > 0.9 * len(rows) and max(FEW_GROUPS, len(values) / 10) < kinds <= 0.9 * len(values) and not all(NUMBER.fullmatch(one) for one in values):
+                return column
+        return ""
 
     def separator(self) -> str:
         """What stands between the cells: the one sign with which the header has the columns that are asked for."""

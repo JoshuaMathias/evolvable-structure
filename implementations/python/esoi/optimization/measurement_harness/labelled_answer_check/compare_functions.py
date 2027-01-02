@@ -49,6 +49,7 @@ class Way(NamedTuple):
     spends: str = ""      # what it did that may cost money
     worths: Tuple[float, ...] = ()      # what each answer counts
     parts: Tuple[int, ...] = ()      # of an answer of several parts, how often each was right
+    takes: Tuple[str, ...] = ()      # the columns it is given
 
 
 def function_named(spec: str) -> Callable:
@@ -114,8 +115,9 @@ def tried(name: str, target: str, fn: Callable, labels: Labels, cases: List[Dict
     from esoi.optimization.measurement_harness.kept_answers import spends_money
     from esoi.optimization.measurement_harness.seen_inputs import watching
     way, told, spends, in_table = Way(name, target, [], [], []), {}, "", target in labels.answers
+    takes: Tuple[str, ...] = ()
     if not in_table:
-        labels.arguments(fn, cases[0]["args"])   # a parameter that no column fits is said once, not as an error of every case
+        takes = labels.given or tuple(labels.arguments(fn, cases[0]["args"])[1]) or tuple(labels.shown(list(cases[0]["args"])))   # a parameter that no column fits is said once, not as an error of every case
     parts: List[List[bool]] = []
     for case in cases:
         began, failed, answer = time.perf_counter(), False, None
@@ -137,7 +139,7 @@ def tried(name: str, target: str, fn: Callable, labels: Labels, cases: List[Dict
         why = "" if in_table else varying(inspect.unwrap(fn))
     except Exception:   # code that can't be read says nothing here
         why = ""
-    return Way(name, target, way.answers, way.outcomes, way.kinds, why if why.startswith(("random numbers", "the clock")) else "", told, spends or (why if spends_money(why, False) else ""), tuple(labels.worth(outcome, case["expect"], answer) for outcome, case, answer in zip(way.outcomes, cases, way.answers)), tuple(sum(right) for right in zip(*parts)))
+    return Way(name, target, way.answers, way.outcomes, way.kinds, why if why.startswith(("random numbers", "the clock")) else "", told, spends or (why if spends_money(why, False) else ""), tuple(labels.worth(outcome, case["expect"], answer) for outcome, case, answer in zip(way.outcomes, cases, way.answers)), tuple(sum(right) for right in zip(*parts)), takes=takes)
 
 
 def brief(text: str, most: int = 60) -> str:
@@ -204,8 +206,15 @@ def leads(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List[
     groups = {str(at): case["together"] for at, case in enumerate(cases) if case.get("together")}
     chances = [stats.sign_flip(tuple(stats.by_group({str(at): a - b for at, (a, b) in enumerate(zip(kept[0], other))}, groups)))[0] for other in kept[1:]]
     ahead = [average(ways[0], labels) - average(other, labels) for other in ways[1:]]
-    return [((ways[0].name if lead > 0 else other.name) if lead else "", bool(lead) and corrected < stats.spending_alpha(stats.ALPHA, 1), chance)
-            for other, lead, chance, corrected in zip(ways[1:], ahead, chances, stats.holm(chances))]
+    agree = [not groups or by_groups(ways[0], other, cases)[0] * lead > 0 for other, lead in zip(ways[1:], ahead)]      # else the lead comes from counting alike lines more than once
+    return [((ways[0].name if lead > 0 else other.name) if lead else "", bool(lead) and agreed and corrected < stats.spending_alpha(stats.ALPHA, 1), chance)
+            for other, lead, chance, corrected, agreed in zip(ways[1:], ahead, chances, stats.holm(chances), agree)]
+
+
+def by_groups(first: Way, second: Way, cases: List[Dict[str, Any]]) -> Tuple[int, int, int]:
+    """``stats.each_group_once`` for two ways: who leads when the lines that belong together count once, and in how many groups each does better."""
+    groups = {str(at): case["together"] for at, case in enumerate(cases) if case.get("together")}
+    return stats.each_group_once({str(at): a - b for at, (a, b) in enumerate(zip(first.worths, second.worths))}, groups)
 
 
 def off_by(ways: Sequence[Way], labels: Labels, cases: List[Dict[str, Any]]) -> Dict[str, float]:
@@ -249,6 +258,13 @@ def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]
         fewer = better(once(first, cases), once(second, cases), labels)
         return (f"{counts} Who is ahead depends on the lines that repeat an earlier one, so nothing is said about it yet. With every line, {said[0]}. With each of them once ({fewer[0]} to {fewer[1]}), {said[1]}. "
                 f"{WHICH_IS_IT}.")
+    if labels.together and any(case.get("together") for case in cases):
+        once_each, more, fewer = by_groups(first, second, cases)
+        if best and once_each != (1 if best == first.name else -1):
+            said = "they are level" if not once_each else f"{first.name if once_each > 0 else second.name} is ahead"
+            return (f"{counts} But lines with the same {labels.together} belong together, and when each {labels.together} counts once, {said}: {first.name} does better on {more}, {second.name} on {fewer}. "
+                    f"So these examples don't say which is better.")
+        counts += f" By {labels.together}, that is {more} and {fewer}." if (more, fewer) != (ahead, behind) else ""
     if not best:
         return f"{counts} They come out level, so these examples don't say which is better. {can_show(first, second, labels)}"
     if (ahead - behind) * (1 if best == first.name else -1) <= 0:
@@ -309,6 +325,8 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     if groups := {case["together"] for case in cases if case.get("together")}:
         alone = sum(not case.get("together") for case in cases)
         lines.append(f"Lines with the same {labels.together} belong together and count as one for how sure it is: {amount(len(groups), 'group')}" + (f", and {amount(alone, 'line')} without one" if alone else "") + ".")
+    elif len(ways) > 1 and (column := labels.shared_column({column for way in ways for column in way.takes})):
+        lines.append(f"Several lines have the same {column}. If they are alike, such as two messages of one customer, they say less than separate ones: with --together {quoted(column)} they count as one for how sure it is.")
     if left := labels.left_out:
         lines.append(f"{amount(len(left), 'line')} there {'has' if len(left) == 1 else 'have'} only empty cells and {'is' if len(left) == 1 else 'are'} left out: line {brief(', '.join(map(str, left)))}.")
     asked: Dict[Any, str] = {}
@@ -454,6 +472,8 @@ def keep(name: str, ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]
     say(f"\nKept as {sid}, with {ways[0].name} as the one in use{why}. Written: {', '.join(sorted(rel for rel, stamp in own_files(config).items() if before.get(rel) != stamp))}"
         "; and .esoi_cache/, which only this machine needs and git ignores")
     say(f"Add examples to {labels.path.name} whenever you like, then {'measure what is new' if paid else 'measure all of it again'} and see which is ahead:\n  esoi run --stale{''.join(f' --include {arm}' for arm in paid)}\n  esoi leaderboard\nThe same command as now, without --keep, says it in plainer words and writes nothing.")
+    say(f"To call the one in use from your code, whichever it is then:\n  from esoi import resolve\n  {component} = resolve({json.dumps(sid)})      # a function, called as yours are\nThat works in this folder and those below it. "
+        "Elsewhere, set ESOI_ROOT to this folder.")
     if paid:
         say(f"{' and '.join(way.name for way in ways if way.spends)} used {' and '.join(dict.fromkeys(way.spends for way in ways if way.spends))}, which may cost money: paid_arms in esoi.toml lists {'it' if len(paid) == 1 else 'them'}, so "
             f"`esoi run --stale` alone leaves {'it' if len(paid) == 1 else 'them'} out. What was right is not asked again until the code changes. Free? Take {'it' if len(paid) == 1 else 'them'} out of that list.")

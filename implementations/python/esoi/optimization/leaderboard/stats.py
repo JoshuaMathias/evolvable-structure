@@ -159,6 +159,17 @@ def by_group(leads: Mapping[str, int], groups: Mapping[str, str]) -> List[int]:
     return list(sums.values())
 
 
+def each_group_once(leads: Mapping[str, float], groups: Mapping[str, str]) -> Tuple[int, int, int]:
+    """Who leads when the cases that belong together count as one, each group by the average of its leads: ``(1, -1 or 0 for neither, groups in which the lead is above 0, groups in which it is below)``. A sentence
+    that three customers sent is then one sentence, and no lead of three."""
+    found: Dict[Tuple[bool, str], List[float]] = {}
+    for case, lead in leads.items():
+        found.setdefault((True, groups[case]) if groups.get(case) else (False, case), []).append(lead)
+    means = [Fraction(math.fsum(one)) / len(one) for one in found.values()]
+    total = round(float(sum(means, Fraction(0))), 6)
+    return (total > 0) - (total < 0), sum(one > 0 for one in means), sum(one < 0 for one in means)
+
+
 def sign_test_greater(wins: int, losses: int) -> float:
     """Exact one-sided p-value that the arm with ``wins`` cases ahead is better than the one with ``losses`` cases ahead:
     the chance of at least ``wins`` heads in ``wins + losses`` fair coin flips. Cases that tie are left out by the caller; with

@@ -86,6 +86,8 @@ def how_sure(config, sid: str, component: str, rows: Dict[str, Dict[str, str]]) 
         return ""
     if untold := [d.text for d in found if d.basis == rival_decisions.NO_VERDICT]:
         return f"How sure: {untold[0]}."
+    if alike := [d.rival for d in found if rival_decisions.ONCE_EACH in d.text]:
+        return f"How sure: not at all yet. `{first}` is ahead of {', '.join(f'`{n}`' for n in alike)} when every case counts, and isn't {rival_decisions.ONCE_EACH}."
     level, open_ = [d.rival for d in found if d.outcome == "tie"], [d.rival for d in found if d.outcome != "tie" and not d.significant]
     if level:
         return f"How sure: `{first}` and {', '.join(f'`{n}`' for n in level)} are level."

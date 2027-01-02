@@ -232,7 +232,7 @@ def describe(found: Dict[str, str], solution_id: str) -> str:
     if found["runs"]:
         now = f"a call runs {found['runs']} now" + (f", decided by {found['decided']}" if not same(found["runs"], found["id"]) else "")
     else:
-        now = "a call fails now" if found["error"] else "your own code calls it, and ESOI measures it" if found.get("measured") else "no code to call"
+        now = "a call fails now" if found["error"] else f"your own code calls it, and ESOI measures it; esoi.resolve(\"{solution_id}\") gives it too" if found.get("measured") else "no code to call"
     return f"Selected implementation of {solution_id}: {'none' if unchosen(found) else found['id'] or 'none'} ({now}; source: {where}" + (f"; {found['note']}" if found["note"] else "") + ")"
 
 

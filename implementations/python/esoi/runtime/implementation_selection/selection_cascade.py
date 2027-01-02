@@ -50,6 +50,8 @@ def load_project(root: Optional[Path]) -> Optional[Project]:
                     parent, _, name = row[BEST].rpartition(":")
                     scope, _, parent = parent[1:].partition("/") if parent.startswith("@") else ("", "", parent)
                     project.inherits[row["solution_id"]] = [scope, parent, key(name)]
+            from esoi.structure.intent_registry.specify_from_code import declarations
+            project.kept = dict(declarations.kept_targets(cfg))
             if cfg.selection_table:
                 project.selector = Selector.from_config(cfg)
             PROJECTS[tag] = project
@@ -135,6 +137,11 @@ def known_names(solution_id: str, project: Optional[Project], scope: str = "") -
         if project.selector is not None and solution_id in project.selector.table:
             found |= set(project.selector.names(solution_id))
     return sorted(found)
+
+
+def kept_names(solution_id: str, project: Optional[Project]) -> List[str]:
+    """The ways of a comparison kept with ``esoi compare --keep``. A call by the solution's id reaches them, and they are no declarations: the project's own code calls its functions as it did before."""
+    return sorted(name for sid, name in project.kept if sid == solution_id) if project is not None else []
 
 
 def names(solution_id: str, environ: Optional[Mapping[str, str]] = None, scope: Optional[str] = None) -> List[str]:
@@ -224,7 +231,7 @@ def choose(solution_id: str, using: Optional[str] = None, environ: Optional[Mapp
     where = scope_in(solution_id, scope, env)
     project = project_for(solution_id, env, where)
     layers = layer_values(solution_id, using, project, env, where)
-    known = known_names(solution_id, project, where)
+    known = known_names(solution_id, project, where) or kept_names(solution_id, project)
     if not layers:
         raise nothing_selected(solution_id, project, where, known)
     layer, name, source = layers[0]
@@ -290,6 +297,11 @@ def fetch(solution_id: str, name: str, project: Optional[Project], scope: str = 
         target = entry.implementations[name]
         if isinstance(target, str):
             target = entry.implementations[name] = import_ref(target, project.config.root if project is not None and project.config is not None else None)
+        return target
+    if project is not None and (solution_id, name) in project.kept:
+        target = project.kept[(solution_id, name)]
+        if isinstance(target, str):
+            target = project.kept[(solution_id, name)] = import_ref(target, project.config.root)
         return target
     if project is not None and project.selector is not None and solution_id in project.selector.table:
         return project.selector.resolve(solution_id, name)

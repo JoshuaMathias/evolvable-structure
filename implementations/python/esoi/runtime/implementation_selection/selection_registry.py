@@ -57,6 +57,7 @@ class Project:
     selector: Optional[Selector] = None
     retired: Set[Tuple[str, str]] = field(default_factory=set)       # (solution_id, name) of each retired implementation
     specifications: Any = None                        # the registry it was loaded from
+    kept: Dict[Tuple[str, str], Any] = field(default_factory=dict)   # (solution_id, name) -> the function of a comparison kept with `esoi compare --keep`, by where it is until it is asked for
     inherits: Dict[str, List[str]] = field(default_factory=dict)   # solution_id -> [scope, parent, name]: its best implementation is the one of the solution it specializes
     kinds: Optional[Dict[str, Dict[str, Any]]] = None   # solution_id -> what it specializes and what its tags set (see settings)
 

@@ -213,6 +213,18 @@ def kept_ways(config: Config) -> Dict[Tuple[str, str], str]:
     return {(Path(one.file).parent.name, name): sid for (sid, name), one in scan(config, kept_comparisons(config)).implementations.items()}
 
 
+def kept_targets(config: Config) -> Dict[Tuple[str, str], str]:
+    """``{(solution, name): "wards.py:by_rules"}`` of every way that a kept comparison registers by where its function is, read without running anything."""
+    out: Dict[Tuple[str, str], str] = {}
+    for rel in kept_comparisons(config):
+        tree = tree_of(config.root / rel)
+        for node in ast.walk(tree) if tree is not None else ():
+            if isinstance(node, ast.Call) and getattr(node.func, "id", getattr(node.func, "attr", "")) == "register" and len(node.args) == 3 and all(map(string_arg, node.args)):
+                sid, name, target = map(string_arg, node.args)
+                out[(str(sid), str(name).strip().lower())] = str(target)
+    return out
+
+
 def take_new_ways(config: Config) -> List[str]:
     """Write the specification of each way that somebody added to a kept comparison with a ``register`` line, so that it is measured, compared and adopted like the others; one line for each."""
     found, loaded = scan(config, kept_comparisons(config)), registry_of(config)

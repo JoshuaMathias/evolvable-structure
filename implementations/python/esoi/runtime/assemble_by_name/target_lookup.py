@@ -1,11 +1,12 @@
 """Find what an id reaches in a package and its parents: a solution, or an intent with its root solution and arm."""
 from __future__ import annotations
 
+import os
 from typing import Any, Optional
 
 from esoi.runtime.assemble_by_name.entry_types import EntryError, Target
 from esoi.runtime.assemble_by_name.intent_map import intent_target, packaged_map, specs_root, tree
-from esoi.runtime.implementation_selection import selection_registry
+from esoi.runtime.implementation_selection import selection_cascade, selection_registry
 
 
 def packaged_target(scope: Any, target: str) -> Optional[Target]:
@@ -36,7 +37,12 @@ def locate(assembler: Any, target: str) -> Target:
         if reached is not None:
             return reached
     raise EntryError(f"{target!r} is neither a solution nor an intent of {assembler.scope}"
-                     + "".join(f" or {p.scope}" for p in assembler.chain()[1:]))
+                     + "".join(f" or {p.scope}" for p in assembler.chain()[1:]) + of_this_project(target))
+
+
+def of_this_project(target: str) -> str:
+    """How to call it, when the id is a solution of the project in this folder and not of the package that was asked."""
+    return f". It is a solution of the project here: call the implementation in use with esoi.resolve({target!r})(...)" if selection_cascade.names(target) or selection_cascade.kept_names(target, selection_cascade.project_for(target, os.environ)) else ""
 
 
 def declared(assembler: Any, solution_id: str) -> Optional[selection_registry.Entry]:

@@ -221,6 +221,7 @@ class PairTest:
     counted: str
     paired: bool
     unused: str = ""     # graded scores that differ and decide nothing (``scores_unused``)
+    once: Optional[int] = None      # ``toward`` when each group of cases that belong together counts once; None where no cases do
 
     def shows(self, toward: int) -> bool:
         """Whether the test shows the rival (1) or the selected arm (-1) better: the cases must favour that arm, not only differ."""
@@ -358,6 +359,9 @@ def pair_tests(pairs: List[Tuple[Row, Row]], per_case: Optional[List[Row]], hist
     return out
 
 
+ONCE_EACH = "when those that belong together count once"
+
+
 def looked_before(history: Optional[Dict[str, List[Row]]], own: Row, rival: Row) -> str:
     """What is said where the two could be compared before on less: on fewer cases of an earlier case file, or on fewer runs of these cases. Each such look is one more chance to be misled, and p doesn't
     count them: the log doesn't tell runs that were all planned beforehand, which are one look, from runs added until the result pleased."""
@@ -385,11 +389,14 @@ def exact_test_of(per_case: Optional[List[Row]], own: Row, rival: Row, policy: P
         groups = belonging(per_case, own)
         leads, test = (tuple(stats.by_group(found[0], groups)), "exact sign-flip test on the cases that belong together, each group as one") if groups else (tuple(found[0].values()), found[1])
         differ, toward, shared = sum(map(bool, leads)), sum(leads), len(leads)
+        once, more, fewer = stats.each_group_once(found[0], groups) if groups else (None, 0, 0)
+        alone = sum(not groups.get(case) for case in found[0]) if groups else 0
+        cases = f"{len(found[0])} cases" + (f", {alone} of them in no group and counted as one each" if alone else "")
         two, exact = stats.sign_flip(leads)   # two-sided: a direction picked from the data is not tested one-sided
         runs, ahead = newest_only(per_case, own, rival), f"{(rival if toward > 0 else own)['impl']} did better" if toward else "neither did better"
         newest = f"; p compares only the newest {'run' if runs == 1 else f'{runs} runs'} of each, in which {ahead}, and the scores count every run" if runs else ""
         return PairTest(two, policy.alpha, (toward > 0) - (toward < 0), differ, shared, test.replace("exact", "two-sided exact") if exact else test.replace("exact", "two-sided") + f" ({stats.FLIPS:,} random flips)",
-                        f"{differ} of {shared} {f'groups of cases that belong together ({len(found[0])} cases)' if groups else 'cases'} disagree{newest}{scores_unused(per_case, own, rival)}", True, scores_unused(per_case, own, rival))
+                        f"{differ} of {shared} {f'groups of cases that belong together ({cases})' if groups else 'cases'} disagree{f", {max(more, fewer)} to {min(more, fewer)}" if groups else ''}{newest}{scores_unused(per_case, own, rival)}", True, scores_unused(per_case, own, rival), once)
     agg = aggregate_counts(own, rival)
     if agg is None:
         return None
@@ -449,6 +456,9 @@ def tested_decision(own: Row, rival: Row, selected: str, policy: Policy, found: 
     tested = f"{found.test}, p={found.p:.3g}, {found.counted}"
     args = (own, rival, found.p, found.differ, found.shared)
     enough = found.shared >= policy.min_cases
+    if found.once is not None and mine != theirs and found.once != (1 if theirs > mine else -1):
+        said = "neither is ahead" if not found.once else f"{name if found.once > 0 else selected} is ahead"
+        return Decision(name, "tie", "significance", f"{name if theirs > mine else selected} is ahead when every case counts, and {ONCE_EACH}, {said}, so {selected} stays ({figures}; {tested})", *args)
     if theirs > mine and found.shows(1) and enough:
         return Decision(name, "rival", "significance", f"{name} is better than {selected} ({figures}; {tested})", *args, switch=True, significant=True)
     if theirs > mine and not policy.require_significance:
