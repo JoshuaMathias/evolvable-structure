@@ -450,6 +450,19 @@ def test_a_new_way_that_reaches_another_machine_is_not_asked_unless_it_is_named(
     assert "what_it_holds/asks: run and recorded" not in said and "--include what_it_holds/asks" in said, said
 
 
+def test_a_mistake_that_costs_more_and_a_right_answer_nobody_knows(folder):
+    (folder.root / "sizes.py").write_text("def early(days): return 'yes' if int(days) > 3 else 'no'\ndef late(days): return 'yes' if int(days) > 8 else 'no'\n", encoding="utf-8")
+    (folder.root / "examples.csv").write_text("days,broke\n" + "".join(f"{n},{'yes' if n > 6 else 'no'}\n" for n in range(1, 12)) + "40,\n", encoding="utf-8")
+    ask = lambda *more: folder.esoi("compare", "sizes.py:early", "sizes.py:late", "--cases", "examples.csv", "--expected", "broke", *more)      # noqa: E731
+    said = ask()[1]
+    assert '--worse "yes=no:4"' in said and "--never-miss" in said and "add --skip-empty" in said and "after looking at these examples" in said, said
+    code, said = ask("--worse", "yes=no:4", "--skip-empty", "--keep", "bring it in")
+    assert code == 0 and "Both kinds count the same" not in said and "11 examples" in said and "Counted in usual mistakes: early 3, late 8." in said, said
+    folder.commit()
+    folder.esoi("run", "--stale", "--all")
+    assert "(8/11 passed)" in folder.esoi("leaderboard")[1]
+
+
 def test_a_name_python_already_uses_is_refused_before_anything_is_written(folder):
     for name in ("sizes", "json"):
         code, said = folder.compare("--keep", name)

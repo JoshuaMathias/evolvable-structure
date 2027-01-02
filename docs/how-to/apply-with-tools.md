@@ -106,7 +106,7 @@ It shows how many each gets right, wrong and empty, every example where they dif
 - **The file** can have commas, semicolons or tabs between its cells. A line with only empty cells is left out, and you are told.
 - **Lines that are the same** are all counted. Where counting each once would say something else, you get both counts and no winner. For separate cases that look alike, give each line its own value in a column called `id`; where one example was copied, take the copies out. `--keep` needs this settled first.
 - **Two versions of a file** can be compared: `old/wards.py:by_rules new/wards.py:by_rules`. Each file is loaded with what lies beside it.
-- **An empty cell in the answer column** means that no answer is right, so a function that gives none is right there.
+- **An empty cell in the answer column** means that no answer is right, so a function that gives none is right there. If it means that nobody knows, add `--skip-empty`, and those lines are left out.
 - **An empty answer** counts as a wrong one. If it is better than a wrong one, say how much: with `--empty 0.7`, a right answer is worth 1, an empty one 0.7 and a wrong one 0, and the average of these decides.
 - **When an answer has several parts**, such as an address: `--expected street,number,postcode`. The function gives back a dict or an object with these names, or a tuple in this order. It is right when every part is, and you also see how often each part was.
 - **When a function gives back a list**, as a search does: `--among-first 3` counts it right when the right answer is among the first three.

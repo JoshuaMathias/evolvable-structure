@@ -27,7 +27,8 @@ from esoi.structure.intent_registry import kept_facts
 Place = Tuple[str, str]   # (source file, the function or method in it that holds the code: ``Card.render``)
 TOOL = "esoi entry check"
 AS_DATA = (".py", ".md")   # files whose readers are recorded; every other file counts for every id
-READS_SOURCE_AS_CODE = {"importlib._bootstrap_external", "linecache", "inspect", "tokenize"}   # the modules that read a file to load, show or look up code
+READS_SOURCE_AS_CODE = {"importlib._bootstrap_external", "linecache", "inspect", "tokenize",   # the modules that read a file to load, show or look up code
+                        "esoi.optimization.leaderboard.lock_evidence"}   # and the one that asks whether a result still counts: the lock shows its verdict, and no example rests on it
 
 
 HAND_ON = {("build_parts.py", "share_entry"), ("build_parts.py", "construct"), ("running_system.py", "bound"), ("entry.py", "call_entry"), ("tables.py", "once_per_snapshot"), ("kept_facts.py", "kept"),

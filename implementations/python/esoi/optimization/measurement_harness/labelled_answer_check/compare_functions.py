@@ -303,7 +303,7 @@ def better(first: Way, second: Way, labels: Labels) -> Tuple[int, int]:
 def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List[str]:
     """What a person reads: the counts, where the ways differ, and how sure it is."""
     without = sum(not case["expect"] for case in cases)
-    lines = [f"{amount(len(cases), 'example')} in {labels.path.name}" + (f". In {without} the {labels.expected} is empty: there, an empty answer is the right one" if without else "")]
+    lines = [f"{amount(len(cases), 'example')} in {labels.path.name}" + (f". In {without} the {labels.expected} is empty: there, an empty answer is the right one. If empty means that nobody knows it, add --skip-empty" if without else "") + (". Those whose right answer is empty are left out" if labels.skip_empty else "")]
     if said := repeated(cases):
         lines.append(f"{said}. Every line is counted.")
     if groups := {case["together"] for case in cases if case.get("together")}:
@@ -337,14 +337,17 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
         counted = "".join(f", {right} taken for {given or 'nothing'} {labels.worth(WRONG if given else EMPTY, right, given):.3g}" for right, given in labels.weights)
         usual = labels.worth(WRONG, "", "any other")
         lines.append(f"  The score is the average: a right answer is worth 1, an empty one {labels.worth(EMPTY):.3g}{counted}, {f'any other mistake {usual:.3g} and' if labels.worse else 'a wrong one or'} an error 0.")
+        if labels.worse:
+            most = max([1.0, *labels.weights.values()])
+            lines.append("  Counted in usual mistakes: " + ", ".join(f"{way.name} {math.fsum(1 - one for one in way.worths) * most:.4g}" for way in ways) + ".")
     if labels.parts:
         lines += ["", *table([["right in", *labels.parts], *([way.name, *map(str, way.parts)] for way in ways if way.parts)], range(1, len(labels.parts) + 1))]
     wrong = [(way, [case["expect"] for case, outcome in zip(cases, way.outcomes) if outcome == WRONG]) for way in ways]
     expected = sorted({case["expect"] for case in cases if case["expect"]})
     if 1 < len(expected) <= FEW and any(said for _, said in wrong):      # a wrong yes and a wrong no can cost very different things
         lines += ["", *table([[f"wrong where {labels.expected} is", *map(brief, expected)], *([way.name, *(str(said.count(one)) for one in expected)] for way, said in wrong)], range(1, FEW + 1))]
-        if len(ways) > 1 and len(expected) == 2 and not labels.never_miss and not any(case["gate"] for case in cases) and len({tuple(said.count(one) for one in expected) for _, said in wrong}) > 1:
-            lines.append(f"  Both kinds count the same here. If one is far worse, say which right answer may never be missed, such as --never-miss {quoted(expected[-1])}")
+        if len(ways) > 1 and len(expected) == 2 and not labels.never_miss and not labels.worse and not any(case["gate"] for case in cases) and len({tuple(said.count(one) for one in expected) for _, said in wrong}) > 1:
+            lines.append(f"  Both kinds count the same here. If one is worse, say how many times: --worse {quoted(f'{expected[-1]}={expected[0]}:4')}. If one may never happen at all, say which right answer may not be missed: --never-miss {quoted(expected[-1])}")
     mixed = sorted({(case["expect"], answer) for way in ways for case, outcome, answer in zip(cases, way.outcomes, way.answers) if outcome in (WRONG, EMPTY) and case["expect"]})
     if 2 < len(expected) and 0 < len(mixed) <= MANY and len(cases) > len(mixed) and any(answer in expected for _, answer in mixed):      # with three kinds or more, what it was taken for matters as much as what it is
         lines += ["", *table([["taken for another", *(way.name for way in ways)], *([f"{brief(right)} taken for {brief(given) or 'nothing'}", *(
@@ -368,6 +371,8 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
         if len(ways) > 1 and len(held) < len(ways):
             lines += ["", f"{'Only ' if len(held) == 1 else ''}{' and '.join(way.name for way in held)} {'gets' if len(held) == 1 else 'get'} every example right that has to be, and that comes before the count." if held else
                       "None of them gets every example right that has to be, so none may be adopted as it is."]
+        if len(ways) > 1 and any(outcome != RIGHT for way in ways for outcome in way.outcomes) and not labels.answers:
+            lines += ["", "If you wrote or changed one of them after looking at these examples, it may do better here than elsewhere: compare them on some that you hadn't looked at."]
         for way in ways:
             if not off and not matched(way, cases) and not never_alike(way, cases):
                 lines += ["", f"{way.name} never gives an expected answer. See whether it writes them as {labels.expected} does: {example_of(way, cases, labels)}."]
@@ -412,7 +417,7 @@ def keep(name: str, ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]
     names = [newsolution.slug(w.name.replace(".py:", " ")) for w in ways]
     if len(set(names)) < len(ways):
         raise SetupError("Two of the functions would get one name here, so they can't be kept as two ways: rename one")
-    options = (f", worse={json.dumps(labels.worse, ensure_ascii=False)}" if labels.worse else "") + (f", empty={labels.empty:g}" if labels.empty is not None else "") + (f", given={labels.given!r}" if labels.given else "") + (f", never_miss={json.dumps(labels.never_miss, ensure_ascii=False)}" if labels.never_miss else "") + (f", among_first={labels.among_first}" if labels.among_first else "") + (f", together={json.dumps(labels.together, ensure_ascii=False)}" if labels.together else "")
+    options = ", skip_empty=True" * labels.skip_empty + (f", worse={json.dumps(labels.worse, ensure_ascii=False)}" if labels.worse else "") + (f", empty={labels.empty:g}" if labels.empty is not None else "") + (f", given={labels.given!r}" if labels.given else "") + (f", never_miss={json.dumps(labels.never_miss, ensure_ascii=False)}" if labels.never_miss else "") + (f", among_first={labels.among_first}" if labels.among_first else "") + (f", together={json.dumps(labels.together, ensure_ascii=False)}" if labels.together else "")
     folder.mkdir(parents=True)
     score = folder / "score.py"
     score.write_text(SCORE.format(title=newsolution.declarations.title(sid), cases=json.dumps(Path(os.path.relpath(labels.path.resolve(), folder.resolve())).as_posix(), ensure_ascii=False), expected=json.dumps(labels.expected, ensure_ascii=False), options=options,
@@ -448,7 +453,7 @@ def keep(name: str, ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]
     why = f", because it is better. Your own code goes on calling what it calls: if that is {first.name}, change it there" if ways[0] is not first else ", because it was named first" if len(ways) > 1 else ""
     say(f"\nKept as {sid}, with {ways[0].name} as the one in use{why}. Written: {', '.join(sorted(rel for rel, stamp in own_files(config).items() if before.get(rel) != stamp))}"
         "; and .esoi_cache/, which only this machine needs and git ignores")
-    say(f"Add examples to {labels.path.name} whenever you like, then {'measure what is new' if paid else 'measure all of it again'} and see which is ahead:\n  esoi run --stale{''.join(f' --include {arm}' for arm in paid)}\n  esoi leaderboard")
+    say(f"Add examples to {labels.path.name} whenever you like, then {'measure what is new' if paid else 'measure all of it again'} and see which is ahead:\n  esoi run --stale{''.join(f' --include {arm}' for arm in paid)}\n  esoi leaderboard\nThe same command as now, without --keep, says it in plainer words and writes nothing.")
     if paid:
         say(f"{' and '.join(way.name for way in ways if way.spends)} used {' and '.join(dict.fromkeys(way.spends for way in ways if way.spends))}, which may cost money: paid_arms in esoi.toml lists {'it' if len(paid) == 1 else 'them'}, so "
             f"`esoi run --stale` alone leaves {'it' if len(paid) == 1 else 'them'} out. What was right is not asked again until the code changes. Free? Take {'it' if len(paid) == 1 else 'them'} out of that list.")
@@ -470,14 +475,14 @@ def place_of(way: Way, config) -> str:
     return f"{file.relative_to(config.root.resolve()).as_posix()}:{function}" if file.is_relative_to(config.root.resolve()) else ""
 
 
-def run_cli(functions: List[str], cases: str, expected: str, given: str = "", empty: Optional[float] = None, name: str = "", say: Callable[[str], None] = print, never_miss: str = "", among_first: int = 0, together: str = "", worse: str = "") -> int:
+def run_cli(functions: List[str], cases: str, expected: str, given: str = "", empty: Optional[float] = None, name: str = "", say: Callable[[str], None] = print, never_miss: str = "", among_first: int = 0, together: str = "", worse: str = "", skip_empty: bool = False) -> int:
     """``esoi compare FILE.py:FUNCTION ... --cases FILE.csv --expected COLUMN``. 0 when the comparison was made, whatever it says; 2 when it could not be."""
     sys.dont_write_bytecode = True      # not even a __pycache__ is left in the person's folder
     if empty is not None and not 0 <= empty < 1:
         raise SetupError(f"--empty is what an empty answer is worth between a wrong one (0) and a right one (1), not {empty:g}")
     if among_first < 0:
         raise SetupError(f"--among-first takes how many of the first answers count, such as 3, not {among_first}")
-    labels = Labels(Path(cases), expected, tuple(c.strip() for c in given.split(",") if c.strip()), empty, never_miss, among_first, worse, together)
+    labels = Labels(Path(cases), expected, tuple(c.strip() for c in given.split(",") if c.strip()), empty, never_miss, among_first, worse, together, skip_empty)
     labels = dataclasses.replace(labels, answers=columns_among(functions, labels))
     if labels.answers and labels.path.is_file() and labels.parts:
         raise SetupError(f"{' and '.join(labels.answers)} can't be compared with {expected}: a column holds one part of an answer. Compare the functions themselves, or one part at a time")

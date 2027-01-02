@@ -53,6 +53,7 @@ class Labels:
     among_first: int = 0      # of an answer that is a list, how many of the first ones may hold the right one; 0: a list is an answer like any other
     worse: str = ""      # how many times a usual mistake some mistakes count: silence=speech:10,music=speech:3
     together: str = ""      # the column that says which cases belong together, such as the day of an hour
+    skip_empty: bool = False      # whether an empty right answer means that nobody knows it, so the line is left out, and not that none is right
     answers: Tuple[str, ...] = ()      # the columns that hold answers given before, which are compared like a function's
     left_out: List[int] = field(default_factory=list, compare=False)      # the lines with only empty cells, once the cases are read
 
@@ -114,6 +115,8 @@ class Labels:
             if self.parts and any(BETWEEN in cell for cell in cells):
                 raise SetupError(f"{self.path.name} has a cell with {BETWEEN!r} in it: {next(cell for cell in cells if BETWEEN in cell)}. An answer of several parts is shown with this sign between them, so it can't be in one")
             expect, asked = joined(cells), self.shown(list(inputs))
+            if self.skip_empty and not all(cells):
+                continue
             name = row.get("id") or " | ".join(inputs[c] for c in asked) or "(nothing)"
             marks = {column: column not in self.given and marked(row, column, f"{self.path.name}, example {name}") for column in MARKS}
             marks["gate"] = marks["gate"] or bool(self.never_miss) and judge(self.never_miss, expect) == RIGHT
@@ -125,6 +128,8 @@ class Labels:
             met.add(same)
         if self.never_miss and not any(judge(self.never_miss, case["expect"]) == RIGHT for case in out):
             raise SetupError(f"No line of {self.path.name} has {self.never_miss} in the column {self.expected}, so there is nothing that --never-miss could hold to")
+        if not out:
+            raise SetupError(f"No line of {self.path.name} has a right answer in the column {self.expected}, so with --skip-empty none is left to compare")
         kinds = {alike(case["expect"]) for case in out}
         if unknown := next((one for pair in self.weights for one in pair if one and one not in kinds), ""):
             raise SetupError(f"--worse names {unknown}, and no line of {self.path.name} has it in the column {self.expected}, which holds {', '.join(sorted(kinds - {''})[:6])}")
@@ -327,9 +332,9 @@ def almost(answer: str, expect: str) -> bool:
     return bool(one) and one == other
 
 
-def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] = None, given: Tuple[str, ...] = (), never_miss: str = "", among_first: int = 0, together: str = "", worse: str = "") -> Tuple[Callable, Callable, Callable, Callable]:
+def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] = None, given: Tuple[str, ...] = (), never_miss: str = "", among_first: int = 0, together: str = "", worse: str = "", skip_empty: bool = False) -> Tuple[Callable, Callable, Callable, Callable]:
     """``load_cases, score_case, adapt, aggregate`` for the ``score.py`` of a component, whose ``__file__`` is ``score_file`` and from whose folder ``cases`` is found."""
-    labels = Labels(Path(os.path.normpath(Path(score_file).parent / cases)), expected, given, empty, never_miss, among_first, worse, together)
+    labels = Labels(Path(os.path.normpath(Path(score_file).parent / cases)), expected, given, empty, never_miss, among_first, worse, together, skip_empty)
 
     def load_cases() -> List[Dict[str, Any]]:
         from esoi.optimization.measurement_harness.run_errors import SetupError

@@ -4,6 +4,14 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.34.0 (2027-01-01)
+
+- **Mended: `esoi compare --worse` said that both mistakes count the same** right below the scores in which they didn't. The scores were right, and the sentence was wrong. It now stands only where it is true.
+- **`compare` names the option that fits a dearer mistake.** With two kinds of answer it named only `--never-miss`, which refuses every function that makes the mistake once. Now it first names `--worse yes=no:4`. With `--worse`, it also counts each function's mistakes in usual ones, so you can multiply by what one costs you.
+- **`esoi compare --skip-empty`** leaves out lines whose right answer nobody knows. Without it, an empty cell means that no answer is right, as before.
+- **`esoi check` is quick again after a small edit.** Since 0.26.0 it ran the example of your README again after every change of code, also of code that the example doesn't use.
+- **`compare` says it when a function may fit your examples too well:** one that was written or changed after looking at them should be compared on others too.
+
 ## 0.33.0 (2027-01-01)
 
 - **Mended: a way that was added to a kept comparison broke the project.** The guide says to add a `register(...)` line to `score.py`. The new way could then be measured and selected, but it was in no specification, so `esoi check` failed and no command mended it. Now `esoi run --stale`, `esoi run ... --record` and `esoi specs sync` write its specification.
