@@ -4,6 +4,11 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.30.0 (2027-01-01)
+
+- **Mended: `esoi compare` was wrong about what so few examples can show.** Since 0.28.0 it adds how large a lead your examples would reliably show, and how many it takes for one of 10 in 100. Where the two functions seldom differ, both figures were too small: 36 examples with 2 differences were said to show a lead of 12 in 100, and it takes 25. It now counts the chance out, and the tests check it with the same test that names a winner. If you relied on such a sentence, run the command again. Who is ahead and how sure that is were right.
+- **`esoi compare --among-first 3`** compares functions that give back a list, as a search does: right when the right answer is among the first three. Without it, such a function is told apart from one that is simply wrong, and the output names the option.
+
 ## 0.29.0 (2027-01-01)
 
 - **`esoi check` fails when the implementation in use fails a case that must pass and nothing else may replace it.** It said ok in just that worst case. To go on with it knowingly, decide it: `esoi override SOLUTION --implementation NAME --why TEXT --by NAME --apply`.

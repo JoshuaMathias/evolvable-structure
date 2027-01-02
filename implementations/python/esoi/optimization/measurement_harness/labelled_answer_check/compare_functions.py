@@ -14,13 +14,12 @@ import re
 import sys
 import time
 from decimal import Decimal
-from statistics import NormalDist
 from importlib.machinery import PathFinder
 from pathlib import Path
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 from esoi.optimization.leaderboard import rival_decisions, stats
-from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import ALREADY, EMPTY, FAILED, NUMBER, RIGHT, WHICH_IS_IT, WRONG, Labels, almost, as_text, asked_as, judge, kind_of, repeated
+from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import ALREADY, EMPTY, FAILED, LISTS, NUMBER, RIGHT, WHICH_IS_IT, WRONG, Labels, almost, as_text, asked_as, judge, kind_of, repeated
 from esoi.optimization.measurement_harness.run_errors import SetupError
 from esoi.runtime.implementation_selection.code_apart import function_at
 from esoi.terminal_text import amount, quoted
@@ -119,7 +118,7 @@ def tried(name: str, target: str, fn: Callable, labels: Labels, cases: List[Dict
         with watching() as seen:
             try:
                 answer = fn(case) if in_table else labels.call(fn, case["args"])
-                said = (as_text(answer), judge(answer, case["expect"]), kind_of(answer))
+                said = (as_text(answer), labels.judge(answer, case["expect"]), kind_of(answer))
             except Exception as error:   # whatever the person's function raises is its result for this case
                 failed, answer, said = True, error, (f"{type(error).__name__}: {error}", FAILED, "")
         told[asked_as(case["args"])] = (failed, answer, seen, time.perf_counter() - began)
@@ -259,17 +258,26 @@ def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]
 
 
 def can_show(first: Way, second: Way, labels: Labels) -> str:
-    """What this many examples can show at all, so that nobody takes "not shown" for "equally good": the lead they would show 8 times in 10, and how many it takes for a lead of 10 in 100. By the normal
-    approximation, with as much disagreement between the two as here."""
-    gaps = [labels.worth(a) - labels.worth(b) for a, b in zip(first.outcomes, second.outcomes)]
-    spread = math.fsum(gap * gap for gap in gaps) / len(gaps)
-    reach = NormalDist().inv_cdf(1 - stats.spending_alpha(stats.ALPHA, 1) / 2) + NormalDist().inv_cdf(0.8)
-    least, needed = reach * math.sqrt(spread / len(gaps)), reach ** 2 * spread / 0.01
-    if least <= 0.1:
-        return f"That doesn't make them equally good: {len(gaps)} examples reliably show only a lead of {max(1, math.ceil(100 * least))} in 100 or more."
-    size = 10 ** max(0, len(str(round(needed))) - 2)
-    few = "so few examples reliably show no lead at all" if least >= 1 else f"{len(gaps)} examples reliably show only a lead of {math.ceil(100 * least)} in 100 or more"
-    return f"That doesn't make them equally good: {few}. To show one of 10 in 100, it takes about {math.ceil(needed / size) * size:,}, if they go on differing as often as here."
+    """What this many examples can show at all, so that nobody takes "not shown" for "equally good": the lead they would show 8 times in 10, and how many it takes for a lead of 10 in 100, with the two differing
+    as often as here, or as often as such a lead needs, because nobody leads by more than the share on which they differ."""
+    gaps = [abs(labels.worth(a) - labels.worth(b)) for a, b in zip(first.outcomes, second.outcomes)]
+    apart = [gap for gap in gaps if gap]
+    size, often, alpha = math.fsum(apart) / len(apart), len(apart) / len(gaps), stats.spending_alpha(stats.ALPHA, 1)      # what one difference counts, and on how many lines there is one
+    def shows(cases: int, lead: float) -> bool:
+        return stats.power_of_signs(cases, max(often, lead / size), min(1.0, lead / size / max(often, lead / size)), alpha) >= 0.8
+    least = next((step for step in range(1, math.floor(100 * size) + 1) if shows(len(gaps), step / 100)), 0)
+    few = f"{len(gaps)} examples reliably show only a lead of {least} in 100 or more" if least else "so few examples reliably show no lead at all"
+    if 0 < least <= 10:
+        return f"That doesn't make them equally good: {few}."
+    below, needed = len(gaps), 2 * len(gaps)
+    while not shows(needed, 0.1):
+        below, needed = needed, 2 * needed
+    while needed - below > 1:
+        middle = (below + needed) // 2
+        below, needed = (below, middle) if shows(middle, 0.1) else (middle, needed)
+    unit = 10 ** max(0, len(str(needed)) - 2)
+    so_often = "if they go on differing as often as here" if often >= 0.1 / size else "and then they have to differ more often than here, with every difference going the same way"
+    return f"That doesn't make them equally good: {few}. To show one of 10 in 100, it takes about {math.ceil(needed / unit) * unit:,}, {so_often}."
 
 
 def average(way: Way, labels: Labels) -> float:
@@ -309,7 +317,10 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     outcomes = [RIGHT, WRONG, EMPTY] + [FAILED] * any(FAILED in w.outcomes for w in ways)
     counts = [["", *outcomes] + (["score"] if scored else [])]
     counts += [[w.name, *(str(w.outcomes.count(o)) for o in outcomes)] + ([f"{math.fsum(map(labels.worth, w.outcomes)) / len(cases):.3f}"] if scored else []) for w in ways]
-    lines += ["", f"Right means the same answer as in the column {labels.expected} of {labels.path.name}.", *table(counts, range(1, 6))]
+    if not labels.among_first and (lists := [way.name for way in ways if set(LISTS) & set(way.kinds)]):
+        lines += ["", f"{' and '.join(lists)} {'gives' if len(lists) == 1 else 'give'} back a list. If right means that the right answer is among the first ones of it, as in a search, say how many: --among-first 3"]
+    means = f"Right means that the answer in the column {labels.expected} of {labels.path.name} is {'the first' if labels.among_first == 1 else f'among the first {labels.among_first}'} of a list" if labels.among_first else f"Right means the same answer as in the column {labels.expected} of {labels.path.name}"
+    lines += ["", f"{means}.", *table(counts, range(1, 6))]
     if scored:
         lines.append(f"  The score is the average: a right answer is worth 1, an empty one {labels.empty:g}, a wrong one or an error 0.")
     wrong = [(way, [case["expect"] for case, outcome in zip(cases, way.outcomes) if outcome == WRONG]) for way in ways]
@@ -369,7 +380,7 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
     names = [newsolution.slug(w.name.replace(".py:", " ")) for w in ways]
     if len(set(names)) < len(ways):
         raise SetupError("Two of the functions would get one name here, so they can't be kept as two ways: rename one")
-    options = (f", empty={labels.empty:g}" if labels.empty is not None else "") + (f", given={labels.given!r}" if labels.given else "") + (f", never_miss={json.dumps(labels.never_miss, ensure_ascii=False)}" if labels.never_miss else "")
+    options = (f", empty={labels.empty:g}" if labels.empty is not None else "") + (f", given={labels.given!r}" if labels.given else "") + (f", never_miss={json.dumps(labels.never_miss, ensure_ascii=False)}" if labels.never_miss else "") + (f", among_first={labels.among_first}" if labels.among_first else "")
     folder.mkdir(parents=True)
     score = folder / "score.py"
     score.write_text(SCORE.format(title=newsolution.declarations.title(sid), cases=json.dumps(Path(os.path.relpath(labels.path.resolve(), folder.resolve())).as_posix(), ensure_ascii=False), expected=json.dumps(labels.expected, ensure_ascii=False), options=options,
@@ -426,12 +437,14 @@ def place_of(way: Way, config) -> str:
     return f"{file.relative_to(config.root.resolve()).as_posix()}:{function}" if file.is_relative_to(config.root.resolve()) else ""
 
 
-def run_cli(functions: List[str], cases: str, expected: str, given: str = "", empty: Optional[float] = None, name: str = "", say: Callable[[str], None] = print, never_miss: str = "") -> int:
+def run_cli(functions: List[str], cases: str, expected: str, given: str = "", empty: Optional[float] = None, name: str = "", say: Callable[[str], None] = print, never_miss: str = "", among_first: int = 0) -> int:
     """``esoi compare FILE.py:FUNCTION ... --cases FILE.csv --expected COLUMN``. 0 when the comparison was made, whatever it says; 2 when it could not be."""
     sys.dont_write_bytecode = True      # not even a __pycache__ is left in the person's folder
     if empty is not None and not 0 <= empty < 1:
         raise SetupError(f"--empty is what an empty answer is worth between a wrong one (0) and a right one (1), not {empty:g}")
-    labels = Labels(Path(cases), expected, tuple(c.strip() for c in given.split(",") if c.strip()), empty, never_miss)
+    if among_first < 0:
+        raise SetupError(f"--among-first takes how many of the first answers count, such as 3, not {among_first}")
+    labels = Labels(Path(cases), expected, tuple(c.strip() for c in given.split(",") if c.strip()), empty, never_miss, among_first)
     labels = dataclasses.replace(labels, answers=columns_among(functions, labels))
     if name and labels.answers:
         raise SetupError("Answers that stand in the table need no keeping, because comparing them calls nothing: add a line, and run the same command without --keep again")

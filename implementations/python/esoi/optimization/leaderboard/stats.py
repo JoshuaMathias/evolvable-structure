@@ -119,6 +119,35 @@ def sign_flip(differences: Tuple[int, ...]) -> Tuple[float, bool]:
     return (1 + sum(one <= behind or one >= total - behind for one in flipped)) / (1 + FLIPS), False
 
 
+@lru_cache(maxsize=4096)
+def leads_needed(differing: int, alpha: float) -> int:
+    """How many of so many differences have to go one way for ``mcnemar_exact`` to come out below ``alpha``; one more than there are where none is enough."""
+    tail, needed = 0.0, differing + 1
+    for behind in range(differing // 2 + 1):
+        tail += math.exp(math.lgamma(differing + 1) - math.lgamma(behind + 1) - math.lgamma(differing - behind + 1) - differing * math.log(2))
+        if 2 * tail >= alpha:
+            break
+        needed = differing - behind
+    return needed
+
+
+def binomial(n: int, p: float) -> List[float]:
+    """The chance of each count from 0 to ``n``."""
+    if p <= 0 or p >= 1:
+        return [float(k == (n if p >= 1 else 0)) for k in range(n + 1)]
+    return [math.exp(math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1) + k * math.log(p) + (n - k) * math.log(1 - p)) for k in range(n + 1)]
+
+
+def power_of_signs(cases: int, differ: float, lean: float, alpha: float) -> float:
+    """How often ``cases`` show a true lead: the two differ on the share ``differ`` of them, and ``lean`` is how much more often one of the two is ahead there (1: always). Counted out up to some hundred differences,
+    by the normal approximation beyond."""
+    if cases * differ > 300:
+        spread = math.sqrt(max(1e-12, differ - (differ * lean) ** 2))
+        normal = NormalDist()
+        return normal.cdf((math.sqrt(cases) * differ * lean - normal.inv_cdf(1 - alpha / 2) * math.sqrt(differ)) / spread)
+    return math.fsum(often * math.fsum(binomial(k, (1 + lean) / 2)[leads_needed(k, alpha):]) for k, often in enumerate(binomial(cases, differ)) if often > 1e-7)
+
+
 def sign_test_greater(wins: int, losses: int) -> float:
     """Exact one-sided p-value that the arm with ``wins`` cases ahead is better than the one with ``losses`` cases ahead:
     the chance of at least ``wins`` heads in ``wins + losses`` fair coin flips. Cases that tie are left out by the caller; with

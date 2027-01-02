@@ -166,17 +166,47 @@ def test_half_points_are_not_silently_counted_as_wrong(folder):
     assert "first gives 1 answer between 0 and 1, such as 0.5, counted here as wrong" in said and "add --empty 0.5" in said, said
 
 
-def test_as_many_examples_as_it_names_show_such_a_lead_eight_times_in_ten():
+@pytest.mark.parametrize("cases, differ", [(36, 2), (36, 6), (60, 36), (400, 4), (12, 3), (900, 500)])
+def test_what_so_many_examples_are_said_to_show_they_show_eight_times_in_ten(cases, differ):
+    """Checked with the very test that names a winner, on tables drawn with such a lead. With few differences the normal approximation once said 12 in 100 where it took 24."""
     from esoi.optimization.leaderboard import stats
     from esoi.optimization.measurement_harness.labelled_answer_check import compare_functions
     from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import RIGHT, WRONG
     draw, labels = random.Random(1), type("Labels", (), {"worth": staticmethod(lambda outcome: float(outcome == RIGHT))})
-    pairs = [(RIGHT, WRONG)] * 18 + [(WRONG, RIGHT)] * 18 + [(WRONG, WRONG)] * 24      # they differ on 6 of 10
-    ways = [compare_functions.Way(name, name, [], [pair[at] for pair in pairs], []) for at, name in enumerate(("one", "two"))]
-    said = compare_functions.can_show(*ways, labels)
-    many = int(re.search(r"about ([\d,]+), if", said).group(1).replace(",", ""))
-    shown = sum(stats.sign_flip(tuple(draw.choices((1, -1, 0), (35, 25, 40), k=many)))[0] < stats.spending_alpha(stats.ALPHA, 1) for _ in range(400))
-    assert 0.74 < shown / 400 < 0.86, (many, shown)
+    pairs = [(RIGHT, WRONG) if at % 2 else (WRONG, RIGHT) for at in range(differ)] + [(RIGHT, RIGHT)] * (cases - differ)
+    said = compare_functions.can_show(*(compare_functions.Way(name, name, [], [pair[at] for pair in pairs], []) for at, name in enumerate(("one", "two"))), labels)
+
+    def named(many, lead):
+        apart = max(differ / cases, lead)
+        weights = ((apart + lead) / 2, (apart - lead) / 2, 1 - apart)
+        return sum(stats.sign_flip(tuple(draw.choices((1, -1, 0), weights, k=many)))[0] < stats.spending_alpha(stats.ALPHA, 1) for _ in range(500)) / 500
+    least = re.search(r"only a lead of (\d+) in 100", said)
+    assert least is None or named(cases, int(least[1]) / 100) > 0.74, said      # and one in 100 less is not shown as often
+    assert least is None or int(least[1]) == 1 or named(cases, (int(least[1]) - 1) / 100) < 0.86, said
+    if needed := re.search(r"it takes about ([\d,]+)", said):
+        assert 0.74 < named(int(needed[1].replace(",", "")), 0.1) < 0.9, said
+        assert ("differ more often than here" in said) == (differ / cases < 0.1), said
+
+
+SEARCH = """def ordered(text): return ["Ridge Path", "Lake Loop", "Old Mill"] if text != "nothing" else []
+def turned(text): return ("Old Mill", "Lake Loop", "Ridge Path")
+"""
+
+
+def test_a_search_is_right_when_the_right_one_is_among_the_first(folder):
+    (folder.root / "sizes.py").write_text(SEARCH, encoding="utf-8")
+    (folder.root / "examples.csv").write_text("text,meant\nridge,Ridge Path\nlake,Lake Loop\nmill,Old Mill\nnothing,Old Mill\n", encoding="utf-8")
+    ask = lambda *more: folder.esoi("compare", "sizes.py:ordered", "sizes.py:turned", "--cases", "examples.csv", "--expected", "meant", *more)      # noqa: E731
+    assert "ordered and turned give back a list" in ask()[1] and "--among-first 3" in ask()[1]
+    code, said = ask("--among-first", "2")
+    lines = [line.split() for line in said.splitlines()]
+    assert code == 0 and ["ordered", "2", "1", "1"] in lines and ["turned", "3", "1", "0"] in lines and "is among the first 2 of a list" in said, said
+    assert ask("--among-first", "1", "--keep", "find a trail")[0] == 0
+    assert "among_first=1" in (folder.root / "evaluation/components/find_a_trail/score.py").read_text(encoding="utf-8")
+    results = (folder.root / "evaluation/components/results.csv").read_text(encoding="utf-8")
+    assert "ordered,4,1," in results and "turned,4,2," in results, results
+    assert ask("--among-first", "-1")[0] == 2
+    assert "among the first: --among-first 3" in ask("--input", "meant")[1]
 
 
 RULES = """def first(text): return text != "missed"

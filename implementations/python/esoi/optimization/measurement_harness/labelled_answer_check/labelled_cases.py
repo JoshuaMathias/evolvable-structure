@@ -26,6 +26,7 @@ DASHES = re.compile("[\u2010-\u2015\u2212]")
 MEANT = re.compile(r"[^\W_]|(?<=\d)[^\w\s](?=\d)|(?<![^\W\d_])-|-(?!\w)|[+<>=~±≤≥≠$€£¥]")      # what an answer means: letters, digits, what stands between two digits, and signs, but no hyphen that joins words
 WHICH_IS_IT = "If they are separate cases, give each line its own value in a column called id. If one example was copied, take the copies out"
 OTHERWISE = ", which is only written otherwise"
+LISTS = ("Python's list", "Python's tuple")      # as ``kind_of`` says them
 NOT_RIGHT = "not right where"
 MARKS = ("gate", "heldout")      # columns that say what a case is for, and are never an input unless they are named
 NOT_INPUT = ("id", "gate", "heldout", "stratum")      # columns that say something about the case, unless a function asks for one by name
@@ -47,6 +48,7 @@ class Labels:
     given: Tuple[str, ...] = ()
     empty: Optional[float] = None
     never_miss: str = ""      # the right answer that may never be missed: each of its cases must pass
+    among_first: int = 0      # of an answer that is a list, how many of the first ones may hold the right one; 0: a list is an answer like any other
     answers: Tuple[str, ...] = ()      # the columns that hold answers given before, which are compared like a function's
     left_out: List[int] = field(default_factory=list, compare=False)      # the lines with only empty cells, once the cases are read
 
@@ -63,7 +65,7 @@ class Labels:
             raise SetupError(f"{self.path.name} has no examples")
         columns = [c for c in rows[0] if c]
         if self.expected in self.given:
-            raise SetupError(f"The column {self.expected} holds the right answers, so it can't be given to the functions too")
+            raise SetupError(f"The column {self.expected} holds the right answers, so it can't be given to the functions too. To judge an answer by a rule of your own, give each case a score: \"When a case is more than right or wrong\" in docs/how-to/apply-with-tools.md. For a list with the right one among the first: --among-first 3")
         out, seen, met = [], {}, set()
         for row in rows:
             if short := next((c for c in (self.expected, *self.given) if row[c] is None), ""):
@@ -150,6 +152,14 @@ class Labels:
         raise SetupError(f"{there}: name {which} with --input {','.join(['COLUMN'] * len(needed))}. If no column holds {'it' if len(needed) == 1 else 'them'}, as in a list of games that two versions played, see "
                          "\"When two versions play each other\" in docs/how-to/apply-with-tools.md")
 
+    def judge(self, answer: Any, expect: str) -> str:
+        """``judge``, where a list of answers, as of a search, is right when one of its first ones is."""
+        if not self.among_first or not isinstance(answer, (list, tuple)):
+            return judge(answer, expect)
+        if not answer:
+            return judge(None, expect)
+        return RIGHT if any(judge(one, expect) == RIGHT for one in answer[:self.among_first]) else WRONG
+
     def worth(self, outcome: str) -> float:
         return 1.0 if outcome == RIGHT else (self.empty or 0.0) if outcome == EMPTY else 0.0
 
@@ -232,9 +242,9 @@ def almost(answer: str, expect: str) -> bool:
     return bool(one) and one == other
 
 
-def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] = None, given: Tuple[str, ...] = (), never_miss: str = "") -> Tuple[Callable, Callable, Callable, Callable]:
+def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] = None, given: Tuple[str, ...] = (), never_miss: str = "", among_first: int = 0) -> Tuple[Callable, Callable, Callable, Callable]:
     """``load_cases, score_case, adapt, aggregate`` for the ``score.py`` of a component, whose ``__file__`` is ``score_file`` and from whose folder ``cases`` is found."""
-    labels = Labels(Path(os.path.normpath(Path(score_file).parent / cases)), expected, given, empty, never_miss)
+    labels = Labels(Path(os.path.normpath(Path(score_file).parent / cases)), expected, given, empty, never_miss, among_first)
 
     def load_cases() -> List[Dict[str, Any]]:
         from esoi.optimization.measurement_harness.run_errors import SetupError
@@ -245,7 +255,7 @@ def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] 
 
     def score_case(fn: Callable, case: Dict[str, Any]) -> Dict[str, Any]:
         answer = fn("label", case["args"])
-        outcome = judge(answer, case["expect"])
+        outcome = labels.judge(answer, case["expect"])
         otherwise = OTHERWISE if outcome == WRONG and almost(as_text(answer), case["expect"]) else ""
         return {"ok": outcome == RIGHT, "got": as_text(answer), "note": f"{outcome}: expected {case['expect'] or 'nothing'}, got {as_text(answer) or 'nothing'}{otherwise}", **({} if empty is None else {"score": labels.worth(outcome)})}
 
