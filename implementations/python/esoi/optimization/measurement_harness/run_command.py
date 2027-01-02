@@ -19,6 +19,10 @@ from esoi.structure.intent_registry.config import Config
 def run_cli(argv: List[str], config: Config, say: Callable[[str], None] = print) -> int:
     """``esoi run <component> --impl <name> [flags]``, or ``esoi run --stale`` to re-run what is stale."""
     prepare_path(config)
+    if "--record" in argv or "--stale" in argv and not {"--plan", "--no-record"} & set(argv):
+        from esoi.structure.intent_registry.specify_from_code import declarations
+        for line in declarations.take_new_ways(config):
+            say(line)
     if "--stale" in argv:
         asked = build_stale_parser().parse_args(argv)
         from esoi.structure.intent_registry import intents

@@ -80,6 +80,20 @@ def has_arm_or_result(row: Row, measured: set) -> bool:
                 or impl_id.split(":", 1)[-1] in measured or impl_id in measured)
 
 
+def not_measured_yet(config: Config, component: str, rows: Rows) -> str:
+    """The ways that somebody added to a kept comparison and that have no result yet, blank where there are none."""
+    from esoi.structure.intent_registry.specify_from_code import declarations
+    names = sorted(name for comp, name in declarations.kept_ways(config) if comp == component and name not in rows)
+    return f"  Not measured yet, so not compared: {', '.join(names)}. `esoi run --stale` measures {'it' if len(names) == 1 else 'them'}" if names else ""
+
+
+def only_the_score_tells(rows: Rows) -> str:
+    """What a reader has to know where every case of every result passed although the scores are lower than the best there is: "45/45 passed" is not "all right" there."""
+    scored = [row for row in rows.values() if str(row.get("balanced") or "").strip()]
+    return "  Every case counts as passed here, because the scorer sets no limit, so only the score tells how good each one is" if scored and len(scored) == len(rows) and all(
+        row["passed"] == row["cases"] and float(row["balanced"]) < 1 for row in scored) else ""
+
+
 def unmeasured_candidates(registry: Registry, history: Dict[str, Dict[str, List[Row]]]) -> List[str]:
     """What the leaderboard would otherwise leave out: implementations recorded with no code (an empty ``filepath``, no sub-intent
     that holds their specification) and no result of any component. Each is a rival nobody could run yet, named with its solution."""
@@ -178,6 +192,8 @@ def say_component(report: Report, comp: Component) -> int:
         say(f"  ? {less}")
     seen = shown(comp.history)
     for line in format_rows(seen, sel, config.evaluation):
+        say(line)
+    for line in filter(None, (only_the_score_tells(seen), not_measured_yet(config, comp.name, rows))):
         say(line)
     if newer := [f"{impl} {result_words(r)} on {describe_cases(r)}" for impl, r in sorted(rows.items()) if impl in seen and r.get("cases") != seen[impl].get("cases")]:
         say(f"  = newer, and on fewer cases: {'; '.join(newer)}")

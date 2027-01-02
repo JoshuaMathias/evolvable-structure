@@ -111,6 +111,7 @@ It shows how many each gets right, wrong and empty, every example where they dif
 - **When an answer has several parts**, such as an address: `--expected street,number,postcode`. The function gives back a dict or an object with these names, or a tuple in this order. It is right when every part is, and you also see how often each part was.
 - **When a function gives back a list**, as a search does: `--among-first 3` counts it right when the right answer is among the first three.
 - **When one kind of mistake is far worse**, such as a fault that is missed: `--never-miss True` says that no example whose right answer is `True` may be missed. A function that misses one may not be adopted, however many others it gets right. Once the comparison is kept, that holds for every new line too.
+- **When one thing is taken for another, and that costs more than other mistakes**: `--worse silence=speech:10` counts a silence that is called speech as ten usual mistakes. Name several with commas between them. Each answer then has a score between 0 and 1, and the scores decide.
 - **An example that must be right**, whatever the rest: write `yes` in a column called `gate`. Once the comparison is kept, `esoi run --stale --all` ends with 1 when the function in use fails it, so [a nightly job stops](../reference/exit-codes.md).
 - **To keep it**, add `--keep "ward from text"`. That starts a project if there is none, and writes a `score.py` with one line for the examples and one for each function. After you add an example, `esoi run --stale` runs all of them again and `esoi leaderboard` says which is ahead. Keeping it calls each function once for each example, and not a second time for the record. One that reached another machine while it answered is listed under `paid_arms` in `esoi.toml`, since it may cost money: `esoi run --stale` then leaves it out until you name it (`--include COMPONENT/NAME`), and asks only what is new. Your code calls the functions as before. `esoi/README.md` shows the results and which one is in use. In a project under git, commit before `esoi select --promote`, which adopts nothing on uncommitted code.
 - **Which one is then in use:** the first you named, unless another is shown to be better. That is what ESOI watches: `esoi run --stale --all` ends with 1 when it drops by more than chance explains, and `esoi leaderboard --no-drop` on any drop. Your own code goes on calling what it calls.
@@ -156,6 +157,8 @@ different positions, because the same game played twice is one game.
 
 ## When a case is more than right or wrong
 
+If only some mixed-up answers cost more than others, `esoi compare --worse` says it in one line, and you need nothing of this section.
+
 A forecast that is off by 2 mm is better than one that is off by 8, and "passed" doesn't show it. First let `esoi compare` keep the comparison, which writes everything that has to be there. With a table
 `depths.csv`, the right answer in its column `came`, and two functions in `forecast.py`:
 
@@ -167,11 +170,12 @@ Then give each case a score between 0 and 1, where 1 is best. Add this at the en
 
 ```python
 LARGEST = 10      # mm: further off than that counts no worse
+ENOUGH = 3      # mm: up to here it is good enough to use
 
 
 def score_case(fn, case):
     error = abs(float(fn("", case["args"])) - float(case["expect"]))
-    return {"ok": True, "score": max(0, 1 - error / LARGEST), "note": f"{error:.1f} mm off"}
+    return {"ok": error <= ENOUGH, "score": max(0, 1 - error / LARGEST), "note": f"{error:.1f} mm off"}
 
 
 def aggregate(rows):
@@ -180,7 +184,7 @@ def aggregate(rows):
 
 - For `LARGEST`, take the largest error that any of your ways could make, the same for all of them.
 - Where **too little is worse than too much**, or the other way round, let the error say so: `error = missing * 300 + extra * 30`.
-- `ok` is whether it is acceptable at all. With no limit, every case passes, and only the score says anything.
+- `ok` is whether it is good enough to use. The leaderboard shows it as "passed" beside the score, and the score decides.
 - What `aggregate` gives back stands beside the result and decides nothing.
 
 Say in `esoi.toml` that the scores decide, measure, and look:
@@ -196,7 +200,7 @@ esoi leaderboard
 ```
 
 `esoi leaderboard` compares them case by case on the score ([how sure that is](../explanation/choosing-by-metric.md)). After you add a line to the table, run both again. To try another way, add a line with
-`register(...)` to `score.py`, as the ones there. To let cost and time count too, give them a weight and a budget ([one number](write-a-cascade-that-stays-one-number.md)).
+`register(...)` to `score.py`, as the ones there: `esoi run --stale` measures it and writes it into the specifications. If you wrote it after looking at your examples, test it on some that you hadn't looked at. To let cost and time count too, give them a weight and a budget ([one number](write-a-cascade-that-stays-one-number.md)).
 
 **Cases that belong together**, such as the hours of one day or the orders of one customer, are alike, and counted one by one they make a lead look surer than it is. Name the column that says so,
 `--together day`, and for how sure the result is, each day counts once. In a `load_cases()` of your own, give each case a `together`.

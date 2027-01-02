@@ -17,7 +17,7 @@ SUMMARIES = {
 
 
 def run(ctx: Context) -> List[str]:
-    measured = set(declarations.code_files(ctx.config))   # the code under measurement, not tests or fixtures
+    measured = {*declarations.code_files(ctx.config), *declarations.kept_comparisons(ctx.config)}   # the code under measurement and the ways of kept comparisons, not tests or fixtures
     declared = declarations.scan(ctx.config, [f for f in ctx.files if f in measured])
     return declarations.drift(ctx.config, ctx.registry, declared)
 

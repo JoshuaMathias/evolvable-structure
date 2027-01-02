@@ -36,6 +36,10 @@ def stale_arms(config: Config) -> List[Tuple[str, str]]:
                                  if not arm_kinds.is_ablation(r, config.evaluation)]:
             if arm not in arms and arm[1] not in component_archived(config, comp, registry):   # no run is expected of an archived implementation
                 arms.append(arm)
+    from esoi.structure.intent_registry.specify_from_code import declarations
+    for (comp, name), _ in sorted(declarations.kept_ways(config).items()):      # added to a kept comparison and never measured
+        if (comp, name) not in arms and name not in latest.get(comp, {}) and any(one == comp for one, _ in arms) and name not in component_archived(config, comp, registry):
+            arms.append((comp, name))
     return arms
 
 
@@ -59,6 +63,12 @@ class RerunPolicy:
     ran: Dict[Tuple[str, str], Dict[str, Any]] = field(default_factory=dict)
 
 
+def is_new(arm: StaleArm) -> bool:
+    """Whether the arm was added to a kept comparison and has no result yet."""
+    from esoi.structure.intent_registry.specify_from_code import declarations
+    return arm.row is None and not arm.is_selected and (arm.comp, arm.impl) in declarations.kept_ways(arm.config)
+
+
 def not_rerun_reason(arm: StaleArm, for_decision: bool, named: bool, run_all: bool) -> str:
     """Empty when running a stale arm is worth its cost now, else why ``--stale`` leaves it alone. A changed file, or changed cases,
     only informs: a row is re-run automatically when it has never been measured (a selected arm), when its metric's expiration has
@@ -69,6 +79,8 @@ def not_rerun_reason(arm: StaleArm, for_decision: bool, named: bool, run_all: bo
         return ""
     if row is None and selected:
         return ""
+    if is_new(arm):
+        return f"it is new, and others of this comparison may cost money, so perhaps it does too: name it with --include {component}/{arm.impl}" if any(one.startswith(f"{component}/") for one in config.paid_arms) else ""
     if selected and stale_reasons.expired_reason(config, component, row):
         return ""
     if not selected:
@@ -165,7 +177,7 @@ def run_arm(arm: StaleArm, why: str, policy: RerunPolicy, say: Callable[[str], N
         return "planned"
     score = importlib.import_module(f"{comp}.score")
     try:
-        summary, _ = run_component(comp, score.score_case, ["--impl", impl] + flags + (["--record"] if record else ["--keep-going"]) + ["--rescore"] * asked + ["--fresh"] * shared, config,
+        summary, _ = run_component(comp, score.score_case, ["--impl", impl] + flags + ["--max-calls", "0"] * (is_new(arm) and not asked) + (["--record"] if record else ["--keep-going"]) + ["--rescore"] * asked + ["--fresh"] * shared, config,
                       lambda text: None, guards=False)
     except PendingNetwork as exc:   # offline: informs, records nothing, is not a failure
         say(f"{comp}/{impl}: {exc}")
@@ -179,6 +191,9 @@ def run_arm(arm: StaleArm, why: str, policy: RerunPolicy, say: Callable[[str], N
     except RunError as exc:   # an arm that cannot start (an unknown variant key, a bad circumstance) fails once, loudly
         say(f"{comp}/{impl}: ERROR, {exc}")
         return "failed"
+    if run_log.is_outage(summary) and is_new(arm) and not asked and "--max-calls 0" in str(summary["stopped"]):      # what it was kept from doing is no failure
+        say(f"{comp}/{impl}: not measured yet, because it reaches another machine, and that may cost money. To measure it: `esoi run --stale --include {comp}/{impl}`")
+        return "offline"
     if run_log.is_outage(summary):
         say(f"{comp}/{impl}: ERROR, {summary['stopped']}: this looks like an outage, so it is no result; run it again")
         return "failed"
@@ -298,7 +313,7 @@ def rerun_stale(config: Config, say: Callable[[str], None] = print, record: bool
             failed, ran = failed + (outcome == "failed"), ran or outcome == "ran"
             continue
         waiting, how = not_rerun_reason(arm, for_decision, named, run_all), policy
-        if waiting and seconds.cover(arm):   # a result of uncommitted code would be stale at once, so it is shown and not recorded
+        if waiting and not is_new(arm) and seconds.cover(arm):   # a result of uncommitted code would be stale at once, so it is shown and not recorded
             waiting, how = "", replace(policy, record=record and not current_sha(config, comp, impl).endswith("-dirty"))
         if waiting:
             say(f"{comp}/{impl}: {waiting_label(why)}; not re-run: {waiting}")

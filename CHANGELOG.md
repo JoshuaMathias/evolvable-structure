@@ -4,6 +4,13 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.33.0 (2027-01-01)
+
+- **Mended: a way that was added to a kept comparison broke the project.** The guide says to add a `register(...)` line to `score.py`. The new way could then be measured and selected, but it was in no specification, so `esoi check` failed and no command mended it. Now `esoi run --stale`, `esoi run ... --record` and `esoi specs sync` write its specification.
+- **Mended: a new way was left out without a word.** `esoi run --stale` measures it, without reaching another machine, which may cost money. `esoi leaderboard` names what has no result yet.
+- **`esoi compare --worse silence=speech:10`** counts a silence that is called speech as ten usual mistakes. With three kinds of answer or more, `compare` also shows what was taken for what. It suggested `--never-miss` there, which can't say this.
+- **"45/45 passed" is explained** where a scorer sets no limit, because then only the score tells how good a result is. The guide's example now sets one.
+
 ## 0.32.0 (2027-01-01)
 
 - **Mended: an alarm about a drop could go quiet while the code was still worse.** Measuring the worse code a second time hid it from `esoi leaderboard --strict --no-drop`, and so did losing a little at a time. A drop is now shown until it is made good, or until somebody decides to stay with that result (`esoi override`).

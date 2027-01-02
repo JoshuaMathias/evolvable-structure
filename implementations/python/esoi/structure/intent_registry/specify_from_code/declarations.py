@@ -199,10 +199,40 @@ def found_code_files(config: Config) -> List[str]:
     return sorted(set(found))
 
 
+def kept_comparisons(config: Config) -> List[str]:
+    """The ``score.py`` of each comparison that ``esoi compare --keep`` wrote: its ``register`` lines name the ways there are, although it is no code that is measured."""
+    def found() -> List[str]:
+        files = sorted(config.evaluation.glob("*/score.py")) if config.evaluation.is_dir() else []
+        said = {path: path.read_text(encoding="utf-8", errors="replace") for path in files}
+        return [path.relative_to(config.root).as_posix() for path, text in said.items() if "labelled(" in text and "register(" in text]
+    return list(once_per_snapshot(("kept comparisons", str(config.root)), found))
+
+
+def kept_ways(config: Config) -> Dict[Tuple[str, str], str]:
+    """``{(component, name): solution}`` of every way that a kept comparison registers."""
+    return {(Path(one.file).parent.name, name): sid for (sid, name), one in scan(config, kept_comparisons(config)).implementations.items()}
+
+
+def take_new_ways(config: Config) -> List[str]:
+    """Write the specification of each way that somebody added to a kept comparison with a ``register`` line, so that it is measured, compared and adopted like the others; one line for each."""
+    found, loaded = scan(config, kept_comparisons(config)), registry_of(config)
+    there, solutions = {r.get("implementation_id", "") for r in loaded.implementations}, {r.get("solution_id", "") for r in loaded.every_solution()}
+    new = {key: one for key, one in found.implementations.items() if key[0] in solutions and one.implementation_id not in there}
+    if not new or lost_files.lost(config):
+        return []
+    sync(config, loaded, Declared({}, new))
+    return [f"{sid}: {name} is new in {one.file}, and is now compared with the others. If you wrote it after looking at these examples, it may do better on them than on others: test it on some that you hadn't looked at" for (sid, name), one in new.items()]
+
+
+def registry_of(config: Config) -> Registry:
+    from esoi.structure.intent_registry import registry
+    return registry.load(config)
+
+
 def scan(config: Config, files: Optional[List[str]] = None) -> Declared:
     """Every solution and implementation the code declares, found by reading the source (nothing is imported)."""
     out = Declared()
-    for rel in files if files is not None else code_files(config):
+    for rel in files if files is not None else sorted({*code_files(config), *kept_comparisons(config)}):
         path = config.root / rel
         if path.is_file():
             found = declared_in(path, rel)

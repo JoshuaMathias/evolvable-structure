@@ -174,7 +174,7 @@ def test_what_so_many_examples_are_said_to_show_they_show_eight_times_in_ten(cas
     from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import RIGHT, WRONG
     draw, labels = random.Random(1), type("Labels", (), {"worth": staticmethod(lambda outcome: float(outcome == RIGHT)), "together": ""})
     pairs = [(RIGHT, WRONG) if at % 2 else (WRONG, RIGHT) for at in range(differ)] + [(RIGHT, RIGHT)] * (cases - differ)
-    said = compare_functions.can_show(*(compare_functions.Way(name, name, [], [pair[at] for pair in pairs], []) for at, name in enumerate(("one", "two"))), labels)
+    said = compare_functions.can_show(*(compare_functions.Way(name, name, [], [pair[at] for pair in pairs], [], worths=tuple(labels.worth(pair[at]) for pair in pairs)) for at, name in enumerate(("one", "two"))), labels)
 
     def named(many, lead):
         apart = max(differ / cases, lead)
@@ -300,7 +300,7 @@ def test_the_guide_to_scores_works_as_it_stands_and_notices_a_new_line(folder):
     first, second = ([*shlex.split(line)[1:]] for line in code("bash")[1].strip().splitlines())
     folder.esoi(*first)
     board = folder.esoi(*second)[1]
-    assert "score 0.9 (8/8 passed)" in board and "score 0.4 (8/8 passed)" in board and "average error in mm=6.0" in board, board
+    assert "score 0.9 (8/8 passed)" in board and "score 0.4 (0/8 passed)" in board and "sets no limit" not in board and "average error in mm=6.0" in board, board
     with open(folder.root / "depths.csv", "a", encoding="utf-8") as file:
         file.write("20,20\n")
     assert "recorded on other cases" in folder.esoi("run", "--stale", "--plan")[1]
@@ -393,6 +393,61 @@ def test_an_answer_of_several_columns_is_compared_part_by_part(folder):
 
 def test_who_is_kept_as_the_one_in_use_when_none_is_shown_better(folder):
     assert "with by_word as the one in use, because it was named first" in folder.compare("--keep", "size from text")[1]
+
+
+SOUNDS = """def loud(level): return {"1": "speech", "2": "speech", "3": "music"}[level]
+def calm(level): return {"1": "music", "2": "speech", "3": "music"}[level]
+"""
+
+
+def sounds(folder):
+    (folder.root / "sounds.py").write_text(SOUNDS, encoding="utf-8")
+    kinds = ["silence", "speech", "music"]
+    (folder.root / "examples.csv").write_text("id,level,holds\n" + "".join(f"r{n},{n % 3 + 1},{kinds[n % 3]}\n" for n in range(24)), encoding="utf-8")
+    return lambda *more: folder.esoi("compare", "sounds.py:loud", "sounds.py:calm", "--cases", "examples.csv", "--expected", "holds", "--input", "level", *more)
+
+
+def test_what_was_taken_for_what_is_shown_and_can_count_more(folder):
+    ask = sounds(folder)
+    code, said = ask()
+    lines = [" ".join(line.split()) for line in said.splitlines()]
+    assert code == 0 and any(line.endswith("silence taken for speech 8 0") for line in lines) and "silence taken for music 0 8" in lines and "--never-miss" not in said and '--worse "silence=' in said, said
+    code, said = ask("--worse", "silence=speech:10", "--keep", "what it holds")
+    assert code == 0 and "silence taken for speech 0, any other mistake 0.9 and an error 0" in said and "So calm is better" in said and "with calm as the one in use" in said, said
+    board = folder.esoi("leaderboard")[1]
+    assert "score 0.9667 (16/24 passed)" in board or "score 0.967 (16/24 passed)" in board, board
+    for wrong in ("silence=speech", "silence:10", "silence=speech:much", "silense=speech:10", "silence=speach:10"):
+        assert ask("--worse", wrong)[0] == 2, wrong
+
+
+def test_a_way_added_to_a_kept_comparison_is_named_measured_adopted_and_passes_the_check(folder):
+    ask = sounds(folder)
+    assert ask("--keep", "what it holds")[0] == 0
+    with open(folder.root / "sounds.py", "a", encoding="utf-8") as file:
+        file.write("def both(level): return {'1': 'silence', '2': 'speech', '3': 'music'}[level]\n")
+    score = folder.root / "evaluation/components/what_it_holds/score.py"
+    score.write_text(score.read_text(encoding="utf-8") + 'register("what-it-holds", "both", "sounds.py:both")\n', encoding="utf-8")
+    folder.commit()
+    assert "Not measured yet, so not compared: both" in folder.esoi("leaderboard")[1]
+    assert "S30 what-it-holds:both" in folder.esoi("check", "--findings")[1]
+    code, said = folder.esoi("run", "--stale")
+    assert code == 0 and "what-it-holds: both is new in" in said and "what_it_holds/both: run and recorded" in said and "test it on some that you hadn't looked at" in said, said
+    folder.commit()
+    assert folder.esoi("select", "--promote", "what-it-holds")[0] == 0
+    code, said = folder.esoi("check")
+    assert code == 0, said
+    assert "what-it-holds:both" in (folder.root / "esoi/implementations.csv").read_text(encoding="utf-8")
+
+
+def test_a_new_way_that_reaches_another_machine_is_not_asked_unless_it_is_named(folder):
+    ask = sounds(folder)
+    assert ask("--keep", "what it holds")[0] == 0
+    (folder.root / "paid.py").write_text("import socket\ndef asks(level):\n    with open('calls.log', 'a') as log:\n        log.write('x')\n    socket.create_connection(('203.0.113.7', 443), timeout=0.2)\n    return 'music'\n", encoding="utf-8")
+    score = folder.root / "evaluation/components/what_it_holds/score.py"
+    score.write_text(score.read_text(encoding="utf-8") + 'register("what-it-holds", "asks", "paid.py:asks")\n', encoding="utf-8")
+    folder.commit()
+    said = folder.esoi("run", "--stale")[1]
+    assert "what_it_holds/asks: run and recorded" not in said and "--include what_it_holds/asks" in said, said
 
 
 def test_a_name_python_already_uses_is_refused_before_anything_is_written(folder):

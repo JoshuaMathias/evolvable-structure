@@ -33,6 +33,7 @@ load_cases, score_case, adapt, aggregate = labelled(__file__, CASES, {expected}{
 '''
 
 
+MANY = 12      # so many different mistakes have a line each in a table
 FEW = 3      # so many different right answers, such as yes and no, have a place each in a table
 
 
@@ -46,6 +47,7 @@ class Way(NamedTuple):
     varies: str = ""
     told: Dict[str, Tuple[bool, Any, Any, float]] = {}      # each answer as it was given (``labelled_cases.ALREADY``)
     spends: str = ""      # what it did that may cost money
+    worths: Tuple[float, ...] = ()      # what each answer counts
     parts: Tuple[int, ...] = ()      # of an answer of several parts, how often each was right
 
 
@@ -135,7 +137,7 @@ def tried(name: str, target: str, fn: Callable, labels: Labels, cases: List[Dict
         why = "" if in_table else varying(inspect.unwrap(fn))
     except Exception:   # code that can't be read says nothing here
         why = ""
-    return Way(name, target, way.answers, way.outcomes, way.kinds, why if why.startswith(("random numbers", "the clock")) else "", told, spends or (why if spends_money(why, False) else ""), tuple(sum(right) for right in zip(*parts)))
+    return Way(name, target, way.answers, way.outcomes, way.kinds, why if why.startswith(("random numbers", "the clock")) else "", told, spends or (why if spends_money(why, False) else ""), tuple(labels.worth(outcome, case["expect"], answer) for outcome, case, answer in zip(way.outcomes, cases, way.answers)), tuple(sum(right) for right in zip(*parts)))
 
 
 def brief(text: str, most: int = 60) -> str:
@@ -198,7 +200,7 @@ def doubts(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
 def leads(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List[Tuple[str, bool, float]]:
     """For the first way beside each other one: which is ahead ('' for neither), whether that is sure by the test every comparison of ESOI uses, and the test's p. Sure is what holds after Holm's correction
     for all of them, by what the leaderboard asks of a first look, so that a comparison that is kept says the same there."""
-    kept = [[round(labels.worth(one) * rival_decisions.SCORE_UNITS) for one in way.outcomes] for way in ways]
+    kept = [[round(one * rival_decisions.SCORE_UNITS) for one in way.worths] for way in ways]
     groups = {str(at): case["together"] for at, case in enumerate(cases) if case.get("together")}
     chances = [stats.sign_flip(tuple(stats.by_group({str(at): a - b for at, (a, b) in enumerate(zip(kept[0], other))}, groups)))[0] for other in kept[1:]]
     ahead = [average(ways[0], labels) - average(other, labels) for other in ways[1:]]
@@ -228,7 +230,7 @@ def number(value: float) -> str:
 
 def once(way: Way, cases: List[Dict[str, Any]]) -> Way:
     """The way on each line that repeats no earlier one."""
-    return Way(way.name, way.target, *([one for one, case in zip(part, cases) if not case["repeats"]] for part in (way.answers, way.outcomes, way.kinds)), way.varies)
+    return Way(way.name, way.target, *([one for one, case in zip(part, cases) if not case["repeats"]] for part in (way.answers, way.outcomes, way.kinds)), way.varies, worths=tuple(one for one, case in zip(way.worths, cases) if not case["repeats"]))
 
 
 def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]], lead: Tuple[str, bool, float], single: Tuple[str, bool, float], functions: int, off: Optional[Dict[str, float]] = None) -> str:
@@ -265,7 +267,7 @@ def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]
 def can_show(first: Way, second: Way, labels: Labels) -> str:
     """What this many examples can show at all, so that nobody takes "not shown" for "equally good": the lead they would show 8 times in 10, and how many it takes for a lead of 10 in 100, with the two differing
     as often as here, or as often as such a lead needs, because nobody leads by more than the share on which they differ."""
-    gaps = [abs(labels.worth(a) - labels.worth(b)) for a, b in zip(first.outcomes, second.outcomes)]
+    gaps = [abs(a - b) for a, b in zip(first.worths, second.worths)]
     apart = [gap for gap in gaps if gap]
     if labels.together:      # how alike the cases of a group are isn't known, and it decides how many more it takes
         return "That doesn't make them equally good."
@@ -289,12 +291,12 @@ def can_show(first: Way, second: Way, labels: Labels) -> str:
 
 def average(way: Way, labels: Labels) -> float:
     """What its answers are worth on average. A score has the four decimals with which it is kept, so that two ways are level here when they are on the leaderboard."""
-    return round(math.fsum(map(labels.worth, way.outcomes)) / len(way.outcomes), 4) if labels.empty is not None else way.outcomes.count(RIGHT) / len(way.outcomes)
+    return round(math.fsum(way.worths) / len(way.worths), 4) if labels.scored else way.outcomes.count(RIGHT) / len(way.outcomes)
 
 
 def better(first: Way, second: Way, labels: Labels) -> Tuple[int, int]:
     """On how many cases the first does better, and on how many the second."""
-    pairs = [(labels.worth(a), labels.worth(b)) for a, b in zip(first.outcomes, second.outcomes)]
+    pairs = list(zip(first.worths, second.worths))
     return sum(a > b for a, b in pairs), sum(b > a for a, b in pairs)
 
 
@@ -323,24 +325,33 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
         whose = f"No answer of {ways[0].name}" if len(ways) == 1 else "No answer of any of these functions"
         lines += ["", f"{whose} is the expected one, so this doesn't show how good {'it is' if len(ways) == 1 else 'they are'}. See first whether they are written as {labels.expected} is:"]
         lines += [f"  {example_of(way, cases, labels)}" for way in ways]
-    scored = labels.empty is not None
+    scored = labels.scored
     outcomes = [RIGHT, WRONG, EMPTY] + [FAILED] * any(FAILED in w.outcomes for w in ways)
     counts = [["", *outcomes] + (["score"] if scored else [])]
-    counts += [[w.name, *(str(w.outcomes.count(o)) for o in outcomes)] + ([f"{math.fsum(map(labels.worth, w.outcomes)) / len(cases):.3f}"] if scored else []) for w in ways]
+    counts += [[w.name, *(str(w.outcomes.count(o)) for o in outcomes)] + ([f"{math.fsum(w.worths) / len(cases):.3f}"] if scored else []) for w in ways]
     if not labels.among_first and (lists := [way.name for way in ways if set(LISTS) & set(way.kinds)]):
         lines += ["", f"{' and '.join(lists)} {'gives' if len(lists) == 1 else 'give'} back a list. If right means that the right answer is among the first ones of it, as in a search, say how many: --among-first 3"]
     means = f"Right means that the answer in the column {labels.expected} of {labels.path.name} is {'the first' if labels.among_first == 1 else f'among the first {labels.among_first}'} of a list" if labels.among_first else f"Right means the same answer as in the column {labels.expected} of {labels.path.name}"
     lines += ["", f"{means}.", *table(counts, range(1, 6))]
     if scored:
-        lines.append(f"  The score is the average: a right answer is worth 1, an empty one {labels.empty:g}, a wrong one or an error 0.")
+        counted = "".join(f", {right} taken for {given or 'nothing'} {labels.worth(WRONG if given else EMPTY, right, given):.3g}" for right, given in labels.weights)
+        usual = labels.worth(WRONG, "", "any other")
+        lines.append(f"  The score is the average: a right answer is worth 1, an empty one {labels.worth(EMPTY):.3g}{counted}, {f'any other mistake {usual:.3g} and' if labels.worse else 'a wrong one or'} an error 0.")
     if labels.parts:
         lines += ["", *table([["right in", *labels.parts], *([way.name, *map(str, way.parts)] for way in ways if way.parts)], range(1, len(labels.parts) + 1))]
     wrong = [(way, [case["expect"] for case, outcome in zip(cases, way.outcomes) if outcome == WRONG]) for way in ways]
     expected = sorted({case["expect"] for case in cases if case["expect"]})
     if 1 < len(expected) <= FEW and any(said for _, said in wrong):      # a wrong yes and a wrong no can cost very different things
         lines += ["", *table([[f"wrong where {labels.expected} is", *map(brief, expected)], *([way.name, *(str(said.count(one)) for one in expected)] for way, said in wrong)], range(1, FEW + 1))]
-        if len(ways) > 1 and not labels.never_miss and not any(case["gate"] for case in cases) and len({tuple(said.count(one) for one in expected) for _, said in wrong}) > 1:
+        if len(ways) > 1 and len(expected) == 2 and not labels.never_miss and not any(case["gate"] for case in cases) and len({tuple(said.count(one) for one in expected) for _, said in wrong}) > 1:
             lines.append(f"  Both kinds count the same here. If one is far worse, say which right answer may never be missed, such as --never-miss {quoted(expected[-1])}")
+    mixed = sorted({(case["expect"], answer) for way in ways for case, outcome, answer in zip(cases, way.outcomes, way.answers) if outcome in (WRONG, EMPTY) and case["expect"]})
+    if 2 < len(expected) and 0 < len(mixed) <= MANY and len(cases) > len(mixed) and any(answer in expected for _, answer in mixed):      # with three kinds or more, what it was taken for matters as much as what it is
+        lines += ["", *table([["taken for another", *(way.name for way in ways)], *([f"{brief(right)} taken for {brief(given) or 'nothing'}", *(
+            str(sum(case["expect"] == right and answer == given and outcome in (WRONG, EMPTY) for case, outcome, answer in zip(cases, way.outcomes, way.answers))) for way in ways)] for right, given in mixed)], range(1, len(ways) + 1))]
+        if not labels.worse and len(ways) > 1:
+            right, given = next(pair for pair in mixed if pair[1] in expected)
+            lines.append(f"  Each of these counts the same here. If one is far worse, say how many times: --worse {quoted(f'{right}={given}:10')}")
     if len(ways) > 1 and (alike := sum(all(way.outcomes[at] == WRONG for way in ways) for at in range(len(cases)))):
         lines += ["", f"{'Both' if len(ways) == 2 else 'All'} are wrong on {'the same line' if alike == 1 else f'the same {alike} lines'}."]
     if said := doubts(ways, labels, cases):
@@ -401,7 +412,7 @@ def keep(name: str, ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]
     names = [newsolution.slug(w.name.replace(".py:", " ")) for w in ways]
     if len(set(names)) < len(ways):
         raise SetupError("Two of the functions would get one name here, so they can't be kept as two ways: rename one")
-    options = (f", empty={labels.empty:g}" if labels.empty is not None else "") + (f", given={labels.given!r}" if labels.given else "") + (f", never_miss={json.dumps(labels.never_miss, ensure_ascii=False)}" if labels.never_miss else "") + (f", among_first={labels.among_first}" if labels.among_first else "") + (f", together={json.dumps(labels.together, ensure_ascii=False)}" if labels.together else "")
+    options = (f", worse={json.dumps(labels.worse, ensure_ascii=False)}" if labels.worse else "") + (f", empty={labels.empty:g}" if labels.empty is not None else "") + (f", given={labels.given!r}" if labels.given else "") + (f", never_miss={json.dumps(labels.never_miss, ensure_ascii=False)}" if labels.never_miss else "") + (f", among_first={labels.among_first}" if labels.among_first else "") + (f", together={json.dumps(labels.together, ensure_ascii=False)}" if labels.together else "")
     folder.mkdir(parents=True)
     score = folder / "score.py"
     score.write_text(SCORE.format(title=newsolution.declarations.title(sid), cases=json.dumps(Path(os.path.relpath(labels.path.resolve(), folder.resolve())).as_posix(), ensure_ascii=False), expected=json.dumps(labels.expected, ensure_ascii=False), options=options,
@@ -412,8 +423,8 @@ def keep(name: str, ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]
     if not config.code_paths:   # what the results measure: a change of it makes them stale
         files = sorted({place_of(w, config).rpartition(":")[0] for w in ways if ".py:" in place_of(w, config)})
         text = text.replace("records.template_version", f"code_paths = [{', '.join(json.dumps(f) for f in files)}]\nrecords.template_version", 1)
-    if labels.empty is not None:
-        text += f"\n\n[balance.{component}]\nweights = {{ accuracy = 1 }}      # the score decides, so an empty answer counts for {labels.empty:g}"
+    if labels.scored:
+        text += f"\n\n[balance.{component}]\nweights = {{ accuracy = 1 }}      # the score decides, so {'some mistakes count more than others' if labels.worse else f'an empty answer counts for {labels.empty:g}'}"
     if text != settings.read_text(encoding="utf-8").rstrip("\n"):
         settings.write_text(text + "\n", encoding="utf-8")
     paid = [f"{component}/{called}" for way, called in zip(ways, names) if way.spends]
@@ -459,14 +470,14 @@ def place_of(way: Way, config) -> str:
     return f"{file.relative_to(config.root.resolve()).as_posix()}:{function}" if file.is_relative_to(config.root.resolve()) else ""
 
 
-def run_cli(functions: List[str], cases: str, expected: str, given: str = "", empty: Optional[float] = None, name: str = "", say: Callable[[str], None] = print, never_miss: str = "", among_first: int = 0, together: str = "") -> int:
+def run_cli(functions: List[str], cases: str, expected: str, given: str = "", empty: Optional[float] = None, name: str = "", say: Callable[[str], None] = print, never_miss: str = "", among_first: int = 0, together: str = "", worse: str = "") -> int:
     """``esoi compare FILE.py:FUNCTION ... --cases FILE.csv --expected COLUMN``. 0 when the comparison was made, whatever it says; 2 when it could not be."""
     sys.dont_write_bytecode = True      # not even a __pycache__ is left in the person's folder
     if empty is not None and not 0 <= empty < 1:
         raise SetupError(f"--empty is what an empty answer is worth between a wrong one (0) and a right one (1), not {empty:g}")
     if among_first < 0:
         raise SetupError(f"--among-first takes how many of the first answers count, such as 3, not {among_first}")
-    labels = Labels(Path(cases), expected, tuple(c.strip() for c in given.split(",") if c.strip()), empty, never_miss, among_first, together)
+    labels = Labels(Path(cases), expected, tuple(c.strip() for c in given.split(",") if c.strip()), empty, never_miss, among_first, worse, together)
     labels = dataclasses.replace(labels, answers=columns_among(functions, labels))
     if labels.answers and labels.path.is_file() and labels.parts:
         raise SetupError(f"{' and '.join(labels.answers)} can't be compared with {expected}: a column holds one part of an answer. Compare the functions themselves, or one part at a time")

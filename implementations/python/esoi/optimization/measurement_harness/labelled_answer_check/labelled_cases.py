@@ -51,6 +51,7 @@ class Labels:
     empty: Optional[float] = None
     never_miss: str = ""      # the right answer that may never be missed: each of its cases must pass
     among_first: int = 0      # of an answer that is a list, how many of the first ones may hold the right one; 0: a list is an answer like any other
+    worse: str = ""      # how many times a usual mistake some mistakes count: silence=speech:10,music=speech:3
     together: str = ""      # the column that says which cases belong together, such as the day of an hour
     answers: Tuple[str, ...] = ()      # the columns that hold answers given before, which are compared like a function's
     left_out: List[int] = field(default_factory=list, compare=False)      # the lines with only empty cells, once the cases are read
@@ -124,6 +125,9 @@ class Labels:
             met.add(same)
         if self.never_miss and not any(judge(self.never_miss, case["expect"]) == RIGHT for case in out):
             raise SetupError(f"No line of {self.path.name} has {self.never_miss} in the column {self.expected}, so there is nothing that --never-miss could hold to")
+        kinds = {alike(case["expect"]) for case in out}
+        if unknown := next((one for pair in self.weights for one in pair if one and one not in kinds), ""):
+            raise SetupError(f"--worse names {unknown}, and no line of {self.path.name} has it in the column {self.expected}, which holds {', '.join(sorted(kinds - {''})[:6])}")
         if not any(case["expect"] for case in out):
             raise SetupError(f"The column {self.expected} is empty in every line of {self.path.name}, so there is no right answer to compare with")
         return out
@@ -204,8 +208,40 @@ class Labels:
             return judge(None, expect)
         return RIGHT if any(judge(one, expect) == RIGHT for one in answer[:self.among_first]) else WRONG
 
-    def worth(self, outcome: str) -> float:
-        return 1.0 if outcome == RIGHT else (self.empty or 0.0) if outcome == EMPTY else 0.0
+    @cached_property
+    def weights(self) -> Dict[Tuple[str, str], float]:
+        """``{(the right answer, the one given): how many usual mistakes it counts for}``, from ``worse``."""
+        from esoi.optimization.measurement_harness.run_errors import SetupError
+        found = {}
+        for part in filter(None, map(str.strip, self.worse.split(","))):
+            pair, _, times = part.rpartition(":")
+            right, sign, given = pair.partition("=")
+            try:
+                weight = float(times)
+            except ValueError:
+                weight = -1
+            if not (sign and right.strip() and math.isfinite(weight) and weight >= 0):
+                raise SetupError(f"--worse says how many times a usual mistake one counts, as RIGHT=GIVEN:TIMES, such as silence=speech:10 for a silence that is called speech; {part!r} is not of that form")
+            found[(alike(right), alike(given))] = weight
+        return found
+
+    @property
+    def scored(self) -> bool:
+        return self.empty is not None or bool(self.worse)
+
+    def worth(self, outcome: str, expect: str = "", said: str = "") -> float:
+        """What an answer counts: 1 when it is right, 0 for the worst mistake there is and for an error, and the others between them."""
+        most = max([1.0, *self.weights.values()])
+        if outcome in (RIGHT, FAILED):
+            return float(outcome == RIGHT)
+        usual = 1 - self.weights.get((alike(expect), alike("" if outcome == EMPTY else said)), 1.0) / most
+        return usual + (1 - usual) * (self.empty or 0.0) if outcome == EMPTY else usual
+
+
+def alike(text: str) -> str:
+    """An answer as it is looked up among the mistakes that count more."""
+    text = as_text(text)
+    return text.lower() if text.lower() in TRUTHS else text
 
 
 def joined(cells: Sequence[str]) -> str:
@@ -291,9 +327,9 @@ def almost(answer: str, expect: str) -> bool:
     return bool(one) and one == other
 
 
-def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] = None, given: Tuple[str, ...] = (), never_miss: str = "", among_first: int = 0, together: str = "") -> Tuple[Callable, Callable, Callable, Callable]:
+def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] = None, given: Tuple[str, ...] = (), never_miss: str = "", among_first: int = 0, together: str = "", worse: str = "") -> Tuple[Callable, Callable, Callable, Callable]:
     """``load_cases, score_case, adapt, aggregate`` for the ``score.py`` of a component, whose ``__file__`` is ``score_file`` and from whose folder ``cases`` is found."""
-    labels = Labels(Path(os.path.normpath(Path(score_file).parent / cases)), expected, given, empty, never_miss, among_first, together)
+    labels = Labels(Path(os.path.normpath(Path(score_file).parent / cases)), expected, given, empty, never_miss, among_first, worse, together)
 
     def load_cases() -> List[Dict[str, Any]]:
         from esoi.optimization.measurement_harness.run_errors import SetupError
@@ -309,7 +345,7 @@ def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] 
         otherwise = OTHERWISE if outcome == WRONG and almost(said, case["expect"]) else ""
         wrong = [part for part, right in zip(labels.parts, labels.right_parts(answer, case["expect"])) if not right] if labels.parts and outcome == WRONG else []
         otherwise = f" ({', '.join(wrong)} wrong)" * bool(wrong) + otherwise
-        return {"ok": outcome == RIGHT, "got": said, "note": f"{outcome}: expected {case['expect'] or 'nothing'}, got {said or 'nothing'}{otherwise}", **({} if empty is None else {"score": labels.worth(outcome)})}
+        return {"ok": outcome == RIGHT, "got": said, "note": f"{outcome}: expected {case['expect'] or 'nothing'}, got {said or 'nothing'}{otherwise}", **({"score": labels.worth(outcome, case["expect"], said)} if labels.scored else {})}
 
     def adapt(target: Callable, meter: Any) -> Callable:
         def answer(kind: str, inputs: Dict[str, str]) -> Any:
