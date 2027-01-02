@@ -4,6 +4,8 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.26.0 (2027-01-01)
+
 - **Results noted by hand promise less.** One name for all places (`--where "last season"`) no longer takes back your answer that the conditions differed. "More results would settle it" now says when they would. A way that isn't clearly better has "the better average so far", and where all got better with time, that is said. What must not happen and did, on a day nobody knows, is kept with `--meaning "yes, and nobody can say when"`, and no result is blamed. Nothing to change. The paper page has [Decide without comparing](docs/how-to/apply-by-hand.md#decide-without-comparing).
 - **The seven lines on paper are shorter, and your notes from past days count.** The page for working by hand has [Try it on the days that are over](docs/how-to/apply-by-hand.md#try-it-on-the-days-that-are-over), asks for the plainest way beside the clever one, and checks a rule both ways: a good way should pass it, a wasteful one shouldn't. New too: when you want to learn something, and a sign that a kind judge can't change, and what to do when every place is different. Nothing to change.
 - **A recorded result no longer calls a way better for passes that an earlier version of it earned.** A way that is free to run is run whole. One that costs something still isn't paid for twice: the passes it kept count for its tier, and it gets no verdict against others until you run it with `--fresh`; the command is shown. Results recorded by 0.23.0 to 0.25.0 after a code change can hold such passes without saying so: run `esoi run NAME --impl WAY --fresh --record` once for those you rely on.
@@ -12,6 +14,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 - **The verdict for one circumstance counts all repeated runs**, like the one for the whole set, and not only the newest. Nothing to change.
 - **A metric that builds on another repository no longer counts a few cases as many.** The test compares the cases one by one, each with the weight it has in the score. Record such results once more, or they get no verdict; the line says so with the command.
 - **The chance beside a verdict says what it is about.** Where one way was run more often, it names which way did better in the runs compared; where runs were added since the two were first compared, it says that looking after each one misleads more often than p says. Nothing to change.
+- **`esoi readmes` reads the results once for all pages:** 13 seconds in place of 18 on this repository. Nothing to change.
 - **A recorded result says which cases raised an error before they answered**, so that a way that often fails isn't taken for a steady one. Nothing to change.
 
 ## 0.25.0 (2027-01-01)
