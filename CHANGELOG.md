@@ -10,6 +10,8 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 - **Ways are ranked, compared and chosen only on results that count today.** A result of an earlier version of the code is named with the reason it doesn't count, and is used only where a way has no other. Where a way's only current result is on other cases than the one in use, the two are now "not comparable": record both on the same cases.
 - **Projects that weigh cost or time see their earlier scores again**, each worked out once and every run of it counted, in place of "the score isn't known". Nothing to change.
 - **The verdict for one circumstance counts all repeated runs**, like the one for the whole set, and not only the newest. Nothing to change.
+- **A metric that builds on another repository no longer counts a few cases as many.** The test compares the cases one by one, each with the weight it has in the score. Record such results once more, or they get no verdict; the line says so with the command.
+- **The chance beside a verdict says what it is about.** Where one way was run more often, it names which way did better in the runs compared; where runs were added since the two were first compared, it says that looking after each one misleads more often than p says. Nothing to change.
 - **A recorded result says which cases raised an error before they answered**, so that a way that often fails isn't taken for a steady one. Nothing to change.
 
 ## 0.25.0 (2027-01-01)

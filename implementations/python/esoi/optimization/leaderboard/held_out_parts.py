@@ -2,18 +2,54 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
+from fractions import Fraction
+from typing import Dict, Iterable, List, Mapping, Optional, Tuple
 
 from esoi.optimization.leaderboard import stats
 from esoi.optimization.leaderboard.case_identity import unverified
-from esoi.optimization.leaderboard.results_log import Row
+from esoi.optimization.leaderboard.results_log import DERIVED, Row
 from esoi.structure.intent_registry.tables import HOLDING_SNAPSHOT, SNAPSHOT
 
 
 def part_of(row: Row) -> str:
     """``"selection"`` or ``"heldout"`` for a row made by ``part_row``, else ``""`` (the whole case set)."""
     return (row.get("part") or "").strip()
+
+
+def is_blend(row: Row) -> bool:
+    """Whether a result blends its own cases with those of other repositories, each part at its share. Its count of passed cases is then the score times the cases, and nobody passed so many.
+    The slices of such a run hold own cases only."""
+    return bool((row.get("builds_on") or "").strip()) and not (row.get("details") or "").startswith(DERIVED)
+
+
+def blended_from(row: Row) -> List[Tuple[str, str]]:
+    """``(name, cases_sha)`` of each part of another repository that a blend holds."""
+    return [(part.partition("=")[0], part.rpartition("/")[2]) for part in (row.get("builds_on") or "").split(";") if part]
+
+
+def shares_of(row: Row) -> Dict[str, Fraction]:
+    """``{part: its share of the score}`` of a blend, the own cases under a blank name; empty where an earlier version recorded it without them."""
+    found = (part.rpartition("=") for part in (row.get("shares") or "").split(";") if part)
+    return {name: Fraction(share).limit_denominator(10 ** 6) for name, _, share in found}
+
+
+def case_weights(row: Row, cases: Iterable[str]) -> Dict[str, Fraction]:
+    """How much each of these cases of a blend counts in its score: the cases of a part carry its share together. The cases of a part are logged as ``<its name>:<case id>``. Empty where the shares aren't known."""
+    shares = shares_of(row)
+    if not shares:
+        return {}
+    part = {c: c.partition(":")[0] if ":" in c and c.partition(":")[0] in shares else "" for c in cases}
+    sizes = Counter(part.values())
+    return {c: shares.get(name, Fraction(0)) / sizes[name] for c, name in part.items()}
+
+
+def mean_over(row: Row, values: Mapping[str, float]) -> float:
+    """The mean of a number per case as the score of the row takes it: each case alike, or in a blend by its weight."""
+    weights = case_weights(row, values) if is_blend(row) else {}
+    whole = sum(weights.values())
+    return float(sum(weights[c] * Fraction(v) for c, v in values.items()) / whole) if whole else sum(values.values()) / max(len(values), 1)
 
 
 def part_row(per_case: Optional[List[Row]], row: Row, fraction: float, heldout: bool) -> Optional[Row]:
@@ -26,9 +62,9 @@ def part_row(per_case: Optional[List[Row]], row: Row, fraction: float, heldout: 
         return None
     mine = {c: runs for c, runs in found.items() if stats.in_heldout(c, fraction) == heldout}
     out = {k: v for k, v in row.items() if k != "runs" or row.get("case_runs")}      # a pool whose earlier runs are not kept case by case is judged by its newest run
-    out.update({"cases": str(len(mine)), "passed": str(sum(runs[-1] == "1" for runs in mine.values())), "part": "heldout" if heldout else "selection", "split": f"{fraction:g}", "whole": json.dumps(row),
+    out.update({"cases": str(len(mine)), "passed": f"{mean_over(row, {c: runs[-1] == '1' for c, runs in mine.items()}) * len(mine):.6g}", "part": "heldout" if heldout else "selection", "split": f"{fraction:g}", "whole": json.dumps(row),
                 "passed_total": str(sum(runs.count("1") for runs in mine.values())), "cases_total": str(sum(map(len, mine.values()))),
-                "balanced": f"{sum(scores[c] for c in mine) / len(mine):.4f}" if scored and mine else ""})
+                "balanced": f"{mean_over(row, {c: scores[c] for c in mine}):.4f}" if scored and mine else ""})
     return out
 
 
@@ -134,12 +170,18 @@ def runs_of(per_case: List[Row]) -> Dict[tuple, List[Row]]:
 
 
 def holds_exactly(found: Dict[str, bool], row: Row) -> bool:
-    """Whether the per-case outcomes are exactly the run the row summarises: its case count and its pass total."""
+    """Whether the per-case outcomes are exactly the run the row summarises: its case count and its pass total (of a blend: what its parts passed, and the score these give)."""
     try:
-        total, passed = int(float(row.get("cases") or 0)), int(float(row.get("passed") or 0))
+        total, passed = int(float(row.get("cases") or 0)), float(row.get("passed") or 0)
     except ValueError:
         return False
-    return bool(found) and len(found) == total and sum(found.values()) == passed
+    if not found or len(found) != total:
+        return False
+    if not is_blend(row):
+        return sum(found.values()) == int(passed)
+    counted = [counts_of(row.get(cell)) or (0, 0) for cell in ("dev", "heldout")]
+    told = not part_of(row) and sum(cases for _, cases in counted) == total
+    return bool(shares_of(row)) and abs(mean_over(row, found) * total - passed) <= 0.5 + 1e-4 and (not told or sum(found.values()) == sum(done for done, _ in counted))
 
 
 def case_outcomes(per_case: Optional[List[Row]], row: Row) -> Optional[Dict[str, bool]]:

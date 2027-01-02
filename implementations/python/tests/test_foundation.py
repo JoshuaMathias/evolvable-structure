@@ -13,7 +13,7 @@ from esoi.optimization.measurement_harness import component_folder
 from esoi.optimization.measurement_harness import run_component
 from esoi.optimization.measurement_harness import run_errors
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import stale_reasons
-from esoi.optimization.leaderboard import cascade_stages, stage_standings
+from esoi.optimization.leaderboard import cascade_stages, held_out_parts, results_log, rival_decisions, stage_standings
 from esoi.structure.intent_registry import config as config_module
 from esoi.optimization.leaderboard import inherited_gate
 from esoi.optimization.measurement_harness import foundation_parts
@@ -237,3 +237,36 @@ def test_a_configured_prefix_names_the_foundation_arm_of_a_delegating_arm(world)
     config = config_module.load(world["app"])
     assert builds_on.declared_arms(config, world["own"], "lib_good") == {"core": "good"}
     assert builds_on.declared_arms(config, world["own"], "plain") == {}
+
+
+@pytest.mark.parametrize("balance, figures", [("", "0.75 against 0.25"), ("weights = { accuracy = 1 }", "0.7 against 0.3")])      # without a balance the passes are rounded to whole ones
+def test_the_test_of_a_blend_pairs_the_cases_of_each_part_and_never_counts_passes_that_nobody_had(world, balance, figures):
+    """Four own cases that only b passes, and the same four of the foundation for both: four cases differ, however many the score is spread over."""
+    app, own = world["app"], world["own"]
+    toml = (app / "esoi.toml").read_text()
+    head, rest = toml.split(f"[balance.{own}]")
+    (app / "esoi.toml").write_text(head + (f"[balance.{own}]\n{balance}\n" if balance else "") + "[builds_on" + rest.split("[builds_on", 1)[1])
+    component(app, own, cases_text(["x1", "x2", "x3", "x4"]), "def score_case(fn, case):\n    return dict(ok=bool(fn(case)))\n",
+              {arm: f'FOUNDATION_ARM = "good"\ndef build(meter):\n    return lambda case: {arm == "b"}\n' for arm in "ab"})
+    commit(app)
+    world["aconf"] = config = config_module.load(app)
+    for arm in "ab":
+        run(world, arm, "--record")
+
+    def against():
+        history = stage_standings.counted_results(config, lambda *asked: "")[own]
+        return rival_decisions.decisions({i: rows[-1] for i, rows in history.items()}, "a", history=history, per_case=results_log.per_case_rows(config))[0]
+    found = against()
+    assert found.p == 0.125 and (found.disagree, found.shared) == (4, 8) and not found.significant and "at its share" in found.text and figures in found.text
+    log = config.root / config.per_case
+    log.write_text("".join(line for line in log.read_text().splitlines(True) if ",core:" not in line))
+    assert against().p is None and "each single case of core isn't known for a" in against().text
+    results = config.results_path.read_text()
+    config.results_path.write_text(results.replace("0.4;core=0.6", ""))
+    assert against().p is None and "an earlier version of esoi recorded a" in against().text
+
+
+def test_each_case_of_a_blend_weighs_what_it_weighs_in_the_score():
+    row = dict(component="c", impl="a", cases="6", passed="4", cases_sha="x", builds_on="core=t:a@1/2", shares="0.6;core=0.4", details="")
+    assert held_out_parts.mean_over(row, {"k1": 1, "k2": 1, "core:c1": 1, "core:c2": 0, "core:c3": 0, "core:c4": 0}) == pytest.approx(0.7)
+    assert rival_decisions.at_their_weight(row, {"k1": 1, "k2": 0, "core:c1": -1, "core:c2": -1, "core:c3": 0, "core:c4": 0}) == {"k1": 3, "k2": 0, "core:c1": -1, "core:c2": -1, "core:c3": 0, "core:c4": 0}

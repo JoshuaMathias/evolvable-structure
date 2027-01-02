@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List
 
 from esoi.structure.intent_registry.interface import check_name, Circumstance, case_circumstances, digest, run_context, slices
-from esoi.optimization.leaderboard import gate_cases
+from esoi.optimization.leaderboard import gate_cases, results_log
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.measurement_harness import balance
 from esoi.optimization.measurement_harness.per_case_log import write_per_case
@@ -61,8 +61,8 @@ def slice_row(config: Config, component: str, scored: Scored, cid: str, found: L
     piece = dict(summary, cases=len(found), passed=sum(bool(r["ok"]) for r in part), **dev_and_held(cases, rows, found),
                  model_calls=sum(r["calls"] for r in part), tokens_in=sum(r["tokens_in"] for r in part),
                  tokens_out=sum(r["tokens_out"] for r in part), seconds=round(sum(r["seconds"] for r in part), 7), cost_of_part="" if None in costs else round(sum(costs), 12),
-                 sample=(summary["sample"] + "/" if summary["sample"] else "") + f"slice:{cid}", details="derived from the run of the same date")
-    for stale_key in ("balanced", "accuracy", "cost_per_case", "seconds_per_case", "score_basis", "slowest_case") + gate_cases.COLUMNS:
+                 sample=(summary["sample"] + "/" if summary["sample"] else "") + f"slice:{cid}", details=results_log.DERIVED)
+    for stale_key in ("balanced", "accuracy", "cost_per_case", "seconds_per_case", "score_basis", "slowest_case", "shares") + gate_cases.COLUMNS:
         piece.pop(stale_key, None)
     piece.update(gate_cases.fields([cases[i] for i in found], [cases[i] for i in found], part))   # a slice fails a gate case it holds
     piece.update(balance.balanced([balance.credits_of(rows)[i] for i in found], costs, [r["seconds"] for r in part], config.balance.get(component)))

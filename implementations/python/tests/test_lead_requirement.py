@@ -1,5 +1,6 @@
 """The lead a cascade stage requires: the grammar, the test statistic, the default, part scoping and the tie-break."""
 import datetime
+import json
 from math import comb
 
 from esoi.optimization.leaderboard import cascade_stages, lead_requirement, rival_decisions, stage_standings, stats, switching_policy
@@ -404,3 +405,25 @@ def test_cases_that_grew_between_two_looks_are_said_beside_the_chance():
     history = {"a": [row("a", 5, 10, "one"), row("a", 9, 20, "two")], "b": [row("b", 6, 10, "one"), row("b", 15, 20, "two")]}
     said = lambda found: rival_decisions.decisions({impl: rows[-1] for impl, rows in found.items()}, "a", history=found)[0].text      # noqa: E731
     assert "the cases grew since" in said(history) and "the cases grew since" not in said({impl: rows[1:] for impl, rows in history.items()})
+
+
+def pool(impl, outcomes_of_cases):
+    """A pool of repeated runs from the outcomes of each case, oldest first."""
+    runs, listed = len(outcomes_of_cases[0]), "".join(outcomes_of_cases)
+    return dict(result(impl, listed.count("1"), len(outcomes_of_cases), runs=runs), passed=str(sum(o[-1] == "1" for o in outcomes_of_cases)),
+                case_runs=json.dumps({f"k{i}": o for i, o in enumerate(outcomes_of_cases)}))
+
+
+def test_runs_added_between_two_looks_are_said_beside_the_chance_like_cases_that_grew():
+    said = lambda a, b: rival_decisions.decisions({"a": a, "b": b}, "a")[0].text      # noqa: E731
+    once, twice = pool("a", ["1", "0", "0"]), pool("b", ["11", "01", "01"])
+    assert "runs were added since" in said(once, twice) and "misled more often than p says" in said(once, twice)
+    assert "runs were added" not in said(once, pool("b", ["1", "1", "1"]))
+
+
+def test_a_p_of_fewer_runs_than_the_scores_count_says_for_which_way_it_speaks():
+    a, b = pool("a", ["1"] * 10 + ["0"] * 10), pool("b", ["11111"] * 2 + ["10101"] * 2 + ["00001"] * 16)      # 10/20, and 4, 2, 4, 2 and 20
+    found = rival_decisions.decisions({"a": a, "b": b}, "a")[0]
+    assert found.outcome == "incumbent" and not found.significant and found.p < 0.01
+    assert "p compares only the newest run of each, in which b did better, and the scores count every run" in found.text
+    assert "p compares only" not in rival_decisions.decisions({"a": pool("a", ["11", "10"]), "b": pool("b", ["01", "00"])}, "a")[0].text

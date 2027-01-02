@@ -38,7 +38,7 @@ def record_result(summary: Dict[str, Any], config: Config, date: Optional[str] =
         row["code_fingerprint"] = recorded_fingerprint(config, comp, row.get("impl", ""), row["git_sha"])
         row["scorer_fingerprint"] = scorer_now(config, comp)
         row[applied_way.COLUMN] = applied_way.noted(config, comp, row)
-    append_row(target, row, wanted, [c for c in ("code_fingerprint", "scorer_fingerprint", applied_way.COLUMN, "builds_on", "stopped", "score_basis", "slowest_case") + gate_cases.COLUMNS if row.get(c)])
+    append_row(target, row, wanted, [c for c in ("code_fingerprint", "scorer_fingerprint", applied_way.COLUMN, "builds_on", "shares", "stopped", "score_basis", "slowest_case") + gate_cases.COLUMNS if row.get(c)])
     return row
 
 
