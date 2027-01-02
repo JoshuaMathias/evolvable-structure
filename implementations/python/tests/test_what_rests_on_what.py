@@ -124,3 +124,18 @@ def test_a_file_that_a_run_read_makes_its_result_stale_once_it_holds_something_e
     assert what_it_read.changed(config, "visits", "table", first) == what_it_read.changed(config, "visits", "table", first, until=second) == ["visits.csv"]
     assert what_it_read.changed(config, "visits", "table", second) == [], "a person who attested the change through the second commit is not asked again"
     assert what_it_read.changed(config, "visits", "other", first) == []
+
+
+def test_a_sample_rests_on_the_cases_of_its_last_finished_run(tmp_path):
+    (tmp_path / "esoi.toml").write_text('package = "shop"\n')
+    config = config_module.load(tmp_path)
+    from esoi.optimization.when_metrics_are_run import run_log
+
+    def run(number, case, status="done"):
+        row = {"run_id": number, "component": "visits", "impl": "table", "sample": "1", "git_sha": "abc"}
+        run_log.append(tmp_path / config.runs_log, {**row, "kind": "case", "case_id": case, "ok": "1", "row": json.dumps({"id": case, "inputs": {f"{case}.csv": "x"}})})
+        run_log.append(tmp_path / config.runs_log, {**row, "kind": "end", "status": status})
+    run("1", "a"), run("2", "b")
+    assert list(what_it_read.read_by(config, "visits", "table", "1")) == ["b.csv"], "the case drawn last time is not what this run stands on"
+    run("3", "c", "stopped")
+    assert sorted(what_it_read.read_by(config, "visits", "table", "1")) == ["b.csv", "c.csv"]

@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **A small sample stands on its last finished run only.** A stage that draws one case at a time counted every case it had ever drawn, so a change of a file that an older case had read kept the stage expired right after it had passed.
 - **New solution: settle what is next in a period** (`settle-what-is-next-in-a-period`). From what you hold, your own model proposes two to four perspectives on what comes first and one focus with its first step, says for every branch whether it leads, keeps steady or rests, and gives each shorter stretch a purpose. How well a perspective holds is counted from its sources, and anything you did not give is dropped. Feedback redrafts it. `next_at_every_level` shows what is next at each level without a model. Nothing to change unless you use it.
 - **Commands that ask about recorded results are much faster in a project with long logs.** The log of runs and the per-case log are read once and kept until the file changes, instead of once per question. In a project with 126 solutions, `esoi specs apply` went from over 8 minutes to 1.5. Nothing to do.
 - **A very long row no longer hides the rows after it.** A case that read thousands of files left a row over 131,072 characters in the log of runs. Reading stopped there, so later runs were missing and a stage that had just passed was called expired.

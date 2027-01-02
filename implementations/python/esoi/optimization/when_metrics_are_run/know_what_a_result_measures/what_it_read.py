@@ -17,7 +17,7 @@ WHY = "read by its cases when it ran"
 
 def noted(config: Config) -> Tuple[Dict, Dict]:
     """``({(component, arm): {case: (commit it ran at, {file: digest then})}}, {(component, arm, sample): {case}})`` from the newest outcome of each case, in the order the cases
-    last ran, read again only when the log changed."""
+    last ran, and the cases of each sample's last finished run (all it ever ran while none has finished), read again only when the log changed."""
     path = config.root / config.runs_log
     try:
         info = path.stat()
@@ -27,11 +27,16 @@ def noted(config: Config) -> Tuple[Dict, Dict]:
     if key not in READ:
         newest: Dict[Tuple[str, str], Dict[str, run_log.Entry]] = {}
         chosen: Dict[Tuple[str, str, str], set] = {}
+        running: Dict[str, set] = {}
         for entry in run_log.read(path):
+            if entry["kind"] == "end" and entry.get("status") == "done" and running.get(entry["run_id"]):
+                # a sample may draw other cases each time: what it stands on is its last finished run
+                chosen[(entry["component"], entry["impl"], entry.get("sample") or "")] = running.pop(entry["run_id"])
             if entry["kind"] != "case":
                 continue
             arm = (entry["component"], entry["impl"])
             chosen.setdefault((*arm, entry.get("sample") or ""), set()).add(entry["case_id"])
+            running.setdefault(entry["run_id"], set()).add(entry["case_id"])
             if entry.get("status") != "reused" and '"inputs"' in (entry.get("row") or ""):
                 held_by_case = newest.setdefault(arm, {})
                 held_by_case.pop(entry["case_id"], None)      # put last again
