@@ -11,7 +11,7 @@ from esoi.optimization.leaderboard import declared_choice, gate_cases
 from esoi.optimization.leaderboard.arm_selection import selected_arm
 from esoi.optimization.leaderboard.results_log import Row, Rows, latest_by_impl, per_case_rows, slice_results
 from esoi.optimization.leaderboard.scorer_history import with_scorers
-from esoi.optimization.leaderboard.rival_decisions import NOT_ENOUGH, NO_VERDICT, best_guess, decisions, replacing
+from esoi.optimization.leaderboard.rival_decisions import NOT_ENOUGH, NOT_TESTED, NO_VERDICT, best_guess, decisions, replacing
 from esoi.optimization.leaderboard.rival_pairing import rival_pairs
 from esoi.optimization.leaderboard.stage_standings import counted_results, slice_history
 from esoi.optimization.leaderboard.switching_policy import Policy, policy_for
@@ -87,7 +87,8 @@ def in_words(label: str, detail: str) -> str:
     """The label as it is printed, no surer than the comparison is."""
     if label == "FAILED":
         return "GATE FAILED" if "gate case" in detail else "BELOW MINIMUM"
-    return label + {"WIN": f" (ahead, {NOT_ENOUGH})", "LOSS": f" (behind, {NOT_ENOUGH})"}.get(label, "") if NOT_ENOUGH in detail else label
+    said = next((words for words in (NOT_ENOUGH, NOT_TESTED) if words in detail), "")
+    return label + {"WIN": f" (ahead, {said})", "LOSS": f" (behind, {said})"}.get(label, "") if said else label
 
 
 def solution_verdicts(config: Config, solutions: List[Row], results: Optional[Dict[str, Rows]] = None,

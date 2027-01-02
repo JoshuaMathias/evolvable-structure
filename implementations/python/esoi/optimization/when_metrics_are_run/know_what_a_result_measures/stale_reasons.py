@@ -7,7 +7,7 @@ import subprocess
 from typing import Dict, Optional
 
 from esoi.structure.intent_registry.interface import digest, for_component
-from esoi.optimization.leaderboard.case_identity import cases_digest
+from esoi.optimization.leaderboard.case_identity import cases_now, same_cases
 from esoi.optimization.leaderboard.noted_by_hand import is_noted
 from esoi.optimization.leaderboard.results_log import is_partial, keeps_earlier_passes, per_case_rows
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import applied_way, builds_on, what_it_read
@@ -58,8 +58,8 @@ def defect_reason(config: Config, component: str, row: Dict[str, str]) -> str:
 
 def other_cases_reason(config: Config, component: str, row: Dict[str, str]) -> str:
     """Why a row no longer counts when it was run on other cases than the ones now on disk."""
-    now = cases_digest(component, config.evaluation)
-    if row.get("cases_sha", "") == now:
+    now = cases_now(config, component)
+    if same_cases(row.get("cases_sha", ""), now):
         return ""
     return f"its latest row was recorded on other cases (cases_sha {row.get('cases_sha') or 'blank'}, now {now or 'none: the file is not there'})"
 

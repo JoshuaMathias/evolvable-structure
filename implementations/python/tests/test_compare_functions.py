@@ -74,6 +74,19 @@ def test_a_clear_difference_is_said_as_sure(folder):
     assert code == 0 and "8 examples in examples.csv\n7 lines there repeat an earlier one (tiny (2), tiny (3), tiny (4) and others). Every line is counted." in said and "Who is ahead depends on" in said and "So by_word" not in said, said
 
 
+def test_numbers_that_are_near_are_shown_and_a_few_exact_hits_dont_make_a_way_the_better_one(folder):
+    (folder.root / "sizes.py").write_text("def by_word(text): return 110 * int(text) + 1\ndef by_letter(text): return 100 * int(text)\n", encoding="utf-8")
+    write = lambda grams: (folder.root / "examples.csv").write_text("text,size\n" + "".join(f"{n},{grams(n)}\n" for n in range(1, 21)), encoding="utf-8")      # noqa: E731
+    write(lambda n: 110 * n)
+    code, said = folder.compare()
+    assert code == 0 and "size holds numbers" in said and "by_word 1, by_letter 105" in said and "written as" not in said, said
+    write(lambda n: 100 * n if n <= 8 else 110 * n)
+    code, said = folder.compare()
+    assert code == 0 and "by_letter gives the exact number more often" in said and "by_word comes nearer on average" in said and "is better on examples like these" not in said, said
+    write(lambda n: n % 2)      # a yes and a no written as numbers are no amount
+    assert "holds numbers" not in folder.compare()[1]
+
+
 def test_a_name_python_already_uses_is_refused_before_anything_is_written(folder):
     for name in ("sizes", "json"):
         code, said = folder.compare("--keep", name)

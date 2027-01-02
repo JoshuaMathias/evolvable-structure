@@ -79,7 +79,7 @@ def ceiling_reason(config: Config, component: str, impl: str, sample: str, paid:
     if not paid:
         return ""
     history = results_log.all_results(config.results_path).get(component, {})
-    now = case_identity.cases_digest(component, config.evaluation)
+    now = case_identity.cases_now(config, component)
     mine = history.get(impl, [])
     own = mine[-1] if mine else None
     cap = Cap(config, component, impl, sample, now, own, stale)

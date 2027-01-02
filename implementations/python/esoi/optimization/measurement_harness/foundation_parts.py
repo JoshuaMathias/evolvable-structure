@@ -146,7 +146,7 @@ def run_part(f: Foundation, arm: str, consumer: Consumer, reason: str) -> Option
     spent = dict(calls=meter.calls, tin=meter.tokens_in, tout=meter.tokens_out, cost=meter.cost_usd)
     rows = [score_one(score, fn, case, meter) for case in cases]
     sha = current_sha(fconf, f.target, arm) if arm else current_sha(fconf)
-    ident = builds_on_identity(f, arm or "(consumer arm)", sha, case_identity.cases_digest(f.target, fconf.evaluation))
+    ident = builds_on_identity(f, arm or "(consumer arm)", sha, case_identity.cases_now(fconf, f.target))
     return run_summary(f, arm or "(consumer arm)", rows, (meter, spent), ident, reason)
 
 

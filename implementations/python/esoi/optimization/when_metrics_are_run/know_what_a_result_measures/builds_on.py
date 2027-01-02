@@ -142,7 +142,7 @@ def parse_identity(cell: str) -> List[Tuple[str, str, str, str, str]]:
 def code_reason(fconf: Config, target: str, arm: str, git_sha: str, cases_sha: str) -> str:
     """Why a foundation arm measured at ``git_sha`` on ``cases_sha`` no longer describes the foundation, or an empty string."""
     now = case_identity.cases_digest(target, fconf.evaluation)
-    if cases_sha != now:
+    if not case_identity.same_cases(cases_sha, now):
         return f"the foundation's cases changed (measured on {cases_sha or 'blank'}, now {now})"
     if not git_sha:
         return "the foundation's code has no known commit"

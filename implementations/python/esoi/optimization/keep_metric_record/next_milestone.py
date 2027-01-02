@@ -68,10 +68,10 @@ DEFAULT_PERSPECTIVE = "automated"   # a class that states no perspective needs n
 def remaining_cases(config, component: str, arm: str) -> List[str]:
     """The ids of the component's cases the arm has no passing result for in the run log (what a tier applied to the parts still unmeasured would cover)."""
     from pathlib import Path
-    from esoi.optimization.leaderboard.case_identity import cases_digest
+    from esoi.optimization.leaderboard.case_identity import cases_now
     from esoi.optimization.measurement_harness.case_loading import load_cases
     from esoi.optimization.when_metrics_are_run import run_log
-    latest = run_log.latest_by_case(run_log.read(Path(config.root) / config.runs_log), component, arm, cases_digest(component, config.evaluation))
+    latest = run_log.latest_by_case(run_log.read(Path(config.root) / config.runs_log), component, arm, cases_now(config, component))
     return [str(c["id"]) for c in load_cases(component, config) if latest.get(str(c["id"]), {}).get("ok") != "1"]
 
 

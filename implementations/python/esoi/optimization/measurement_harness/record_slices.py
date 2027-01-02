@@ -6,7 +6,7 @@ from typing import Any, Dict, List
 
 from esoi.structure.intent_registry.interface import check_name, Circumstance, case_circumstances, digest, run_context, slices
 from esoi.optimization.leaderboard import gate_cases, results_log
-from esoi.optimization.leaderboard.case_identity import cases_digest
+from esoi.optimization.leaderboard.case_identity import cases_now
 from esoi.optimization.measurement_harness import balance
 from esoi.optimization.measurement_harness.per_case_log import write_per_case
 from esoi.optimization.measurement_harness.record_result import record_result
@@ -19,7 +19,7 @@ def record_slices(config: Config, component: str, circs: List[Circumstance], sum
     """The derived rows of a recorded run, one per circumstance it satisfies and has cases in (``slice:<id>``, or
     ``sample:N/slice:<id>``), appended to the results log, and the run's per-case log (written for every recorded run, because
     the leaderboard's paired test needs each case's outcome; a component with no circumstances gets no derived rows). A slice costs no model call: it is a sum over the cases the run already scored."""
-    key = dict(component=component, impl=summary["impl"], cases_sha=cases_digest(component, config.evaluation),
+    key = dict(component=component, impl=summary["impl"], cases_sha=cases_now(config, component),
                circumstances_sha=digest(circs) if circs else "", sample=summary["sample"])
     costs = case_costs(config, summary, rows)
     scores = balance.case_scores(balance.credits_of(rows), costs, [r["seconds"] for r in rows], config.balance.get(component)) or ([] if component in config.balance else balance.grades(rows))      # with no balance they decide nothing, and the leaderboard says so

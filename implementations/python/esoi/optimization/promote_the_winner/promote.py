@@ -215,9 +215,12 @@ def first_selection(subject: Subject, proposal: Proposal, leader: Row, ranked: L
     proposal.winner, proposal.status = leader["impl"], "propose"
     proposal.selected, proposal.name = new_selected(subject, proposal.winner), chosen_name(subject, proposal.winner)
     others = ", ".join(f"{r['impl']} {ranking.result_words(r)}" for r in ranked[1:]) or "no other arm has a result"
-    proposal.selected_by = (f"selected {today} by esoi select --promote as a best guess (no incumbent to test against) on the solution's metric: {proposal.winner} "
+    rest = {row["impl"]: row for row in ranked}
+    found = rival_decisions.decisions(rest, leader["impl"], subject.config.evaluation, subject.arms, subject.per_case, switching_policy.policy_for(subject.config, sid)) if len(rest) > 1 else []
+    sure = bool(found) and all(d.outcome == "incumbent" and d.significant for d in found)
+    proposal.selected_by = (f"selected {today} by esoi select --promote, the first choice here, on the solution's metric: {proposal.winner} "
                             f"{ranking.result_words(leader)} at {where} (cases_sha {leader.get('cases_sha', '')}, "
-                            f"run {leader.get('date', '')} at {leader.get('git_sha', '')}); {others}")
+                            f"run {leader.get('date', '')} at {leader.get('git_sha', '')}); {others}" + (f"; {'sure' if sure else 'a best guess'}: " + "; ".join(d.text for d in found) if found else ""))
     proposal.edits = [f"solutions.csv {sid}: selected '' -> {proposal.selected!r}", f"Evidence: {proposal.selected_by}"]
     automatic = is_automatic(solution)
     proposal.reason = ("selection follows the metric (the solution's `promotion` is automatic or empty)" if automatic
@@ -395,7 +398,7 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
     proposal.selected, proposal.name = selected, chosen_name(subject, winner)
     own, rival = claimed_own, claimed_rival
     proposal.how = (f"{winner} is to replace the selected {current}, because {'' if fails.startswith('its') else 'it '}{fails}" if (fails := gate_cases.why_failed(own) or choice.unfit) else f"{winner} beats the selected {current}" if sure
-                    else f"{winner} is ahead of the selected {current}, {rival_decisions.NOT_ENOUGH}")
+                    else f"{winner} is ahead of the selected {current}, {choice.claim.how_sure if choice.claim else rival_decisions.NOT_ENOUGH}")
     reason = "; ".join(x for x in (reason, choice.why) if x)
     proposal.selected_by = (cascade_evidence if choice.via_cascade else evidence)(own, rival, current, winner, today, reason, sure)
     if choice.level:

@@ -12,9 +12,13 @@ from typing import Any, Dict, List, Optional
 
 
 def code_names(config, solution_id: str) -> List[str]:
-    """The implementations the code declares for the solution, in the order the selection cascade lists them."""
+    """The implementations the code declares for the solution, in the order the selection cascade lists them. What only a scorer registers, to name the functions it measures, is no declaration:
+    it would be one whenever something had read that scorer's cases before, and none otherwise."""
     try:
         from esoi.runtime.implementation_selection import selection_cascade, selection_registry
+        found = selection_registry.entry_of(solution_id)
+        if found is not None and found.interface is None and found.origin is not None and found.origin.name == "score.py" and found.origin.is_relative_to(config.evaluation.resolve()):
+            return []
         return list(selection_cascade.names(solution_id, dict(os.environ, **{selection_registry.ROOT_ENV: str(config.root)})))
     except Exception:
         return []
@@ -208,17 +212,22 @@ def in_words(config, solution_id: str, name: str, loaded) -> bool:
     return row is not None and not artifacts.code_of(row).strip() and (not config.package_dir or bool(noted_by_hand.joined(config, solution_id)))
 
 
+def unchosen(found: Dict[str, str]) -> bool:
+    """Whether nobody chose, and no call goes through ESOI that would take the metric's leader: the project's own code calls what it calls, and the leader is only the one to choose."""
+    return found["source"] == "metric" and bool(found.get("measured")) and not found["runs"]
+
+
 def describe(found: Dict[str, str], solution_id: str) -> str:
     """The one line every command prints."""
     where = {"override": f"the owner's override ({found['by'] or 'a person'}: {found['why'] or 'reason not given'})", "metric": "the metric's leader", "code": "the code declares it", "specifications": "the specifications record it",
              "inherited": f"inherited from {found['why']}, whose results are not its own; it holds until this solution selects its own"}[found["source"]]
-    if not found["id"]:
-        where = "nothing is chosen yet"
+    if not found["id"] or unchosen(found):
+        where = "nothing is chosen yet" + (f", and {found['id']} leads the metric" if found["id"] else "")
     if found["runs"]:
         now = f"a call runs {found['runs']} now" + (f", decided by {found['decided']}" if not same(found["runs"], found["id"]) else "")
     else:
         now = "a call fails now" if found["error"] else "your own code calls it, and ESOI measures it" if found.get("measured") else "no code to call"
-    return f"Selected implementation of {solution_id}: {found['id'] or 'none'} ({now}; source: {where}" + (f"; {found['note']}" if found["note"] else "") + ")"
+    return f"Selected implementation of {solution_id}: {'none' if unchosen(found) else found['id'] or 'none'} ({now}; source: {where}" + (f"; {found['note']}" if found["note"] else "") + ")"
 
 
 def for_component(config, component: str, loaded: Optional[Any] = None) -> Optional[Dict[str, str]]:

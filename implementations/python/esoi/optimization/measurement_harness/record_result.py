@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from esoi.optimization.leaderboard import gate_cases
-from esoi.optimization.leaderboard.case_identity import cases_digest
+from esoi.optimization.leaderboard.case_identity import cases_now
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import code_shas, current_sha, external_code_paths, recorded_fingerprint, scorer_now
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import applied_way
 from esoi.optimization.measurement_harness.resource_metering.interface import run_cost
@@ -29,7 +29,7 @@ def record_result(summary: Dict[str, Any], config: Config, date: Optional[str] =
                                      ("unknown" if summary.get("model_calls") else "none"))
     row = dict(summary, date=date or datetime.date.today().isoformat(),
                cost_usd=summary.get("cost_of_part", run_cost(config, summary, model)),
-               git_sha=current_sha(config, summary.get("component", ""), summary.get("impl", "")), model=model, cases_sha=cases_digest(comp, config.evaluation))
+               git_sha=current_sha(config, summary.get("component", ""), summary.get("impl", "")), model=model, cases_sha=cases_now(config, comp))
     target = Path(path) if path else config.results_path
     wanted = bool(external_code_paths(config))
     if wanted:

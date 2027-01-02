@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import json
 import re
 import sys
 from pathlib import Path
@@ -55,6 +56,36 @@ def cases_digest(component: str, eval_dir: Path) -> str:
     from esoi.optimization.measurement_harness import case_corrections
     said = [f.read_bytes().replace(b"\r\n", b"\n") for f in files]
     return hashlib.sha256(b"".join(case_corrections.without_confirmations(text) if f.name == case_corrections.FILE else text for f, text in zip(files, said))).hexdigest()[:8]
+
+
+READ = "read-"      # starts the digest of cases that a scorer reads itself, from no file that it names
+
+
+def cases_now(config, component: str) -> str:
+    """The ``cases_sha`` of a component's cases as they are: of their files (``cases_digest``), else of the cases its ``load_cases`` reads, wherever it has them from. Blank where nobody can tell which they are."""
+    from esoi.structure.intent_registry.tables import once_per_snapshot
+    return cases_digest(component, config.evaluation) or once_per_snapshot(("cases read", str(config.root), component), lambda: read_digest(config, component))
+
+
+def read_digest(config, component: str) -> str:
+    """The digest of the cases that a component's own ``load_cases`` gives back; blank without one, or where it can't be run or its cases have no lasting form."""
+    score = config.evaluation / component / "score.py"
+    if not score.is_file() or "load_cases" not in score.read_text(encoding="utf-8") or project_code.withhold(f"load_cases of {component}"):
+        return ""
+    from esoi.optimization.measurement_harness.case_loading import written_cases
+    path = list(sys.path)
+    try:
+        said = json.dumps(written_cases(component, config), sort_keys=True, ensure_ascii=False, default=repr)
+    except Exception:   # the run itself says what is wrong with them
+        return ""
+    finally:
+        sys.path[:] = path
+    return "" if re.search(r" at 0x[0-9a-fA-F]+>", said) else READ + hashlib.sha256(said.encode("utf-8", "surrogatepass")).hexdigest()[:8]
+
+
+def same_cases(recorded: str, now: str) -> bool:
+    """Whether a result was recorded on the cases there are now, as far as anybody can tell: one recorded before read cases had a digest, or whose cases can't be read here, isn't taken for one on other cases."""
+    return recorded == now or not recorded and now.startswith(READ) or not now and recorded.startswith(READ)
 
 
 def unverified(row: Row) -> bool:

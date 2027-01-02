@@ -157,7 +157,7 @@ def attest(config: Config, component: str, impl: str, reason: str, through: str 
     row = results_log.latest_results(config.results_path, whole=True).get(component, {}).get(impl)
     if row is None:
         raise AttestError(f"{component}/{impl} has no recorded whole-run result, so there is nothing to attest")
-    if (row.get("cases_sha") or "") != case_identity.cases_digest(component, config.evaluation):
+    if not case_identity.same_cases(row.get("cases_sha") or "", case_identity.cases_now(config, component)):
         raise AttestError(f"its latest result was recorded on other cases than there are now, and an attestation speaks of the code alone. Next: `esoi run {component} --impl {impl} --record`")
     base, end, inside = attestable_range(config, component, impl, row, through, staleness)
     entry = {"date": date.today().isoformat(), "component": component, "impl": impl, "from_sha": base, "through_sha": end,

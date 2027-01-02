@@ -30,6 +30,7 @@ from esoi.terminal_text import amount
 
 
 NOT_ENOUGH = "but not by enough to expect the same on other cases"      # said of every lead that no test shows: what is open is whether these cases are like the ones to come, also where the same case gives the same result each time
+NOT_TESTED = "and whether that holds on other cases is not tested"      # said of a lead where no test could be made, which says nothing about how large it is
 
 
 def fresh_too(row: Row) -> str:
@@ -79,6 +80,11 @@ class Decision:
     barred: str = ""                  # why the rival may not be adopted whatever its result: a gate case failed, or was not run
     chosen_on: Tuple[Row, ...] = ()    # with a holdout, the selected arm's and the rival's result on the cases that choose; ``own`` and ``other`` then hold the held-out ones
     choosing: List[Row] = field(default_factory=list, repr=False, compare=False)   # every result of the rival the choice may rest on: where several rivals are ahead, they are compared with each other on these
+
+    @property
+    def how_sure(self) -> str:
+        """What is said of a lead that isn't shown: that the test didn't show it, or that there was none."""
+        return NOT_TESTED if self.basis == "best guess" else NOT_ENOUGH
 
     @property
     def unsure(self) -> bool:
@@ -389,6 +395,8 @@ def exact_test_of(per_case: Optional[List[Row]], own: Row, rival: Row, policy: P
 
 def why_no_test(per_case: Optional[List[Row]], own: Row, rival: Row) -> str:
     """Why two results can't be tested: for those that build on other repositories what is missing, and what gives it."""
+    if unknown := [row["impl"] for row in (own, rival) if unverified(row)]:
+        return f"the result of {' and of '.join(unknown)} doesn't say which cases it was measured on"
     if not (is_blend(own) or is_blend(rival)):
         return "no case counts or per-case rows allow a test"
     again = lambda row: f"Next: `esoi run {row['component']} --impl {row['impl']} --record`"      # noqa: E731
@@ -408,7 +416,7 @@ def untested_decision(own: Row, rival: Row, selected: str, policy: Policy, why: 
     mine, theirs = estimate(own), estimate(rival)
     figures = figures_of(rival, own)
     first, second = (name, selected) if theirs > mine else (selected, name)
-    note = f"{first} is ahead of {second}, {NOT_ENOUGH} ({figures}; a best guess, since {why})"
+    note = f"{first} is ahead of {second}, {NOT_TESTED} ({figures}; a best guess, since {why})"
     if theirs > mine and policy.require_significance:
         return Decision(name, "rival", "best guess", note + f"; the {policy.source('require_significance')} requires significance, so {selected} stays", own, rival)
     if theirs > mine:
@@ -451,11 +459,12 @@ def tested_decision(own: Row, rival: Row, selected: str, policy: Policy, found: 
     return Decision(name, "tie", "significance", f"{name} is exactly equal to {selected} on the metric ({figures}), so {selected} stays{found.unused}", *args)
 
 
-def standing_words(decision: Decision, selected: str) -> str:
-    """A rival that is to replace the selected arm, in words no surer than the comparison is."""
+def standing_words(decision: Decision, selected: str, chosen: bool = True) -> str:
+    """A rival that is to replace the selected arm, in words no surer than the comparison is. Without ``chosen`` nobody selected that arm: it is only the one the others are compared with."""
+    kept = f"the selected {selected}" if chosen else selected
     if why := gate_cases.why_failed(decision.own):
-        return f"{decision.rival} is to replace the selected {selected}, because it {why}"
-    return f"{decision.rival} beats the selected {selected}" if decision.significant else f"{decision.rival} is ahead of the selected {selected}, {NOT_ENOUGH}"
+        return f"{decision.rival} is to replace {kept}, because it {why}"
+    return f"{decision.rival} beats {kept}" if decision.significant else f"{decision.rival} is ahead of {kept}, {decision.how_sure}"
 
 
 def challengers(*asked: Any, **more: Any) -> List[Row]:

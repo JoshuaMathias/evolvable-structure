@@ -116,6 +116,8 @@ def run_cases(cases: Iterable[Dict[str, Any]], tools: Tools, say: Callable[[str]
             reused["kept"] += bool(row.pop("kept", False))
             rows.append(row)
             log.case(row, spent, reused=True)
+            if balance.grades([rows[0], row]) and tools.less:
+                raise SetupError(tools.less)
             row["cost_usd"] = round(spent, 12)
             say(f"[{row['id']:9}] {'PASS' if row['ok'] else 'FAIL'} reused from an earlier run of this implementation version, which read the same")
             continue

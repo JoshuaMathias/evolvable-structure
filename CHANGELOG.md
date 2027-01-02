@@ -4,6 +4,13 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.26.1 (2027-01-01)
+
+- **A lead that wasn't tested no longer reads like one that is too small.** Where `score.py` reads its cases itself, ESOI didn't know which cases a result was measured on, left the test out, and said "not by enough to expect the same on other cases". It now tells such cases apart by what `load_cases()` gives back, and tests the lead. Where no test can be made, it says "whether that holds on other cases is not tested", and why. Earlier results still count; record such a comparison once more to have it tested: `esoi run COMPONENT --impl NAME --record` for each.
+- **What nobody selected isn't called selected.** Where your own code calls the function and no choice is recorded, `esoi leaderboard` says "nothing is selected yet" and which one leads. The evidence of a first choice (`esoi select --promote`) says what the test showed, in place of "no incumbent to test against". Nothing to change.
+- **`esoi compare` recognises amounts.** Where the expected column holds numbers such as grams, it says that near counts as wrong, shows how far each function is off on average, and doesn't call a function better that is only exactly right more often while the other one comes nearer. Nothing to change.
+- **The leaderboard says when a metric wants less and the scores count more**, as `esoi run` did for new cases only. [How to score an amount](docs/how-to/apply-with-tools.md#when-a-case-is-more-than-right-or-wrong) also tells how to read the average in your own unit and keep your cases in their file.
+
 ## 0.26.0 (2027-01-01)
 
 - **Results noted by hand promise less.** One name for all places (`--where "last season"`) no longer takes back your answer that the conditions differed. "More results would settle it" now says when they would. A way that isn't clearly better has "the better average so far", and where all got better with time, that is said. What must not happen and did, on a day nobody knows, is kept with `--meaning "yes, and nobody can say when"`, and no result is blamed. Nothing to change. The paper page has [Decide without comparing](docs/how-to/apply-by-hand.md#decide-without-comparing).

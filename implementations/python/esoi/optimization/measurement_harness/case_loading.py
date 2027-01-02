@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from esoi.optimization.leaderboard import gate_cases
-from esoi.optimization.leaderboard.case_identity import cases_digest
+from esoi.optimization.leaderboard.case_identity import cases_now, same_cases
 from esoi.optimization.measurement_harness.component_folder import prepare_path
 from esoi.optimization.measurement_harness.run_errors import NoCases, SetupError
 from esoi.structure.intent_registry.config import Config
@@ -70,7 +70,7 @@ def sample_args(config: Config, component: str, row: Optional[Dict[str, str]]) -
         return []
     if labelled := sample_label_args(row):
         return labelled
-    if (row.get("cases_sha") or "") != cases_digest(component, config.evaluation):
+    if not same_cases(row.get("cases_sha") or "", cases_now(config, component)):
         return []   # a legacy count on other cases says nothing about a sample: the full set
     try:
         count = int(float(row.get("cases") or 0))

@@ -1766,7 +1766,7 @@
     "verdict": "LOSS"
    },
    "contains": [
-    "but not by enough to expect the same on other cases",
+    "whether that holds on other cases is not tested",
     "allow a test"
    ]
   },

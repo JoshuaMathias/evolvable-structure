@@ -437,7 +437,7 @@ def advance_act(config, loaded, row: Dict[str, str], milestone_act: Optional[Dic
     improve the metric or its cases, or run the next tier (the milestone's own act). Switching the selected implementation is not offered: it is automatic by metric (`esoi select --promote`)."""
     from pathlib import Path
     from esoi.optimization.leaderboard import cascade_report
-    from esoi.optimization.leaderboard.case_identity import cases_digest
+    from esoi.optimization.leaderboard.case_identity import cases_now
     from esoi.optimization.when_metrics_are_run import run_log
     sid = row.get("solution_id", "")
     by_id = {m.get("metric_id", ""): m for m in loaded.metrics}
@@ -450,7 +450,7 @@ def advance_act(config, loaded, row: Dict[str, str], milestone_act: Optional[Dic
         return None
     if not (component and arm):
         return None
-    failing = run_log.failed_cases(Path(config.root) / config.runs_log, component, arm, cases_digest(component, config.evaluation))
+    failing = run_log.failed_cases(Path(config.root) / config.runs_log, component, arm, cases_now(config, component))
     if not failing:
         return None
     shown = ", ".join(failing[:6]) + (" ..." if len(failing) > 6 else "")

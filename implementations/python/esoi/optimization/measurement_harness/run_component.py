@@ -41,7 +41,7 @@ from esoi.terminal_text import amount, figure, sentence
 from esoi.structure.intent_registry import intents, registry
 from esoi.structure.intent_registry.interface import circumstances
 from esoi.optimization.leaderboard import gate_cases, results_log
-from esoi.optimization.leaderboard.case_identity import cases_digest
+from esoi.optimization.leaderboard.case_identity import cases_now
 from esoi.optimization.measurement_harness import balance, kept_answers
 from esoi.optimization.measurement_harness.resource_metering.interface import cassette as cassettes
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import builds_on, stale_reason
@@ -227,7 +227,7 @@ def record_run(run: Run, summary: Dict[str, Any], rows: list, parts: list) -> No
         for part in record_slices(config, component, circs, summary, cases, rows):
             say(f"Recorded {part['sample']}: {part['passed']}/{part['cases']} (derived from this run)")
     if parts:   # the foundation's per-case outcomes join the consumer's log, so the paired test sees every case the number rests on
-        key = dict(component=component, impl=summary["impl"], cases_sha=cases_digest(component, config.evaluation),
+        key = dict(component=component, impl=summary["impl"], cases_sha=cases_now(config, component),
                    circumstances_sha=circumstances.digest(circs) if circs else "", sample=summary["sample"])
         joined = [dict(key, case_id=f"{p.name}:{r['case_id']}", heldout="", ok=r["ok"], calls=r.get("calls", 0), tokens_in=0,
                        tokens_out=0, seconds=r.get("seconds", 0), cost_usd=r.get("cost_usd", ""), circumstances="", score=score)
@@ -285,7 +285,7 @@ def open_run(component: str, argv: List[str], config: Config, say: Callable[[str
     args.impl = spelled(config, component, args.impl)
     impl = args.impl if ":" in args.impl else variants.canonical(args.impl)   # one spelling of a variant in every specification
     refuse_offline_network(config, component, impl)
-    target = Target(config, component, impl, cases_digest(component, config.evaluation))
+    target = Target(config, component, impl, cases_now(config, component))
     if args.failed:
         args.only = failed_case_names(args, target)
     score = importlib.import_module(f"{component}.score")

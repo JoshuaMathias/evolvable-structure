@@ -136,7 +136,11 @@ def score_case(fn, case):
     return {"ok": error <= 10, "score": max(0, 1 - error / 10)}           # exact is 1, and 10 mm or more is 0
 ```
 
-`score` is how well it did, and `ok` is whether it is acceptable at all. Then say in `esoi.toml` that the scores decide:
+`score` is how well it did, and `ok` is whether it is acceptable at all: with no limit to what is acceptable, every case passes, and only the score says anything. In place of the 10, take the largest error any of your ways could make, the same for all of them: one that is further off than that counts no worse. To read the average in your own unit too, add `"note": f"{error} mm off"` for each case and an `aggregate(rows)` that gives back figures with names, such as `{"average_error_mm": 2.1}`: it gets the results of all cases, and its figures stand beside the result. They decide nothing.
+
+Your cases can stay in the file where they are: read them in a `load_cases()` in `score.py` that gives back a list, each with an `id`.
+
+Then say in `esoi.toml` that the scores decide:
 
 ```toml
 [balance.forecast_the_depth]

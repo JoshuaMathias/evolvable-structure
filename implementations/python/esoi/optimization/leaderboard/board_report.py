@@ -6,6 +6,7 @@ compared (same ``cases_sha``, ``sample`` and case count); a rival that shares no
 A component with an ``invariant.txt`` is listed apart, with its recorded run, and never ranked."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Collection, Dict, List, Optional
@@ -165,10 +166,15 @@ def say_component(report: Report, comp: Component) -> int:
         comp = replace(comp, cannot_tell=told[1] if told[0] != label else "")
         label, detail = told
     label, detail = failed_or(label, detail, rows.get(sel), declared)
-    from esoi.optimization.leaderboard.selected_implementation import for_component
+    from esoi.optimization.leaderboard.selected_implementation import for_component, unchosen
+    from esoi.optimization.measurement_harness.run_component import says_less
     official = for_component(config, comp.name)   # the one selection every command names; `sel` stays the arm this verdict compares against
     called = official["id"] if official and official["id"] else (sel or "none recorded")
-    say(f"Component {comp.name} (selected: {called}{'; measured as ' + sel if sel and called != sel else ''}) {in_words(label, detail)}: {detail}")
+    nobody = bool(official) and unchosen(official)      # a WIN or a LOSS is then that of the one the others are compared with, which nobody chose
+    chosen = f"nothing is selected yet; compared with {sel}, the first its metric names" if nobody and sel else f"selected: {called}{'; measured as ' + sel if sel and called != sel else ''}"
+    say(f"Component {comp.name} ({chosen}) {in_words(label, detail)}: {detail}")
+    if scored_by_amount(config, comp.name) and (less := says_less(config, comp.name)):
+        say(f"  ? {less}")
     seen = shown(comp.history)
     for line in format_rows(seen, sel, config.evaluation):
         say(line)
@@ -191,7 +197,7 @@ def say_component(report: Report, comp: Component) -> int:
     flagged = say_drop(report, comp) + say_own_age(report, comp) + say_scorers(report, comp) + say_shared(report, comp)
     asked = report.asked.get((official or {}).get("solution", ""))
     waits = asked is not None and (asked.status in ("held", "blocked") or asked.settled)
-    flagged += say_flags(report, comp, declared, waits) + int(waits and asked.status == "blocked" and not asked.unsure)
+    flagged += say_flags(report, comp, declared, waits, official) + int(waits and asked.status == "blocked" and not asked.unsure)
     if asked is not None and (said := preference(asked)):
         say(f"  {sentence(said)}")
     return flagged + int(report.strict and label == "FAILED")
@@ -274,9 +280,16 @@ def cascade_challengers(config: Config, registry, comp: Component, stale) -> tup
     return set(), []
 
 
-def say_flags(report: Report, comp: Component, declared=None, waits: bool = False) -> int:
+def scored_by_amount(config: Config, component: str) -> bool:
+    """Whether the scores that are compared are ones score.py gives, where more is better, and not only counts of cases that passed."""
+    score = config.evaluation / component / "score.py"
+    return bool(config.balance.get(component)) and score.is_file() and bool(re.search(r"""["']score["']|\bscore\s*=""", score.read_text(encoding="utf-8")))
+
+
+def say_flags(report: Report, comp: Component, declared=None, waits: bool = False, official: Optional[Dict[str, str]] = None) -> int:
     """Print the rivals that are not comparable, the challengers (unless the one that is ahead ``waits``: then the line after these says why it is not adopted) and the stale rivals; returns how many count
     against a strict run."""
+    from esoi.optimization.leaderboard.selected_implementation import unchosen
     config, say, strict, rows, sel = report.config, report.say, report.strict, comp.rows, comp.sel
     flagged = 0
     for impl, why in incomparable_rivals(rows, sel, config.evaluation, comp.history):
@@ -297,7 +310,7 @@ def say_flags(report: Report, comp: Component, declared=None, waits: bool = Fals
     ahead = [] if declared is not None or comp.cannot_tell else [d for d in replacing(decisions(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy)) if d.rival not in waiting[0]]
     if ahead and not waits:   # the best of them, which is the one that is promoted
         flagged += int(not ahead[0].unsure)
-        say(f"  ! {standing_words(ahead[0], sel)}")
+        say(f"  ! {standing_words(ahead[0], sel, not (official and unchosen(official)))}")
     for impl, why in (stale_rivals(config, comp.name, rows, sel, report.stale, comp.history) if report.stale else []):
         flagged += 1 if strict else 0
         say(f"  ~ {impl} is a rival the verdict on {sel} rests on, but {why}; re-run it on the current code "

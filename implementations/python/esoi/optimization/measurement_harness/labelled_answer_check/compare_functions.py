@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 from esoi.optimization.leaderboard import rival_decisions, stats
-from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import EMPTY, FAILED, RIGHT, WHICH_IS_IT, WRONG, Labels, almost, as_text, judge, kind_of, repeated
+from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import EMPTY, FAILED, NUMBER, RIGHT, WHICH_IS_IT, WRONG, Labels, almost, as_text, judge, kind_of, repeated
 from esoi.optimization.measurement_harness.run_errors import SetupError
 from esoi.runtime.implementation_selection.code_apart import function_at
 from esoi.terminal_text import amount, quoted
@@ -164,12 +164,32 @@ def leads(ways: List[Way], labels: Labels) -> List[Tuple[str, bool, float]]:
             for other, lead, chance, corrected in zip(ways[1:], ahead, chances, stats.holm(chances))]
 
 
+def off_by(ways: Sequence[Way], labels: Labels, cases: List[Dict[str, Any]]) -> Dict[str, float]:
+    """How far each way's numbers are from the expected ones on average, on the lines where each gives a number. Empty where the column holds no numbers or only a few different ones, such as a yes and a no
+    written as 1 and 0, where most lines lack a number, or where every number is the expected one."""
+    asked = [at for at, case in enumerate(cases) if case["expect"]]
+    if len({cases[at]["expect"] for at in asked}) <= FEW or not all(plain_number(cases[at]["expect"]) for at in asked):
+        return {}
+    told = [at for at in asked if all(way.outcomes[at] != FAILED and plain_number(way.answers[at]) for way in ways)]
+    found = {way.name: math.fsum(abs(float(way.answers[at]) - float(cases[at]["expect"])) for at in told) / len(told) for way in ways} if 2 * len(told) >= len(asked) else {}
+    return found if any(way.outcomes[at] == WRONG for way in ways for at in told) else {}
+
+
+def plain_number(said: str) -> bool:
+    """Whether a text is a number, and not a code such as 007 or nothing."""
+    return bool(NUMBER.fullmatch(said)) and any(sign.isdigit() for sign in said)
+
+
+def number(value: float) -> str:
+    return f"{value:,.0f}" if value >= 100 else f"{value:.3g}"
+
+
 def once(way: Way, cases: List[Dict[str, Any]]) -> Way:
     """The way on each line that repeats no earlier one."""
     return Way(way.name, way.target, *([one for one, case in zip(part, cases) if not case["repeats"]] for part in (way.answers, way.outcomes, way.kinds)), way.varies)
 
 
-def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]], lead: Tuple[str, bool, float], single: Tuple[str, bool, float], functions: int) -> str:
+def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]], lead: Tuple[str, bool, float], single: Tuple[str, bool, float], functions: int, off: Optional[Dict[str, float]] = None) -> str:
     """How sure the lead of one of the two is, in plain words. ``single`` is the lead with each repeated line counted once: where the two don't say the same, neither is taken for the answer."""
     if unlike := next((way for way in (first, second) if never_alike(way, cases)), None):
         return f"{first.name} and {second.name} can't be compared: {unlike.name} never writes an answer as {labels.expected} does. For example, {example_of(unlike, cases, labels)}."
@@ -190,10 +210,14 @@ def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]
     if (ahead - behind) * (1 if best == first.name else -1) <= 0:
         counts += f" Where {best} does better it is by more: it has {average(first if best == first.name else second, labels):.3f} on average, and the other {average(second if best == first.name else first, labels):.3f}."
     often = f"Were the two equally good on all examples of this kind, {'fewer than 1' if chance < 0.01 else f'about {round(100 * chance)}'} of 100 such files would show at least this difference."
+    other = second.name if best == first.name else first.name
+    nearer = f" {other} comes nearer on average ({number(off[other])} off against {number(off[best])}), so which of them is better depends on whether near counts." if off and off[other] < off[best] else ""
+    if sure and nearer:
+        return f"{counts} {often} So {best} gives the exact number more often on examples like these.{nearer}"
     if sure:
         return f"{counts} {often} So {best} is better on examples like these."
     among = f" With {functions} functions compared, one leads this much more often than that." if chance < stats.spending_alpha(stats.ALPHA, 1) else ""
-    return f"{counts} {best} is ahead, {rival_decisions.NOT_ENOUGH}. {often}{among}"
+    return f"{counts} {best} is ahead, {rival_decisions.NOT_ENOUGH}. {often}{among}{nearer}"
 
 
 def average(way: Way, labels: Labels) -> float:
@@ -221,8 +245,11 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
         if asked.setdefault(given, case["expect"]) != case["expect"]:
             lines.append(f"{brief(' | '.join(given))} is there with two right answers, {asked[given] or '(empty)'} and {case['expect'] or '(empty)'}, so no function can be right on both.")
             break
-    comparable = any(matched(way, cases) for way in ways)
-    if not comparable:
+    comparable, off = any(matched(way, cases) for way in ways), off_by(ways, labels, cases)
+    if off:
+        lines += ["", f"{labels.expected} holds numbers, and right here means exactly that number: one that is near counts as wrong. If it is an amount, where nearer is better, look at how far off they are on average: "
+                  f"{', '.join(f'{name} {number(far)}' for name, far in off.items())}. To decide by that, give each case a score: \"When a case is more than right or wrong\" in docs/how-to/apply-with-tools.md."]
+    if not comparable and not off:
         whose = f"No answer of {ways[0].name}" if len(ways) == 1 else "No answer of any of these functions"
         lines += ["", f"{whose} is the expected one, so this doesn't show how good {'it is' if len(ways) == 1 else 'they are'}. See first whether they are written as {labels.expected} is:"]
         lines += [f"  {example_of(way, cases, labels)}" for way in ways]
@@ -248,9 +275,9 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
             f"{brief(w.answers[at]) or '(empty)'}{', right' if w.outcomes[at] == RIGHT else ''}" for w in ways)] for at in differ])
     if comparable:
         for other, lead, single in zip(ways[1:], leads(ways, labels), leads([once(way, cases) for way in ways], labels)):
-            lines += ["", how_sure(ways[0], other, labels, cases, lead, single, len(ways))]
+            lines += ["", how_sure(ways[0], other, labels, cases, lead, single, len(ways), off_by((ways[0], other), labels, cases))]
         for way in ways:
-            if not matched(way, cases) and not never_alike(way, cases):
+            if not off and not matched(way, cases) and not never_alike(way, cases):
                 lines += ["", f"{way.name} never gives an expected answer. See whether it writes them as {labels.expected} does: {example_of(way, cases, labels)}."]
     return lines
 
