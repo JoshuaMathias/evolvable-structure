@@ -40,6 +40,13 @@ def no_rival_detail(unmatched: List[Tuple[str, str]]) -> str:
     return "no rival implementation was measured on the same cases"
 
 
+def among_the_measured(rows: Rows, eval_dir: Optional[Path] = None, *asked) -> str:
+    """Who leads where the selected implementation has no result, or nothing is selected, with the test of each lead: the numbers are there, whatever is selected."""
+    leader, why = best_guess(rows, eval_dir)
+    others = decisions(rows, leader, eval_dir, *asked) if leader else []
+    return f"{why}. {'; '.join(one.text for one in others)}" if others else why
+
+
 def verdict(rows: Rows, selected: str, eval_dir: Optional[Path] = None,
             history: Optional[Dict[str, List[Row]]] = None, per_case: Optional[List[Row]] = None,
             policy: Optional[Policy] = None) -> Tuple[str, str]:
@@ -47,7 +54,7 @@ def verdict(rows: Rows, selected: str, eval_dir: Optional[Path] = None,
     it. FAILED: it failed a gate case and no rival may take its place. WIN: it is shown, or guessed, better than every rival. TIE: no
     rival is shown better, so it stays. The detail says which basis decided each rival: a significance test or a best guess."""
     if rows.get(selected) is None:
-        guess, why = best_guess(rows, eval_dir)
+        why = among_the_measured(rows, eval_dir, history, per_case, policy)
         return "UNMEASURED", "the selected implementation has no recorded row" + (f"; {why}" if len(rows) else "")
     pairs, unmatched = rival_pairs(rows, selected, eval_dir, history)
     label, detail = outcome_label(decisions(rows, selected, eval_dir, history, per_case, policy)) if pairs else ("UNMEASURED", no_rival_detail(unmatched))

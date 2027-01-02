@@ -1,10 +1,12 @@
 """``esoi compare``: two functions of a person's own on their own table of examples, without a project and without a trace; and what ``--keep`` writes, which runs again when an example is added."""
 import datetime
 import os
+import random
 import re
 import shlex
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -140,6 +142,43 @@ def test_answers_that_are_there_already_are_compared_without_a_call(folder):
     assert folder.compare(functions=("first", "third"))[0] == 2 and folder.compare(functions=("first", "first"))[0] == 2
 
 
+def test_the_recipe_for_games_between_two_versions_works_as_the_guide_has_it(folder):
+    guide = (Path(__file__).parents[3] / "docs/how-to/apply-with-tools.md").read_text(encoding="utf-8").split("## When two versions play each other")[1]
+    games = [("material", "position", "1-0"), ("position", "material", "1-0"), ("position", "material", "0-1"), ("material", "position", "1/2-1/2")]
+    (folder.root / "games.csv").write_text("game,white,black,result\n" + "".join(f"{n},{','.join(game)}\n" for n, game in enumerate(games, 1)), encoding="utf-8")
+    (folder.root / "turn.py").write_text(re.search(r"```python\n(.*?)```", guide, re.S).group(1), encoding="utf-8")
+    subprocess.run([sys.executable, "turn.py"], cwd=folder.root, check=True)
+    words = re.search(r"```bash\nesoi (.*?) +#", guide).group(1).split()
+    code, said = folder.esoi(*words)
+    assert code == 0 and ["material", "2", "1", "1", "0.625"] in [line.split() for line in said.splitlines()] and "material does better on 2, position on 1" in said, said
+
+
+def test_a_table_without_what_the_function_takes_is_told_so_and_no_command_that_fails_is_given(folder):
+    (folder.root / "games.csv").write_text("game,white,black,result\n1,a,b,1-0\n", encoding="utf-8")
+    code, said = folder.esoi("compare", "sizes.py:by_word", "--cases", "games.csv", "--expected", "result")
+    assert code == 2 and "by_word() takes text" in said and "--input COLUMN." in said and "When two versions play each other" in said and "game,white,black" not in said, said
+
+
+def test_half_points_are_not_silently_counted_as_wrong(folder):
+    (folder.root / "examples.csv").write_text("id,first,second,wanted\n1,1,0,1\n2,0.5,0.5,1\n3,0,1,1\n4,1,0,1\n", encoding="utf-8")
+    words = ("compare", "first", "second", "--cases", "examples.csv", "--expected", "wanted")
+    said = folder.esoi(*words)[1]
+    assert "first gives 1 answer between 0 and 1, such as 0.5, counted here as wrong" in said and "add --empty 0.5" in said, said
+
+
+def test_as_many_examples_as_it_names_show_such_a_lead_eight_times_in_ten():
+    from esoi.optimization.leaderboard import stats
+    from esoi.optimization.measurement_harness.labelled_answer_check import compare_functions
+    from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import RIGHT, WRONG
+    draw, labels = random.Random(1), type("Labels", (), {"worth": staticmethod(lambda outcome: float(outcome == RIGHT))})
+    pairs = [(RIGHT, WRONG)] * 18 + [(WRONG, RIGHT)] * 18 + [(WRONG, WRONG)] * 24      # they differ on 6 of 10
+    ways = [compare_functions.Way(name, name, [], [pair[at] for pair in pairs], []) for at, name in enumerate(("one", "two"))]
+    said = compare_functions.can_show(*ways, labels)
+    many = int(re.search(r"about ([\d,]+), if", said).group(1).replace(",", ""))
+    shown = sum(stats.sign_flip(tuple(draw.choices((1, -1, 0), (35, 25, 40), k=many)))[0] < stats.spending_alpha(stats.ALPHA, 1) for _ in range(400))
+    assert 0.74 < shown / 400 < 0.86, (many, shown)
+
+
 def test_a_name_python_already_uses_is_refused_before_anything_is_written(folder):
     for name in ("sizes", "json"):
         code, said = folder.compare("--keep", name)
@@ -176,7 +215,7 @@ def test_an_error_in_a_function_is_counted_as_one_and_is_shown(folder):
     (("by_word",), (), "is neither FILE.py:FUNCTION"),
     (("sizes.py:by_word",), ("--expected", "colour"), "has no column 'colour'; it has text, size"),
     (("sizes.py:by_word",), ("--cases", "nowhere.csv"), "no file nowhere.csv"),
-    (("sizes.py:by_two",), (), "say which columns to give it"),
+    (("sizes.py:by_two",), (), "each thing it takes needs a column of its own"),
 ])
 def test_what_is_missing_is_named_and_the_command_ends_with_2(folder, functions, more, words):
     code, said = folder.compare(*more, functions=functions)

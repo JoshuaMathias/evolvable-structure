@@ -358,6 +358,11 @@ def test_a_best_guess_is_for_figures_a_test_cannot_use_and_stays_only_if_signifi
     assert label == "TIE" and "exactly equal" in detail   # equal estimates keep the incumbent, whatever the cost
 
 
+def test_results_that_are_there_are_tested_also_when_the_selected_one_has_none():
+    label, detail = verdict_labels.verdict(rows(row("a", 5), row("b", 7)), "gone")
+    assert label == "UNMEASURED" and "a" in detail and "p=" in detail and "no test was possible" not in detail, detail
+
+
 def test_best_guess_selects_the_best_point_estimate_or_nothing_on_an_exact_tie():
     assert rival_decisions.best_guess(rows(row("a", 5), row("b", 7), row("c", 6)))[0] == "b"
     arm, why = rival_decisions.best_guess(rows(row("a", 6), row("b", 6)))

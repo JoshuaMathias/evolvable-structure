@@ -134,7 +134,15 @@ class Labels:
             return [], {p.name: inputs[p.name] for p in taken if p.name in inputs}
         if len(needed or single[:1]) == 1 and len(left) == 1 and not any(p.kind is p.KEYWORD_ONLY and p.name in needed for p in taken):
             return [inputs[left[0]]], {}
-        raise SetupError(f"{name} takes {', '.join(needed) or 'nothing'}, and {self.path.name} has {', '.join(left) or 'no other column'}: say which columns to give it, in order, with --input {word(','.join(left)) if left else 'COLUMN'}")
+        there = f"{name} takes {', '.join(needed) or 'nothing'}, and {self.path.name} has {', '.join(left) or 'no other column'}"
+        most = sum(p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD) for p in taken)
+        if len(needed) <= len(left) <= most or any(p.kind is p.VAR_POSITIONAL for p in taken) and left:
+            raise SetupError(f"{there}: say which columns to give it, in order, with --input {word(','.join(left))}")
+        if not needed or len(needed) > len(left):
+            raise SetupError(f"{there}: each thing it takes needs a column of its own")
+        which = "the column that holds it" if len(needed) == 1 else f"the {len(needed)} columns that hold them, in this order,"
+        raise SetupError(f"{there}: name {which} with --input {','.join(['COLUMN'] * len(needed))}. If no column holds {'it' if len(needed) == 1 else 'them'}, as in a list of games that two versions played, see "
+                         "\"When two versions play each other\" in docs/how-to/apply-with-tools.md")
 
     def worth(self, outcome: str) -> float:
         return 1.0 if outcome == RIGHT else (self.empty or 0.0) if outcome == EMPTY else 0.0

@@ -27,7 +27,7 @@ from esoi.optimization.leaderboard.case_identity import describe_cases, unverifi
 from esoi.optimization.leaderboard.ranking import cost_known, is_sampled, passed_over, rank, result_words, shown, tokens_label
 from esoi.optimization.leaderboard.results_log import OUTDATED, Row, Rows, latest_by_impl, per_case_rows
 from esoi.optimization.leaderboard.selection_line import preference
-from esoi.optimization.leaderboard.rival_decisions import best_guess, decisions, interval_label, replacing, standing_words, where_they_differ
+from esoi.optimization.leaderboard.rival_decisions import decisions, interval_label, replacing, standing_words, where_they_differ
 from esoi.optimization.leaderboard.rival_pairing import incomparable_rivals, rival_pairs, scored_apart, stale_rivals
 from esoi.optimization.leaderboard.score_drop import dropped
 from esoi.optimization.leaderboard.scorer_history import by_another_scorer, noted, with_scorers
@@ -35,7 +35,7 @@ from esoi.optimization.leaderboard.settings_in_use import balance_unused
 from esoi.optimization.leaderboard.stage_standings import counted_results
 from esoi.optimization.leaderboard.switching_policy import policies
 from esoi.optimization.leaderboard.tried_in_order import one_after_the_other
-from esoi.optimization.leaderboard.verdict_labels import declared_rows, failed_or, held_back, in_words, plain_rows, solution_verdicts, verdict_beside
+from esoi.optimization.leaderboard.verdict_labels import among_the_measured, declared_rows, failed_or, held_back, in_words, plain_rows, solution_verdicts, verdict_beside
 
 
 DOES_NOT_COUNT = "  [doesn't count today]"
@@ -153,7 +153,7 @@ def carried_out_by_people(config: Config, component: str) -> bool:
 def say_component(report: Report, comp: Component) -> int:
     """Print one component's verdict, rows, comparisons and flags; returns how many flags count against a strict run."""
     config, say, sel, rows = report.config, report.say, comp.sel, comp.rows
-    label, detail = "UNMEASURED", "" if sel else "no selected implementation: " + best_guess(rows, config.evaluation)[1]
+    label, detail = "UNMEASURED", "" if sel else "no selected implementation: " + among_the_measured(rows, config.evaluation, comp.history, comp.per_case, comp.policy)
     if not sel and (unread := command_missing(config, report.registry, comp.name)):
         detail = unread
     stale = (lambda row: report.stale(config, comp.name, row, False)) if report.stale else None

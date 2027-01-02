@@ -4,6 +4,12 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.28.0 (2027-01-01)
+
+- **`esoi compare` says what your examples can show at all.** Where a lead isn't shown, it adds how large a lead this many examples would reliably show, and about how many it takes for one of 10 in 100, so that "not shown" isn't read as "equally good".
+- **Two versions that play each other can be compared** from a list of games, with draws as half a point: [the recipe](docs/how-to/apply-with-tools.md#when-two-versions-play-each-other). A half point written as 0.5 is no longer silently counted as wrong: the output says so, and what to write instead.
+- **Mended: two messages that sent you the wrong way.** Where no column is called as the input of a function, `esoi compare` proposed a command that failed too. And `esoi leaderboard` said "no test was possible" when the selected implementation had no result, also with results of two others: it tests those now.
+
 ## 0.27.0 (2027-01-01)
 
 - **A call budget holds for a plain function too.** `esoi run --max-calls 2` let a function that doesn't use ESOI's meter make every call, and reported none and $0. Each use of such a function now counts as one call, before it is made, and its cost is said to be unknown. With `--max-calls 0`, it can't reach another machine. Nothing to change, unless a function makes several calls for one answer: give it a smaller budget.

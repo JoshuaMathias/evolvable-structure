@@ -45,7 +45,7 @@ def untold(row: Row) -> str:
 
 def best_guess(rows: Rows, eval_dir: Optional[Path] = None) -> Tuple[Optional[str], str]:
     """``(arm, why)``: the arm with the best point estimate among arms scored on the same cases as the largest run, labelled a best
-    guess because no test was possible. Exactly equal leaders are a tie: ``(None, why)``, and nothing is selected."""
+    guess; ``verdict_labels.among_the_measured`` tests its lead. Exactly equal leaders are a tie: ``(None, why)``, and nothing is selected."""
     live = {i: r for i, r in rows.items() if not is_partial(r) and not is_ablation(r, eval_dir)}
     if not live:
         return None, "no arm has a result"
@@ -56,7 +56,7 @@ def best_guess(rows: Rows, eval_dir: Optional[Path] = None) -> Tuple[Optional[st
     shown = ", ".join(f"{r['impl']} {pass_rate(r):.3g}" for r in ranked)
     if len(top) > 1:
         return None, f"best guess: a tie on the point estimate ({shown}); nothing is selected"
-    return ranked[0]["impl"], f"best guess on the point estimate ({shown}); no test was possible"
+    return ranked[0]["impl"], f"best guess on the point estimate ({shown})" + ("" if len(ranked) > 1 else "; no other result to compare it with")
 
 
 @dataclass

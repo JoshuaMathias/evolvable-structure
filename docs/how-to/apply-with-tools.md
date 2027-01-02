@@ -127,6 +127,29 @@ It shows how many each gets right, wrong and empty, every example where they dif
    with a reason. Waivers can only shrink: the check reports one that no longer applies.
 6. Add your own rules as a plugin when a mistake has happened twice.
 
+## When two versions play each other
+
+In a list of games, as of a chess engine against its other version, no column is an input of the functions, so there is nothing to call. Compare the results: one line for each game, a column for each version
+with `won`, `lost` or, for a draw, nothing, and a column that always says what is wanted. From a list with the columns `white`, `black` and `result`:
+
+```python
+import csv
+
+with open("games.csv", newline="") as file, open("by_game.csv", "w", newline="") as out:
+    table = csv.writer(out)
+    table.writerow(["id", "material", "position", "wanted"])
+    for number, game in enumerate(csv.DictReader(file), 1):
+        winner = {"1-0": game["white"], "0-1": game["black"]}.get(game["result"])
+        table.writerow([number, *("" if winner is None else "won" if winner == way else "lost" for way in ("material", "position")), "won"])
+```
+
+```bash
+esoi compare material position --cases by_game.csv --expected wanted --empty 0.5      # a draw counts half
+```
+
+It says who won more, how often chance alone would do that, and about how many games show a given lead. Two things it can't see: let each version have the white side equally often, and start the games from
+different positions, because the same game played twice is one game.
+
 ## When a case is more than right or wrong
 
 A forecast that is off by 2 mm is better than one that is off by 8, and "passed" doesn't show it. Give each case a score between 0 and 1, where 1 is best, in the `score.py` of the component:

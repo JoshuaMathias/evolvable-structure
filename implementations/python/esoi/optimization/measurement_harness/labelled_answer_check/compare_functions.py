@@ -14,6 +14,7 @@ import re
 import sys
 import time
 from decimal import Decimal
+from statistics import NormalDist
 from importlib.machinery import PathFinder
 from pathlib import Path
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
@@ -170,6 +171,7 @@ def never_alike(way: Way, cases: List[Dict[str, Any]]) -> bool:
 def doubts(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List[str]:
     """What keeps the counts from meaning what they seem to: errors, answers that differ only in how they are written, a way that never gives an expected answer, answers that vary."""
     lines = []
+    whole = {case["expect"] for case in cases if case["expect"]} <= {"0", "1"}      # right or not, written as a number
     for way in ways:
         if failed := way.outcomes.count(FAILED):
             at = way.outcomes.index(FAILED)
@@ -179,6 +181,12 @@ def doubts(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
         near = [at for at, outcome in enumerate(way.outcomes) if outcome == WRONG and almost(way.answers[at], cases[at]["expect"])]
         if near:
             lines.append(f"{way.name} gives {amount(len(near), 'answer')} that {'is' if len(near) == 1 else 'are'} counted as wrong and only written otherwise, such as {brief(way.answers[near[0]])} for {brief(cases[near[0]]['expect'])}.")
+        part = sorted({way.answers[at] for at, outcome in enumerate(way.outcomes) if outcome == WRONG and whole and plain_number(way.answers[at]) and 0 < float(way.answers[at]) < 1})
+        if part:
+            count = sum(way.answers[at] in part and outcome == WRONG for at, outcome in enumerate(way.outcomes))
+            lines.append(f"{way.name} gives {amount(count, 'answer')} between 0 and 1, such as {part[0]}, counted here as wrong like any other. " + (
+                f"If {part[0]} means a draw or half right, leave those cells empty and add --empty {part[0]}." if len(part) == 1 and way.target in labels.answers and EMPTY not in way.outcomes else
+                "If such an answer is partly right, give each case a score: \"When a case is more than right or wrong\" in docs/how-to/apply-with-tools.md."))
         if way.varies:
             lines.append(f"{way.name} uses {way.varies}, so it may answer differently the next time.")
     return lines
@@ -236,7 +244,7 @@ def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]
         return (f"{counts} Who is ahead depends on the lines that repeat an earlier one, so nothing is said about it yet. With every line, {said[0]}. With each of them once ({fewer[0]} to {fewer[1]}), {said[1]}. "
                 f"{WHICH_IS_IT}.")
     if not best:
-        return f"{counts} They come out level, so these examples don't say which is better."
+        return f"{counts} They come out level, so these examples don't say which is better. {can_show(first, second, labels)}"
     if (ahead - behind) * (1 if best == first.name else -1) <= 0:
         counts += f" Where {best} does better it is by more: it has {average(first if best == first.name else second, labels):.3f} on average, and the other {average(second if best == first.name else first, labels):.3f}."
     often = f"Were the two equally good on all examples of this kind, {'fewer than 1' if chance < 0.01 else f'about {round(100 * chance)}'} of 100 such files would show at least this difference."
@@ -247,7 +255,21 @@ def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]
     if sure:
         return f"{counts} {often} So {best} is better on examples like these."
     among = f" With {functions} functions compared, one leads this much more often than that." if chance < stats.spending_alpha(stats.ALPHA, 1) else ""
-    return f"{counts} {best} is ahead, {rival_decisions.NOT_ENOUGH}. {often}{among}{nearer}"
+    return f"{counts} {best} is ahead, {rival_decisions.NOT_ENOUGH}. {often}{among}{nearer} {can_show(first, second, labels)}"
+
+
+def can_show(first: Way, second: Way, labels: Labels) -> str:
+    """What this many examples can show at all, so that nobody takes "not shown" for "equally good": the lead they would show 8 times in 10, and how many it takes for a lead of 10 in 100. By the normal
+    approximation, with as much disagreement between the two as here."""
+    gaps = [labels.worth(a) - labels.worth(b) for a, b in zip(first.outcomes, second.outcomes)]
+    spread = math.fsum(gap * gap for gap in gaps) / len(gaps)
+    reach = NormalDist().inv_cdf(1 - stats.spending_alpha(stats.ALPHA, 1) / 2) + NormalDist().inv_cdf(0.8)
+    least, needed = reach * math.sqrt(spread / len(gaps)), reach ** 2 * spread / 0.01
+    if least <= 0.1:
+        return f"That doesn't make them equally good: {len(gaps)} examples reliably show only a lead of {max(1, math.ceil(100 * least))} in 100 or more."
+    size = 10 ** max(0, len(str(round(needed))) - 2)
+    few = "so few examples reliably show no lead at all" if least >= 1 else f"{len(gaps)} examples reliably show only a lead of {math.ceil(100 * least)} in 100 or more"
+    return f"That doesn't make them equally good: {few}. To show one of 10 in 100, it takes about {math.ceil(needed / size) * size:,}, if they go on differing as often as here."
 
 
 def average(way: Way, labels: Labels) -> float:
